@@ -13,43 +13,91 @@
 <meta name="theme-color" content="#0b0b0d">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <style>
-:root { color-scheme: dark; --text2: #a9a9b2; --card: #17171a; --line: #2a2a2e; }
+:root { color-scheme: dark; --text2: #a9a9b2; --card: #17171a; --line: #2e2e33; --blue: #4ba3ff; --green: #35c46a; --amber: #f0a030; }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 72px; }
 body { margin: 0; background: #0b0b0d; color: #ececf1; font: 18px/1.7 -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; }
-img { display: block; max-width: 100%; height: auto; border-radius: 14px; }
-a { color: #4ba3ff; text-decoration: none; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: var(--blue); text-decoration: none; }
 button { font: inherit; color: inherit; cursor: pointer; border: 0; }
-[data-device="desk"] .for-phone, [data-device="phone"] .for-desk { display: none; }
+ul, ol, dl, dd, figure { margin: 0; padding: 0; } ul { list-style: none; }
+i, em { font-style: normal; }
+[data-device="desk"] .for-phone, [data-device="phone"] .for-desk { display: none !important; }
 header { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; padding: 8px max(20px, 50% - 520px); background: #0b0b0d; }
 header b { display: flex; align-items: center; gap: 8px; }
-.switch { display: flex; padding: 3px; border-radius: 12px; background: var(--card); font-size: 16px; }
-.switch button { min-width: 64px; min-height: 40px; border-radius: 9px; background: none; color: var(--text2); }
-[data-device="desk"] .switch [value="desk"], [data-device="phone"] .switch [value="phone"] { background: #3a3a40; color: #fff; font-weight: 600; }
+.switch, .chips { display: flex; padding: 3px; border-radius: 12px; background: var(--card); font-size: 16px; }
+.switch button, .chips button { min-width: 64px; min-height: 40px; border-radius: 9px; background: none; color: var(--text2); }
+[data-device="desk"] .switch [value="desk"], [data-device="phone"] .switch [value="phone"], .chips [aria-pressed="true"] { background: #3a3a40; color: #fff; font-weight: 600; }
 main { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
-h1 { margin: 0 0 16px; font-size: 48px; line-height: 1.25; text-wrap: balance; }
-h2 { margin: 0 0 12px; font-size: 32px; line-height: 1.35; text-wrap: balance; }
+h1 { margin: 0 0 12px; font-size: 56px; line-height: 1.2; }
+h2 { margin: 72px 0 0; font-size: 24px; text-align: center; color: var(--blue); }
+h3 { margin: 0 0 8px; font-size: 40px; line-height: 1.3; text-wrap: balance; }
 p { margin: 0; color: var(--text2); text-wrap: pretty; }
-.hero { padding: 64px 0 48px; text-align: center; }
-.hero img { margin: 48px auto 0; box-shadow: 0 0 0 1px var(--line); }
-.hero img.for-phone { width: 320px; border-radius: 28px; }
-.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; margin-top: 24px; padding: 0 28px; border-radius: 12px; background: #0a6fdc; color: #fff; font-weight: 600; }
-.feat { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; padding: 64px 0; }
-.feat:nth-of-type(odd) .pic { order: -1; }
-.pic img { margin: 0 auto; max-height: 520px; width: auto; box-shadow: 0 0 0 1px var(--line); }
-.box { margin: 48px 0; padding: 40px; border-radius: 20px; background: var(--card); }
-ol { margin: 0; padding-left: 1.4em; } li { padding: 6px 0; }
+.hero { padding: 56px 0 8px; text-align: center; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; margin-top: 20px; padding: 0 32px; border-radius: 12px; background: #0a6fdc; color: #fff; font-weight: 600; }
+.feat { padding: 64px 0 24px; text-align: center; }
+.feat > p { font-size: 20px; }
+.scene { margin: 28px 0 14px; padding: 40px; border-radius: 24px; background: var(--card); }
+.where { font-size: 16px !important; }
+.where b { margin-right: 10px; padding: 2px 10px; border-radius: 99px; background: #1d3350; color: #8cc4ff; font-size: 14px; }
+.full { width: 100%; border-radius: 12px; }
+.phone { width: 300px; margin: 0 auto; border-radius: 28px; box-shadow: 0 0 0 6px #2c2c32; }
+
+/* 视频 */
+video { display: block; height: auto; cursor: pointer; } .big .scene { padding: 0; background: none; } video.full { border-radius: 20px; box-shadow: 0 0 0 1px var(--line); }
+
+/* 角色库 */
+.chips { display: inline-flex; margin-bottom: 20px; background: #0b0b0d; }
+.cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.cards figure { position: relative; border-radius: 16px; overflow: hidden; transition: opacity .3s, scale .3s; }
+.cards .off { opacity: .12; scale: .94; }
+.cards img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+.cards figcaption { position: absolute; inset: auto 0 0; padding: 40px 8px 10px; background: linear-gradient(transparent, #000c); font-weight: 600; line-height: 1.4; }
+.cards small { display: block; font-weight: 400; font-size: 14px; }
+
+/* 左 → 右 */
+.flow > img { border-radius: 12px; }
+.flow { display: grid; grid-template-columns: 1fr auto 1fr; gap: 24px; align-items: center; text-align: left; }
+.arrow { display: grid; justify-items: center; gap: 4px; color: var(--blue); white-space: nowrap; }
+.arrow::after { content: "→"; font-size: 44px; line-height: 1; }
+.panel { padding: 20px 24px; border-radius: 18px; background: #222227; }
+.panel li { display: flex; align-items: center; min-height: 48px; }
+
+/* Token */
+.tokens { max-width: 760px; margin: 0 auto; }
+.tokens small { display: block; color: var(--text2); font-size: 16px; }
+.say span { display: inline-block; margin-top: 4px; padding: 8px 20px; border-radius: 18px; background: #0a6fdc; font-size: 20px; font-weight: 600; }
+.down { color: var(--blue); font-size: 36px; line-height: 1.5; }
+.got strong { font-size: 56px; line-height: 1.2; } .got strong span { font-size: 24px; }
+.bar { display: flex; gap: 3px; height: 56px; margin: 12px 0; } .bar i { border-radius: 8px; background: #2fb98a; } .bar i + i { background: #f2c14e; }
+.legend { display: flex; justify-content: space-between; gap: 16px; text-align: left; } .legend b { margin-right: 8px; font-size: 24px; } .wi b { color: #2fb98a; } .rest b { color: #f2c14e; } .rest { text-align: right; }
+
+/* 变量 */
+.msg { display: grid; grid-template-columns: 64px 1fr; gap: 14px; } .msg img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; }
+.msg small { margin-left: 10px; padding: 2px 10px; border-radius: 99px; background: #1d3350; color: #8cc4ff; } .msg p { margin-top: 6px; color: #ececf1; }
+.vars li { display: grid; grid-template-columns: 4.5em 3em 1.5em 3em 1fr; font-size: 20px; } .vars span, .vars del { color: var(--text2); } .vars > li > b { color: var(--blue); }
+.vars em { font-weight: 700; } .up { color: var(--green); } .downv { color: #ff7a70; }
+
+.install { margin: 64px 0; padding: 40px; border-radius: 24px; background: var(--card); } .install h2 { margin: 0 0 16px; font-size: 32px; text-align: left; color: inherit; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center; } .two img { border-radius: 12px; }
+ol { padding-left: 1.4em; } ol li { padding: 6px 0; }
 .copy { display: flex; gap: 8px; margin: 8px 0; }
 .copy code { flex: 1; min-width: 0; padding: 10px 14px; border-radius: 10px; background: #0b0b0d; font: 15px/1.7 Consolas, monospace; overflow-wrap: anywhere; }
 .copy button { padding: 0 20px; min-height: 44px; border-radius: 10px; background: #2f2f35; font-weight: 600; white-space: nowrap; }
-.news { margin: 0; padding: 0; list-style: none; } .news time { margin-right: 16px; color: var(--text2); }
+.news li { display: flex; gap: 16px; padding: 6px 0; } .news time { flex: none; color: var(--text2); }
 .more { display: inline-flex; align-items: center; min-height: 44px; margin-right: 24px; }
-footer { padding: 24px 20px 48px; text-align: center; font-size: 15px; color: var(--text2); }
+footer { padding: 0 20px 48px; text-align: center; font-size: 15px; color: var(--text2); }
+
 @media (max-width: 760px) {
-  body { font-size: 17px; } h1 { font-size: 34px; } h2 { font-size: 26px; }
-  .hero { padding: 40px 0 32px; } .hero img { margin-top: 32px; }
-  .feat { grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 36px 0; } .feat:nth-of-type(odd) .pic { order: 0; }
-  .box { margin: 32px 0; padding: 24px 20px; }
+  body { font-size: 17px; } h1 { font-size: 40px; } h3 { font-size: 29px; } .feat > p { font-size: 17px; }
+  .hero { padding-top: 36px; } .feat { padding: 44px 0 12px; }
+  .scene { margin: 20px -8px 12px; padding: 18px 14px; border-radius: 18px; }
+  .where { font-size: 15px !important; }
+  .cards { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .flow { grid-template-columns: minmax(0, 1fr); gap: 14px; } .arrow { display: flex; justify-content: center; align-items: center; gap: 10px; } .arrow::after { content: "↓"; font-size: 34px; }
+  .panel { padding: 16px; }
+  .legend { font-size: 15px; } .got strong { font-size: 46px; }
+  .install { margin: 40px -8px; padding: 24px 18px; } .install h2 { font-size: 26px; } .two { grid-template-columns: minmax(0, 1fr); }
 }
 </style>
 <script>document.documentElement.dataset.device = new URLSearchParams(location.search).get('d') || localStorage.getItem('device') || (innerWidth < 1000 ? 'phone' : 'desk');</script>
@@ -61,33 +109,42 @@ footer { padding: 24px 20px 48px; text-align: center; font-size: 15px; color: va
 </header>
 <main>
 <div class="hero">
-  <h1>酒馆常用的功能，放在一个界面里</h1>
+  <h1>让酒馆更简单</h1>
   <p>红鸟工具箱是 SillyTavern（酒馆）的免费扩展，电脑和手机都能用。</p>
   <a class="btn" href="#install">安装</a>
-  <img class="for-desk" src="img/tour-d.webp" width="1920" height="1200" alt="红鸟工具箱的聊天界面"><img class="for-phone" src="img/p-dim-2.webp" width="640" height="1385" alt="红鸟工具箱的聊天界面">
 </div>
-<section class="feat"><div><h2>找回以前的聊天</h2><p><span class="for-desk">最近聊过的都列在左边，点一下就能接着聊。</span><span class="for-phone">点左上角的「☰」，最近聊过的都在里面。</span></p></div><div class="pic"><img class="for-desk" src="img/d-recent.webp" width="960" height="780" alt="最近的聊天列表" loading="lazy"><img class="for-phone" src="img/p-recent.webp" width="780" height="1688" alt="最近的聊天列表" loading="lazy"></div></section>
-<section class="feat"><div><h2>角色卡和配套文件一起导入</h2><p>点「导入文件」，把作者发的文件一次全选上。</p></div><div class="pic"><img class="for-desk" src="img/d-import.webp" width="1240" height="1040" alt="一次导入角色卡、世界书、美化和预设" loading="lazy"><img class="for-phone" src="img/p-import.webp" width="780" height="1688" alt="一次导入角色卡、世界书、美化和预设" loading="lazy"></div></section>
-<section class="feat"><div><h2>每张卡用自己的预设和模型</h2><p>给这张卡选一次。以后打开它就自动换上，离开再换回来。</p></div><div class="pic"><img class="for-desk" src="img/d-per-card.webp" width="854" height="824" alt="给角色卡选专用预设" loading="lazy"><img class="for-phone" src="img/p-per-card.webp" width="780" height="948" alt="给角色卡选专用预设" loading="lazy"></div></section>
-<section class="feat"><div><h2>缺了什么，直接告诉你</h2><p>世界书没导入、插件没打开，工具箱都会列出来，旁边就有处理按钮。</p></div><div class="pic"><img class="for-desk" src="img/d-issues.webp" width="854" height="760" alt="提示找不到世界书，旁边是「从卡里导入」按钮" loading="lazy"><img class="for-phone" src="img/p-issues.webp" width="780" height="800" alt="提示找不到世界书，旁边是「从卡里导入」按钮" loading="lazy"></div></section>
-<section class="feat"><div><h2>看每次回复花了多少钱</h2><p>还能看到钱花在了哪里。</p></div><div class="pic"><img class="for-desk" src="img/d-cost.webp" width="854" height="1120" alt="这一轮的花费明细" loading="lazy"><img class="for-phone" src="img/p-cost.webp" width="780" height="1200" alt="这一轮的花费明细" loading="lazy"></div></section>
+<section class="feat big"><h3>超清爽三栏 UI</h3><p><span class="for-desk">左边找聊天，中间聊，右边调这张卡。</span><span class="for-phone">左上角找聊天，右上角调这张卡。</span></p><div class="scene"><div class="play"><video class="for-desk full" src="video/shell-desk.mp4" poster="video/shell-desk.webp" width="1280" height="888" muted loop playsinline preload="none" aria-label="演示：点魔法棒，再点「打开红鸟三栏界面」"></video><video class="for-phone phone" src="video/shell-phone.mp4" poster="video/shell-phone.webp" width="720" height="1670" muted loop playsinline preload="none" aria-label="演示：点魔法棒，再点「打开红鸟三栏界面」"></video></div></div><p class="where"><b>在哪里</b>输入框旁边的魔法棒 › 打开红鸟三栏界面</p></section>
+<section class="feat lib"><h3>角色库大改造</h3><p>大图看立绘，点标签只看想找的卡。<span class="try">点下面的标签试试。</span></p><div class="scene"><div class="chips"><button aria-pressed="true">全部</button><button aria-pressed="false">现代</button><button aria-pressed="false">古风</button><button aria-pressed="false">和风</button></div><div class="cards"><figure data-tags="现代"><img src="img/card-ye.webp" width="420" height="560" alt="夜沉" loading="lazy"><figcaption>夜沉<small>现代</small></figcaption></figure><figure data-tags="古风 和风"><img src="img/card-zhao.webp" width="420" height="560" alt="昭华" loading="lazy"><figcaption>昭华<small>古风 · 和风</small></figcaption></figure><figure data-tags="古风"><img src="img/card-shen.webp" width="420" height="560" alt="沈清辞" loading="lazy"><figcaption>沈清辞<small>古风</small></figcaption></figure><figure data-tags="现代"><img src="img/card-jiang.webp" width="420" height="560" alt="江野" loading="lazy"><figcaption>江野<small>现代</small></figcaption></figure><figure data-tags="古风"><img src="img/card-xie.webp" width="420" height="560" alt="谢无雪" loading="lazy"><figcaption>谢无雪<small>古风</small></figcaption></figure><figure data-tags="现代 兽耳"><img src="img/card-lu.webp" width="420" height="560" alt="陆知遥" loading="lazy"><figcaption>陆知遥<small>现代 · 兽耳</small></figcaption></figure><figure data-tags="和风"><img src="img/card-gui.webp" width="420" height="560" alt="鬼丸" loading="lazy"><figcaption>鬼丸<small>和风</small></figcaption></figure><figure data-tags="现代"><img src="img/card-xia.webp" width="420" height="560" alt="夏栀" loading="lazy"><figcaption>夏栀<small>现代</small></figcaption></figure></div></div><p class="where"><b>在哪里</b><span class="for-desk">左栏</span><span class="for-phone">左上角的 ☰</span> › 首页</p></section>
+<section class="feat big"><h3>一键导入整包文件</h3><p><span class="for-desk">作者发的文件一起拖进来，自动识别，配给这张卡。</span><span class="for-phone">作者发的文件一起选上，自动识别，配给这张卡。</span></p><div class="scene"><div class="play"><video class="for-desk full" src="video/import-desk.mp4" poster="video/import-desk.webp" width="1280" height="888" muted loop playsinline preload="none" aria-label="演示：把角色卡、世界书和预设一起导入"></video><video class="for-phone phone" src="video/import-phone.mp4" poster="video/import-phone.webp" width="720" height="1670" muted loop playsinline preload="none" aria-label="演示：把角色卡、世界书和预设一起导入"></video></div></div><p class="where"><b>在哪里</b><span class="for-desk">左栏</span><span class="for-phone">左上角的 ☰</span> › 导入文件</p></section>
+<section class="feat big"><h3>缺什么，直接提醒</h3><p>卡没配齐会告诉你，旁边就是处理按钮。</p><div class="scene"><div class="play"><video class="for-desk full" src="video/fix-desk.mp4" poster="video/fix-desk.webp" width="1280" height="888" muted loop playsinline preload="none" aria-label="演示：点开工具箱，再点「从卡里导入」"></video><video class="for-phone phone" src="video/fix-phone.mp4" poster="video/fix-phone.webp" width="720" height="1670" muted loop playsinline preload="none" aria-label="演示：点开工具箱，再点「从卡里导入」"></video></div></div><p class="where"><b>在哪里</b>聊天右上角的工具箱图标 › 角色档案</p></section>
+<section class="feat "><h3>沉浸聊天</h3><p>面板收起来，只留剧情。自带深色、浅色、护眼三套美化。</p><div class="scene"><div class="for-desk flow even"><img src="img/three-d.webp" width="2000" height="1250" alt="左栏和聊天工具箱都开着" loading="lazy"><div class="arrow"><b>收起面板</b></div><img src="img/calm.webp" width="1400" height="875" alt="只剩对话和输入栏" loading="lazy"></div><img class="for-phone phone" src="img/p-dim-2.webp" width="640" height="1385" alt="手机上的聊天页：背景图铺满，只有对话和输入栏" loading="lazy"></div><p class="where"><b>在哪里</b><span class="for-desk">点左栏的 « 收起左栏；换美化去左栏 › 全局工具箱 › 美化</span><span class="for-phone">左上角的 ☰ › 全局工具箱 › 美化</span></p></section>
 
-<section class="box" id="install">
+<h2>给爱折腾的写卡老师</h2>
+<section class="feat "><h3>看清 AI 到底读了什么</h3><p>Token 被谁吃了，世界书有没有触发，都能查。</p><div class="scene"><div class="tokens"><div class="say"><small>你发的</small><span>睡不着。</span></div>
+<div class="down">↓</div>
+<div class="got"><small>AI 实际收到的（例）</small><strong>6,925 <span>Token</span></strong>
+<div class="bar"><i style="flex:97.8"></i><i style="flex:2.2"></i></div>
+<div class="legend"><span class="wi"><b>98%</b>世界书</span><span class="rest"><b>2%</b>其他</span></div></div></div></div><p class="where"><b>在哪里</b>聊天右上角的工具箱图标 › 花费明细</p></section>
+<section class="feat big"><h3>切卡不串味</h3><p>每张卡记住自己的预设、模型和美化，换卡时自动换。</p><div class="scene"><div class="play"><video class="for-desk full" src="video/switch-desk.mp4" poster="video/switch-desk.webp" width="1280" height="888" muted loop playsinline preload="none" aria-label="演示：沈清辞用浅色，夜沉用深色，换卡时自动换"></video><video class="for-phone phone" src="video/switch-phone.mp4" poster="video/switch-phone.webp" width="720" height="1670" muted loop playsinline preload="none" aria-label="演示：沈清辞用浅色，夜沉用深色，换卡时自动换"></video></div></div><p class="where"><b>在哪里</b>聊天右上角的工具箱图标 › 角色档案</p></section>
+<section class="feat "><h3>MVU 变量逐楼对比</h3><p>哪一楼变了、变了多少，一眼看清。</p><div class="scene"><div class="flow even"><div class="msg"><img src="img/card-ji.webp" width="300" height="450" alt="霁蓝" loading="lazy"><div><strong>霁蓝</strong><small>第 6 楼</small><p>“可以。”她站起身，“只是别碰 0 号。它不卖，也不给人看。”</p></div></div><div class="arrow"><b>这一楼</b></div><div class="panel"><ul class="vars"><li><span>好感度</span><del>31</del><b>→</b><strong>38</strong><em class="up">+7</em></li><li><span>警觉</span><del>45</del><b>→</b><strong>35</strong><em class="downv">−10</em></li><li><span>心情</span><del>好奇</del><b>→</b><strong>松动</strong><em class=""></em></li><li><span>地点</span><del>柜台</del><b>→</b><strong>展厅</strong><em class=""></em></li></ul></div></div></div><p class="where"><b>在哪里</b>聊天右上角的工具箱图标 › 变量</p></section>
+<section class="feat "><h3>一张表管所有卡</h3><p>每张卡用什么预设、模型、人设和美化，都在这里看，也能直接改。</p><div class="scene"><img class="for-desk full" src="img/d-table.webp" width="1600" height="920" alt="全局工具箱的角色表：每张卡一行，列出预设、模型、人设和美化" loading="lazy"><img class="for-phone phone" src="img/p-table.webp" width="780" height="1240" alt="手机上的角色表：每张卡一行，列出预设和模型" loading="lazy"></div><p class="where"><b>在哪里</b><span class="for-desk">左栏</span><span class="for-phone">左上角的 ☰</span> › 全局工具箱 › 角色</p></section>
+
+<section class="install" id="install">
   <h2>安装</h2>
-  <ol>
+  <div class="two"><ol>
     <li>在酒馆顶栏点「扩展」，再点「安装扩展程序」。</li>
     <li>粘贴这个地址，点「只给我安装」。
       <div class="copy"><code>https://github.com/RebBirdTD/SillyTavern-RedBird-Tools</code><button id="copy">复制</button></div></li>
     <li>刷新页面，打开一段聊天。</li>
     <li>点输入框旁边的魔法棒，再点「打开红鸟三栏界面」。</li>
-  </ol>
+  </ol><img src="img/install-phone.webp" width="1000" height="748" alt="安装步骤图：点「扩展」，点「安装扩展程序」，粘贴地址，点「只给我安装」" loading="lazy"></div>
 </section>
-<section class="box">
+<section class="install">
   <h2>最近更新</h2>
   <ul class="news">
-    <li><time>12-14</time>查看发给 AI 的内容时，不用来回翻页</li>
-    <li><time>12-14</time>聊天背景图可以调得更亮</li>
-    <li><time>12-12</time>能导入更多角色卡</li>
+    <li><time>12-14</time><span>查看发给 AI 的内容时，不用来回翻页</span></li>
+    <li><time>12-14</time><span>聊天背景图可以调得更亮</span></li>
+    <li><time>12-12</time><span>能导入更多角色卡</span></li>
   </ul>
   <a class="more" href="https://github.com/RebBirdTD/SillyTavern-RedBird-Tools/blob/main/CHANGELOG.md">全部更新 ↗</a><a class="more" href="https://github.com/RebBirdTD/SillyTavern-RedBird-Tools#readme">全部功能 ↗</a>
 </section>
@@ -95,6 +152,14 @@ footer { padding: 24px 20px 48px; text-align: center; font-size: 15px; color: va
 <footer>图里的角色、聊天和花费都是示例。</footer>
 <script>
 document.querySelectorAll('.switch button').forEach(b => b.onclick = () => { document.documentElement.dataset.device = localStorage.device = b.value; });
+const chips = document.querySelectorAll('.chips button');
+chips.forEach(c => c.onclick = () => {
+  chips.forEach(x => x.setAttribute('aria-pressed', x === c));
+  document.querySelectorAll('.cards figure').forEach(f => f.classList.toggle('off', c !== chips[0] && !f.dataset.tags.split(' ').includes(c.textContent)));
+});
+// 滚到哪段就放哪段，离开就停；切换电脑 / 手机时，藏起来的那段自己会停
+const seen = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? e.target.play().catch(() => { e.target.controls = true; }) : e.target.pause()), { threshold: .4 });
+document.querySelectorAll('video').forEach(v => { seen.observe(v); v.onclick = () => v.paused ? v.play() : v.pause(); });
 const copy = document.getElementById('copy');
 copy.onclick = async () => { await navigator.clipboard.writeText(copy.previousElementSibling.textContent); copy.textContent = '已复制'; setTimeout(() => copy.textContent = '复制', 2000); };
 </script>
