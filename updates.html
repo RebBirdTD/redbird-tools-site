@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-device="desk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>更新说明 · 红鸟工具箱</title>
+<meta name="description" content="红鸟工具箱最近一个月的变化：怎么更新、哪些功能改了名字、哪些地方多了新功能。">
+<meta property="og:title" content="更新说明 · 红鸟工具箱">
+<meta property="og:description" content="怎么更新、哪些功能改了名字、哪些地方多了新功能。">
+<meta property="og:image" content="https://rebbirdtd.github.io/redbird-tools-site/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0b0d">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script>
+{
+  const d = new URLSearchParams(location.search).get('d') || localStorage.getItem('device');
+  document.documentElement.dataset.device = d === 'desk' || d === 'phone' ? d : innerWidth < 1000 ? 'phone' : 'desk';
+}
+</script>
+</head>
+<body>
+
+<header class="side">
+  <button class="menu" type="button" aria-label="目录" aria-expanded="false">☰</button>
+  <a class="brand" href="index.html"><img src="favicon.svg" alt="" width="24" height="24">红鸟工具箱</a>
+  <div class="switch" role="group" aria-label="看哪种设备的教程">
+    <button type="button" value="desk">电脑</button>
+    <button type="button" value="phone">手机</button>
+  </div>
+  <p class="switch-note">选你用的设备，教程和图片会跟着换。iPad 竖着用时选「手机」。</p>
+  <nav aria-label="目录">
+    <a href="index.html">首页</a>
+    <a href="features.html">功能总结</a>
+    <a href="updates.html" aria-current="page">更新说明</a>
+    <div class="sub">
+      <a href="#how">更新到最新版</a>
+      <a href="#renamed">改了名字或位置的</a>
+      <a href="#news">最近一个月</a>
+    </div>
+    <div class="out">
+      <a href="https://github.com/RebBirdTD/SillyTavern-RedBird-Tools">GitHub ↗</a>
+      <a href="https://github.com/RebBirdTD/SillyTavern-RedBird-Tools/issues">反馈问题 ↗</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="intro">
+      <h1>更新说明</h1>
+      <p>最新版本是 0.6.70，2026-12-14 发布。</p>
+    </div>
+
+    <section id="how">
+      <h2>更新到最新版</h2>
+      <div class="two">
+        <div>
+          <ol class="steps">
+            <li class="for-desk">点左栏「首页」旁边的「更新」。</li>
+            <li class="for-phone">点左上角的「☰」，再点「首页」旁边的「更新」。</li>
+            <li>更新完成后，刷新页面。</li>
+          </ol>
+          <p class="note">用原版界面时，去「扩展 › 红鸟工具箱」，点底部的「检查更新」。</p>
+        </div>
+        <div class="shot">
+          <img class="for-desk" src="img/d-update.webp" width="1040" height="300" alt="左栏「首页」旁边的「更新」按钮">
+          <img class="for-phone" src="img/p-update.webp" width="780" height="360" alt="手机左栏「首页」旁边的「更新」按钮">
+        </div>
+      </div>
+    </section>
+
+    <section id="renamed">
+      <h2>改了名字或位置的</h2>
+      <ul class="rows rename">
+        <li class="row"><span class="old">背景图调暗的「更暗」</span><span class="new">「暗一点」<small>效果没变</small></span><time datetime="2026-12-14">12-14</time></li>
+        <li class="row"><span class="old">写着字的「聊天工具箱」按钮</span><span class="new">右上角的工具箱图标<small>有问题时，图标上会写几项</small></span><time datetime="2026-12-13">12-13</time></li>
+        <li class="row"><span class="old">人设里的「本卡」「本存档」</span><span class="new">「设为本卡专用」「设为本存档专用」<small>点开「用户人设」就能看到</small></span><time datetime="2026-12-10">12-10</time></li>
+        <li class="row"><span class="old">「最近聊过」「最近导入」</span><span class="new">「最近」<small>点搜索框右边的排序按钮切换</small></span><time datetime="2026-12-04">12-04</time></li>
+        <li class="row"><span class="old">「推荐模型」</span><span class="new">「预设专用模型」<small>在「全局工具箱 › 预设」里点开一个预设</small></span><time datetime="2026-11-30">11-30</time></li>
+        <li class="row"><span class="old">「别人做的美化」</span><span class="new">「其他美化」<small>在「全局工具箱 › 美化」里</small></span><time datetime="2026-11-27">11-27</time></li>
+        <li class="row"><span class="old">「信息流」</span><span class="new">「花费明细」<small>在「聊天工具箱」里</small></span><time datetime="2026-11-26">11-26</time></li>
+      </ul>
+    </section>
+
+    <section id="news">
+      <h2>最近一个月</h2>
+
+      <h3>聊天页</h3>
+      <ul class="news">
+        <li><time datetime="2026-12-13">12-13</time><div>
+          <p>背景图一直铺到顶栏后面</p>
+          <p>输入栏也换成深色，字更清楚。「回到最新」按钮挪到右边。用红鸟适配美化时生效。</p>
+          <figure>
+            <a href="img/update-0.6.68.webp"><picture><source media="(max-width: 760px)" srcset="img/update-0.6.68-phone.webp" width="1000" height="1024"><img src="img/update-0.6.68.webp" width="1600" height="900" loading="lazy" alt="手机聊天页对比。0.6.67：顶栏和输入栏是白色，回到最新按钮在中间。0.6.68：背景图铺到顶栏后面，输入栏是深色，按钮在右边"></picture></a>
+            <figcaption>左边是 0.6.67，右边是 0.6.68。</figcaption>
+          </figure>
+        </div></li>
+        <li><time datetime="2026-12-13">12-13</time><div><p>TauriTavern 进聊天不再报错</p><p>开着「聊天 DOM 虚拟化」也能正常用。</p></div></li>
+        <li><time datetime="2026-12-08">12-08</time><div><p>点卡后，马上看到进度</p><p>顶栏会写现在做到哪一步，比如「正在读取聊天」。</p></div></li>
+        <li><time datetime="2026-11-26">11-26</time><div><p><a href="features.html#status">最新消息下面多了小红鸟</a></p><p>写出 AI 正在思考还是在写正文，用了多久、花了多少。</p></div></li>
+      </ul>
+
+      <h3>首页和左栏</h3>
+      <ul class="news">
+        <li><time datetime="2026-12-12">12-12</time><div><p><a href="features.html#import">能导入更多角色卡</a></p><p>以前提示「这张图片里没有角色卡」的一些 PNG，现在能认出来。</p></div></li>
+        <li><time datetime="2026-12-11">12-11</time><div><p><a href="features.html#home">在首页就能改标签</a></p><p>可以改名、改颜色或删除。</p></div></li>
+        <li><time datetime="2026-12-10">12-10</time><div><p><a href="features.html#recent">「最近」写出存档名</a></p><p>一张卡有几段聊天时，能看出是哪一段。</p></div></li>
+        <li><time datetime="2026-12-08">12-08</time><div><p>卡很多时，首页更快</p><p>先显示 60 张，往下滑会接着显示。</p></div></li>
+        <li><time datetime="2026-11-22">11-22</time><div><p><a href="features.html#update-card">导入新版角色卡，聊天记录不丢</a></p><p>有同名的卡时，默认更新原来那张。</p></div></li>
+      </ul>
+
+      <h3>聊天工具箱</h3>
+      <ul class="news">
+        <li><time datetime="2026-12-10">12-10</time><div><p><a href="features.html#persona">换人设更清楚</a></p><p>先选人设，再选给所有卡用、给这张卡用，还是只给这段聊天用。</p></div></li>
+        <li><time datetime="2026-12-09">12-09</time><div><p><a href="features.html#cost">花费明细可以导出</a></p><p>存成一个文件，发给 AI 帮你查为什么贵。</p></div></li>
+        <li><time datetime="2026-12-03">12-03</time><div><p><a href="features.html#worlds">世界书写出启用了几条</a></p><p>比如「28 / 30 条启用」。</p></div></li>
+        <li><time datetime="2026-11-30">11-30</time><div><p><a href="features.html#per-card">在酒馆面板里改的，都算全局设置</a></p><p>不会改到这张卡专用的设置。要改专用的，去「角色档案」。</p></div></li>
+        <li><time datetime="2026-11-28">11-28</time><div><p><a href="features.html#background">一键用角色卡的图当背景</a></p><p>也可以上传自己的图，只给这段聊天用。</p></div></li>
+        <li><time datetime="2026-11-28">11-28</time><div><p><a href="features.html#cost">看到发给 AI 的每一条内容</a></p><p>按发送顺序排，写出各占多少 Token。</p></div></li>
+      </ul>
+
+      <h3>全局工具箱</h3>
+      <ul class="news">
+        <li><time datetime="2026-12-14">12-14</time><div><p><a href="features.html#look">背景图可以调得更清楚</a></p><p>「背景图调暗」新增「浅一点」。</p></div></li>
+        <li><time datetime="2026-12-10">12-10</time><div><p><a href="features.html#models">模型放在同一页</a></p><p>全局模型和专用模型一起看，不用来回切换。</p></div></li>
+        <li><time datetime="2026-12-09">12-09</time><div><p>预设、世界书、人设和插件可以搜索</p><p>超过 8 个时，列表上面有搜索框。</p></div></li>
+        <li><time datetime="2026-12-01">12-01</time><div><p><a href="features.html#plugins">开关插件后，不用找刷新按钮</a></p><p>「保存并刷新」一直在底部。</p></div></li>
+        <li><time datetime="2026-11-30">11-30</time><div><p><a href="features.html#table">手机上也能用角色表</a> <span class="tag">手机</span></p><p>不用一张张点开卡，就能改专用的预设和模型。</p></div></li>
+        <li><time datetime="2026-11-24">11-24</time><div><p><a href="features.html#personas">直接新建人设</a></p><p>不用去酒馆的人设面板。</p></div></li>
+      </ul>
+
+      <h3>其他</h3>
+      <ul class="news">
+        <li><time datetime="2026-12-04">12-04</time><div><p><a href="features.html#language">可以换成英文界面</a></p></div></li>
+        <li><time datetime="2026-11-19">11-19</time><div><p><a href="features.html?d=phone#slow">提醒你怎么让酒馆打开更快</a> <span class="tag">手机</span></p><p>角色卡超过 10 MB 时，会提醒一次。</p></div></li>
+      </ul>
+
+      <a class="more" href="https://github.com/RebBirdTD/SillyTavern-RedBird-Tools/blob/main/CHANGELOG.md">查看全部更新记录 ↗</a>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>红鸟工具箱免费开源，许可证是 GNU AGPL-3.0。</p>
+    <p>图里的角色、聊天和花费都是示例。</p>
+  </div>
+</footer>
+
+<script src="site.js"></script>
+</body>
+</html>
