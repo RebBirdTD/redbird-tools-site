@@ -12,162 +12,91 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0b0b0d">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css">
-<script>
-{
-  const d = new URLSearchParams(location.search).get('d') || localStorage.getItem('device');
-  document.documentElement.dataset.device = d === 'desk' || d === 'phone' ? d : innerWidth < 1000 ? 'phone' : 'desk';
+<style>
+:root { color-scheme: dark; --text2: #a9a9b2; --card: #17171a; --line: #2a2a2e; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+body { margin: 0; background: #0b0b0d; color: #ececf1; font: 18px/1.7 -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; }
+img { display: block; max-width: 100%; height: auto; border-radius: 14px; }
+a { color: #4ba3ff; text-decoration: none; }
+button { font: inherit; color: inherit; cursor: pointer; border: 0; }
+[data-device="desk"] .for-phone, [data-device="phone"] .for-desk { display: none; }
+header { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; padding: 8px max(20px, 50% - 520px); background: #0b0b0d; }
+header b { display: flex; align-items: center; gap: 8px; }
+.switch { display: flex; padding: 3px; border-radius: 12px; background: var(--card); font-size: 16px; }
+.switch button { min-width: 64px; min-height: 40px; border-radius: 9px; background: none; color: var(--text2); }
+[data-device="desk"] .switch [value="desk"], [data-device="phone"] .switch [value="phone"] { background: #3a3a40; color: #fff; font-weight: 600; }
+main { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+h1 { margin: 0 0 16px; font-size: 48px; line-height: 1.25; text-wrap: balance; }
+h2 { margin: 0 0 12px; font-size: 32px; line-height: 1.35; text-wrap: balance; }
+p { margin: 0; color: var(--text2); text-wrap: pretty; }
+.hero { padding: 64px 0 48px; text-align: center; }
+.hero img { margin: 48px auto 0; box-shadow: 0 0 0 1px var(--line); }
+.hero img.for-phone { width: 320px; border-radius: 28px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; margin-top: 24px; padding: 0 28px; border-radius: 12px; background: #0a6fdc; color: #fff; font-weight: 600; }
+.feat { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; padding: 64px 0; }
+.feat:nth-of-type(odd) .pic { order: -1; }
+.pic img { margin: 0 auto; max-height: 520px; width: auto; box-shadow: 0 0 0 1px var(--line); }
+.box { margin: 48px 0; padding: 40px; border-radius: 20px; background: var(--card); }
+ol { margin: 0; padding-left: 1.4em; } li { padding: 6px 0; }
+.copy { display: flex; gap: 8px; margin: 8px 0; }
+.copy code { flex: 1; min-width: 0; padding: 10px 14px; border-radius: 10px; background: #0b0b0d; font: 15px/1.7 Consolas, monospace; overflow-wrap: anywhere; }
+.copy button { padding: 0 20px; min-height: 44px; border-radius: 10px; background: #2f2f35; font-weight: 600; white-space: nowrap; }
+.news { margin: 0; padding: 0; list-style: none; } .news time { margin-right: 16px; color: var(--text2); }
+.more { display: inline-flex; align-items: center; min-height: 44px; margin-right: 24px; }
+footer { padding: 24px 20px 48px; text-align: center; font-size: 15px; color: var(--text2); }
+@media (max-width: 760px) {
+  body { font-size: 17px; } h1 { font-size: 34px; } h2 { font-size: 26px; }
+  .hero { padding: 40px 0 32px; } .hero img { margin-top: 32px; }
+  .feat { grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 36px 0; } .feat:nth-of-type(odd) .pic { order: 0; }
+  .box { margin: 32px 0; padding: 24px 20px; }
 }
-</script>
+</style>
+<script>document.documentElement.dataset.device = new URLSearchParams(location.search).get('d') || localStorage.getItem('device') || (innerWidth < 1000 ? 'phone' : 'desk');</script>
 </head>
 <body>
-
-<header class="side">
-  <button class="menu" type="button" aria-label="目录" aria-expanded="false">☰</button>
-  <a class="brand" href="index.html"><img src="favicon.svg" alt="" width="24" height="24">红鸟工具箱</a>
-  <div class="switch" role="group" aria-label="看哪种设备的教程">
-    <button type="button" value="desk">电脑</button>
-    <button type="button" value="phone">手机</button>
-  </div>
-  <p class="switch-note">选你用的设备，教程和图片会跟着换。iPad 竖着用时选「手机」。</p>
-  <nav aria-label="目录">
-    <a href="index.html" aria-current="page">首页</a>
-    <div class="sub">
-      <a href="#basics">先记住三件事</a>
-      <a href="#install">安装</a>
-      <a href="#questions">你想做什么</a>
-    </div>
-    <a href="features.html">功能总结</a>
-    <a href="updates.html">更新说明</a>
-    <div class="out">
-      <a href="https://github.com/RebBirdTD/SillyTavern-RedBird-Tools">GitHub ↗</a>
-      <a href="https://github.com/RebBirdTD/SillyTavern-RedBird-Tools/issues">反馈问题 ↗</a>
-    </div>
-  </nav>
+<header>
+  <b><img src="favicon.svg" alt="" width="26" height="26">红鸟工具箱</b>
+  <div class="switch" role="group" aria-label="看哪种设备的图"><button value="desk">电脑</button><button value="phone">手机</button></div>
 </header>
-
 <main>
-  <div class="wrap">
-    <div class="hello">
-      <h1>你用电脑还是手机玩？</h1>
-      <p>红鸟工具箱是 SillyTavern（酒馆）的免费扩展。点你用的设备，看常用功能在哪里。</p>
-    </div>
+<div class="hero">
+  <h1>酒馆常用的功能，放在一个界面里</h1>
+  <p>红鸟工具箱是 SillyTavern（酒馆）的免费扩展，电脑和手机都能用。</p>
+  <a class="btn" href="#install">安装</a>
+  <img class="for-desk" src="img/tour-d.webp" width="1920" height="1200" alt="红鸟工具箱的聊天界面"><img class="for-phone" src="img/p-dim-2.webp" width="640" height="1385" alt="红鸟工具箱的聊天界面">
+</div>
+<section class="feat"><div><h2>找回以前的聊天</h2><p><span class="for-desk">最近聊过的都列在左边，点一下就能接着聊。</span><span class="for-phone">点左上角的「☰」，最近聊过的都在里面。</span></p></div><div class="pic"><img class="for-desk" src="img/d-recent.webp" width="960" height="780" alt="最近的聊天列表" loading="lazy"><img class="for-phone" src="img/p-recent.webp" width="780" height="1688" alt="最近的聊天列表" loading="lazy"></div></section>
+<section class="feat"><div><h2>角色卡和配套文件一起导入</h2><p>点「导入文件」，把作者发的文件一次全选上。</p></div><div class="pic"><img class="for-desk" src="img/d-import.webp" width="1240" height="1040" alt="一次导入角色卡、世界书、美化和预设" loading="lazy"><img class="for-phone" src="img/p-import.webp" width="780" height="1688" alt="一次导入角色卡、世界书、美化和预设" loading="lazy"></div></section>
+<section class="feat"><div><h2>每张卡用自己的预设和模型</h2><p>给这张卡选一次。以后打开它就自动换上，离开再换回来。</p></div><div class="pic"><img class="for-desk" src="img/d-per-card.webp" width="854" height="824" alt="给角色卡选专用预设" loading="lazy"><img class="for-phone" src="img/p-per-card.webp" width="780" height="948" alt="给角色卡选专用预设" loading="lazy"></div></section>
+<section class="feat"><div><h2>缺了什么，直接告诉你</h2><p>世界书没导入、插件没打开，工具箱都会列出来，旁边就有处理按钮。</p></div><div class="pic"><img class="for-desk" src="img/d-issues.webp" width="854" height="760" alt="提示找不到世界书，旁边是「从卡里导入」按钮" loading="lazy"><img class="for-phone" src="img/p-issues.webp" width="780" height="800" alt="提示找不到世界书，旁边是「从卡里导入」按钮" loading="lazy"></div></section>
+<section class="feat"><div><h2>看每次回复花了多少钱</h2><p>还能看到钱花在了哪里。</p></div><div class="pic"><img class="for-desk" src="img/d-cost.webp" width="854" height="1120" alt="这一轮的花费明细" loading="lazy"><img class="for-phone" src="img/p-cost.webp" width="780" height="1200" alt="这一轮的花费明细" loading="lazy"></div></section>
 
-    <div class="tour">
-      <div class="stage">
-        <button class="device desk" type="button" value="desk" tabindex="-1">
-          <span class="frame"><span class="screen"><span class="cam">
-            <img src="img/tour-d.webp" width="1920" height="1200" alt="电脑上的三栏界面：左边是最近的聊天，中间是聊天，顶上是存档、预设和工具箱">
-            <span class="spot"></span>
-          </span></span></span>
-          <span class="base"></span>
-        </button>
-        <button class="device phone" type="button" value="phone" tabindex="-1">
-          <span class="frame"><span class="screen"><span class="cam">
-            <img src="img/tour-p.webp" width="780" height="1688" alt="手机上的聊天页：左上角是菜单，右上角是存档、人设和工具箱">
-            <img class="drawer" src="img/tour-p-left.webp" width="780" height="1688" alt="">
-            <span class="spot"></span>
-          </span></span></span>
-        </button>
-        <div class="choose">
-          <button class="btn primary" type="button" value="desk">电脑</button>
-          <span>还是</span>
-          <button class="btn primary" type="button" value="phone">手机</button>
-        </div>
-      </div>
-      <div class="guide">
-        <ol aria-live="polite"></ol>
-        <div class="steps-nav">
-          <button class="btn prev" type="button">上一处</button>
-          <span class="count"></span>
-          <button class="btn primary next" type="button">下一处</button>
-          <a class="btn primary to-install" href="#install" hidden>去安装</a>
-        </div>
-        <button class="again" type="button">重新选设备</button>
-      </div>
-    </div>
-
-    <section id="basics">
-      <h2>先记住三件事</h2>
-      <div class="three">
-        <div>
-          <h3>找聊天在左边，调设置在右边</h3>
-          <p class="for-desk">左栏找聊天，中间聊天，右上角的图标打开「聊天工具箱」。</p>
-          <p class="for-phone">左上角的「☰」找聊天，右上角的图标打开「聊天工具箱」。</p>
-        </div>
-        <div>
-          <h3>两个工具箱，管的东西不一样</h3>
-          <p>「聊天工具箱」管正在聊的这张卡。「全局工具箱」管酒馆里装的所有预设、世界书和插件。</p>
-        </div>
-        <div>
-          <h3>设置分「全局」和「本卡专用」</h3>
-          <p>「全局」所有卡都用。「本卡专用」只在打开这张卡时换上，离开后换回全局。</p>
-        </div>
-      </div>
-      <img src="img/card-switch.webp" width="1400" height="878" loading="lazy" alt="从夜沉换到沈清辞后，预设从「日常轻聊」换成「沉浸长篇 v3」，模型也换了，并弹出提示">
-    </section>
-
-    <section id="install">
-      <h2>安装</h2>
-      <div class="two">
-        <div>
-          <ol class="steps">
-            <li>打开酒馆顶栏的「扩展」，点「安装扩展程序」。</li>
-            <li>粘贴这个地址，点「只给我安装」。
-              <div class="copy">
-                <code id="repo">https://github.com/RebBirdTD/SillyTavern-RedBird-Tools</code>
-                <button class="btn" id="copy" type="button">复制</button>
-              </div>
-            </li>
-            <li>装好后刷新页面。</li>
-          </ol>
-          <p class="note">工具箱在酒馆 1.19 上测试，更早的版本没有测过。玩 MVU 变量卡，还要安装酒馆助手（JS-Slash-Runner）。</p>
-        </div>
-        <a href="img/install.webp"><picture><source media="(max-width: 760px)" srcset="img/install-phone.webp" width="1000" height="748"><img src="img/install.webp" width="1600" height="1000" loading="lazy" alt="安装步骤图：1 点顶栏的扩展图标，2 点「安装扩展程序」，3 粘贴地址，4 点「只给我安装」"></picture></a>
-      </div>
-      <div class="two">
-        <div>
-          <h3>装好后做这三步</h3>
-          <ol class="steps">
-            <li>打开一段聊天，点输入框旁边的魔法棒，再点「打开红鸟三栏界面」。</li>
-            <li class="for-desk">点左栏的「导入文件」，选一张角色卡。</li>
-            <li class="for-phone">回到首页，点「导入文件」，选一张角色卡。</li>
-            <li>打开这张卡。右上角的工具箱图标上有数字时，点开，照「需要注意」里的提示处理。</li>
-          </ol>
-        </div>
-        <div class="shot">
-          <img class="for-desk" src="img/d-shell.webp" width="960" height="560" loading="lazy" alt="魔法棒菜单，最下面一项是「打开红鸟三栏界面」">
-          <img class="for-phone" src="img/p-shell.webp" width="780" height="808" loading="lazy" alt="手机上的魔法棒菜单，最下面一项是「打开红鸟三栏界面」">
-        </div>
-      </div>
-    </section>
-
-    <section id="questions">
-      <h2>你想做什么</h2>
-      <ul class="rows">
-        <li><a href="features.html#import">一次导入角色卡和配套的预设、世界书</a></li>
-        <li><a href="features.html#update-card">换成新版角色卡，保留聊天记录</a></li>
-        <li><a href="features.html#recent">找回以前的聊天</a></li>
-        <li><a href="features.html#issues">查这张卡哪里不对劲</a></li>
-        <li><a href="features.html#per-card">让每张卡用自己的预设和模型</a></li>
-        <li><a href="features.html#background">换聊天背景</a></li>
-        <li><a href="features.html#look">让背景图上的字更清楚</a></li>
-        <li><a href="features.html#cost">查这一轮为什么这么贵</a></li>
-        <li class="for-phone"><a href="features.html#slow">让手机打开酒馆更快</a></li>
-        <li><a href="features.html#shell">换回酒馆原来的界面</a></li>
-      </ul>
-      <a class="more" href="features.html">查看全部功能 ›</a>
-    </section>
-  </div>
+<section class="box" id="install">
+  <h2>安装</h2>
+  <ol>
+    <li>在酒馆顶栏点「扩展」，再点「安装扩展程序」。</li>
+    <li>粘贴这个地址，点「只给我安装」。
+      <div class="copy"><code>https://github.com/RebBirdTD/SillyTavern-RedBird-Tools</code><button id="copy">复制</button></div></li>
+    <li>刷新页面，打开一段聊天。</li>
+    <li>点输入框旁边的魔法棒，再点「打开红鸟三栏界面」。</li>
+  </ol>
+</section>
+<section class="box">
+  <h2>最近更新</h2>
+  <ul class="news">
+    <li><time>12-14</time>查看发给 AI 的内容时，不用来回翻页</li>
+    <li><time>12-14</time>聊天背景图可以调得更亮</li>
+    <li><time>12-12</time>能导入更多角色卡</li>
+  </ul>
+  <a class="more" href="https://github.com/RebBirdTD/SillyTavern-RedBird-Tools/blob/main/CHANGELOG.md">全部更新 ↗</a><a class="more" href="https://github.com/RebBirdTD/SillyTavern-RedBird-Tools#readme">全部功能 ↗</a>
+</section>
 </main>
-
-<footer>
-  <div class="wrap">
-    <p>红鸟工具箱免费开源，许可证是 GNU AGPL-3.0。</p>
-    <p>图里的角色、聊天和花费都是示例。</p>
-  </div>
-</footer>
-
-<script src="site.js"></script>
+<footer>图里的角色、聊天和花费都是示例。</footer>
+<script>
+document.querySelectorAll('.switch button').forEach(b => b.onclick = () => { document.documentElement.dataset.device = localStorage.device = b.value; });
+const copy = document.getElementById('copy');
+copy.onclick = async () => { await navigator.clipboard.writeText(copy.previousElementSibling.textContent); copy.textContent = '已复制'; setTimeout(() => copy.textContent = '复制', 2000); };
+</script>
 </body>
 </html>
