@@ -32,7 +32,7 @@ header{position:sticky;top:0;z-index:5;background:var(--bg)}
 header .in{display:flex;align-items:center;justify-content:space-between;height:60px}
 header b{display:flex;align-items:center;gap:8px}
 header img{width:28px}
-nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;font-size:16px}
+nav>a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;font-size:16px}
 .hero{padding:clamp(36px,5vw,64px) 0 clamp(48px,6vw,80px);text-align:center}
 h1{font-size:clamp(40px,6.4vw,64px);line-height:1.15;font-weight:700}
 .hero p{margin:18px auto 0;max-width:40em;font-size:21px}
@@ -114,9 +114,8 @@ h1 span,h2 span{display:inline-block}
   .list{grid-template-columns:minmax(0,1fr);gap:22px}
   .inst{grid-template-columns:minmax(0,1fr);gap:28px}
   .news li{gap:14px}
-  nav a{padding:0 10px}
 }
-nav a:last-child{min-height:36px;margin-left:8px;padding:0 18px;border-radius:18px;background:var(--ink);color:#fff;font-weight:600}
+nav>a{min-height:36px;padding:0 18px;border-radius:18px;background:var(--ink);color:#fff;font-weight:600}
 .pair:not(.sw) .card{display:flex;flex-direction:column}
 .pair:not(.sw) .card p{margin-bottom:28px}
 .pair:not(.sw) .card>img{margin-top:auto}
@@ -461,14 +460,21 @@ dialog.full[open]{display:block;width:100vw;max-width:none;height:100dvh;max-hei
   .card h3{margin-bottom:12px!important;font-size:21px}
 }
 @media(max-width:350px){
-  nav a:first-child{display:none}
-  nav a{white-space:nowrap}
 }
-/* 语言入口：窄屏只留语言和安装 */
+/* 语言切换 */
 header b,nav{white-space:nowrap}
-nav{display:flex}
-@media(max-width:480px){nav a[href="#ui"]{display:none}}
-@media(max-width:350px){header b{font-size:15px}nav a{padding:0 7px}}
+nav{display:flex;align-items:center;gap:14px}
+.lang{display:flex;align-items:center}
+.lang svg{width:20px;margin-right:8px;fill:none;stroke:var(--sub);stroke-width:1.6}
+.lang span,.lang a{display:flex;align-items:center;justify-content:center;min-width:46px;min-height:36px;padding:0 10px;color:var(--sub);font-size:14px;font-weight:600;line-height:1}
+.lang div{display:flex;border-radius:18px;background:#e3e3e8}
+.lang span{border-radius:18px;background:#fff;box-shadow:inset 0 0 0 3px #e3e3e8;color:var(--ink)}
+.lang a:hover{color:var(--ink)}
+@media(max-width:480px){nav{gap:8px}nav>a{padding:0 14px}.lang svg{width:18px;margin-right:5px}.lang span,.lang a{min-width:40px;padding:0 6px}}
+@media(max-width:389px){header b{gap:5px;font-size:16px}header img{width:24px;height:24px}nav>a{padding:0 11px}}
+@media(max-width:350px){.lang svg{display:none}header b{font-size:14px}.lang span,.lang a{min-width:36px;padding:0 4px;font-size:13px}nav{gap:6px}nav>a{padding:0 11px;font-size:14px}}
+.tb{margin-left:-3px}
+@media(max-width:430px){.tb{display:none}}
 /* 英文字更长：允许折行，配置卡片收紧 */
 #ui .tabs button{flex:1 1 auto;padding:0 12px;text-align:center}
 .who{gap:0 24px}
@@ -490,7 +496,7 @@ nav{display:flex}
 </style>
 </head>
 <body>
-<header><div class="in"><b><img width="28" height="28" src="../favicon.svg" alt="">RedBird Toolbox</b><nav><a href="#ui">Features</a><a href="../" lang="zh-CN" hreflang="zh-CN">中文</a><a href="#install" data-copy>Install</a></nav></div></header>
+<header><div class="in"><b><img width="28" height="28" src="../favicon.svg" alt="">RedBird<span class="tb">Toolbox</span></b><nav><div class="lang" role="group" aria-label="Language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5.5 5 12.5 0 18M12 3c-5 5.5-5 12.5 0 18"/></svg><div><a href="../" lang="zh-CN" hreflang="zh-CN" aria-label="中文">中文</a><span aria-current="true">EN</span></div></div><a href="#install" data-copy>Install</a></nav></div></header>
 <div class="hero"><div class="in"><h1><span>SillyTavern,</span> <span>made simple</span><i>.</i></h1>
 <p>A cleaner UI layer for desktop and mobile. It never reads your API keys, and you can switch back in one click.</p>
 <a class="btn" href="#install" data-copy>Install</a><p class="free">A free, open-source extension</p>
