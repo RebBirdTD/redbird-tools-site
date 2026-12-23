@@ -229,21 +229,25 @@ dialog.full[open]{display:block;width:100vw;max-width:none;height:100dvh;max-hei
 }
 .saves{margin-top:24px;padding-top:36px;padding-bottom:36px}
 .saves{display:block;text-align:center}
-.win{display:grid;grid-template-columns:0.5020fr 1.4568fr;gap:16px;width:min(100%,(100svh - 230px)*1.959);margin:28px auto 0}
+.win{position:relative;width:min(94%,(100svh - 270px)*1.594);margin:28px auto 26px}
 .win img{display:block;width:100%;height:auto;border-radius:16px}
+.win img:first-child{filter:brightness(.6)}
+.win img+img{position:absolute;left:-3%;bottom:-5%;width:39%;border-radius:18px;box-shadow:0 0 0 1px #ffffff2e,0 18px 50px #0009}
 /* 点头像，四格当场换成那张卡的一套 */
-/* 换张卡：左边选角色，中间是这张卡的聊天，右边浮着它的一套配置 */
-.kit{--h:clamp(300px,100svh - 400px,440px);display:grid;grid-template-columns:200px minmax(0,1fr) 250px;align-items:center;gap:32px;max-width:1040px;margin:36px auto 0;padding:28px 44px 0 28px}
-.who{display:grid;gap:12px}
-.who button{display:flex;align-items:center;gap:14px;padding:12px 14px;border:0;border-radius:20px;background:none;color:var(--sub);font:inherit;font-size:20px;font-weight:600;line-height:1.35;text-align:left;white-space:nowrap;cursor:pointer;transition:background .3s,color .3s}
+/* 换张卡：上面选角色，下面卡片里是它的聊天和一套配置，尖角指着选中的角色 */
+.kit{max-width:860px;margin:24px auto 0}
+.set{--h:clamp(270px,100svh - 460px,440px);display:grid;grid-template-columns:minmax(0,1fr) 290px;align-items:center;padding:28px 56px 0 40px}
+.who{display:grid;grid-template-columns:repeat(2,190px);justify-content:center}
+.who button{position:relative;display:flex;align-items:center;justify-content:center;gap:14px;padding:4px 0 20px;border:0;background:none;color:var(--sub);font:inherit;font-size:20px;font-weight:600;line-height:1.35;text-align:left;white-space:nowrap;cursor:pointer;transition:color .3s}
 .who small{display:block;color:var(--sub);font-size:14px;font-weight:400}
-.who img{display:block;flex:none;width:64px;height:64px;border-radius:50%;object-fit:cover;opacity:.5;transition:opacity .3s}
-.who [aria-pressed=true]{background:#fff;color:var(--ink)}
+.who img{display:block;flex:none;width:60px;height:60px;border-radius:50%;object-fit:cover;opacity:.45;transition:opacity .3s}
+.who [aria-pressed=true]{color:var(--ink)}
+.who [aria-pressed=true]::after{content:"";position:absolute;left:50%;bottom:-1px;margin-left:-14px;border:14px solid transparent;border-top:0;border-bottom-color:var(--bg)}
 .who [aria-pressed=true] img{opacity:1}
 .talk{display:grid;align-self:end;height:var(--h);border-radius:22px 22px 0 0;overflow:hidden;box-shadow:0 12px 40px #0002}
 .talk img{display:block;width:100%;height:auto}
-.kit ul{position:relative;display:grid;gap:12px;margin:0 0 28px -46px;padding:0;list-style:none}
-.kit li{display:flex;align-items:center;gap:14px;min-width:0;padding:12px 16px;border-radius:18px;background:#fff;box-shadow:0 8px 28px #0000001f;transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
+.kit ul{position:relative;display:grid;gap:10px;margin:0 0 24px -46px;padding:0;list-style:none}
+.kit li{display:flex;align-items:center;gap:14px;min-width:0;padding:8px 16px;border-radius:18px;background:#fff;box-shadow:0 8px 28px #0000001f;transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
 .kit li:nth-child(odd){transform:translateX(22px)}
 .kit.two li{transform:translateX(22px)}
 .kit.two li:nth-child(odd){transform:none}
@@ -261,9 +265,7 @@ dialog.full[open]{display:block;width:100vw;max-width:none;height:100dvh;max-hei
 .tip{margin:22px 0 0;text-align:center}
 .tip b{display:block;color:var(--ink);font-size:20px}
 @media(max-width:820px){
-  .kit{grid-template-columns:150px minmax(0,1fr) 210px;gap:18px;padding:20px 34px 0 16px}
-  .who button{gap:10px;padding:10px;font-size:17px}
-  .who img{width:48px;height:48px}
+  .set{grid-template-columns:minmax(0,1fr) 240px;padding:24px 40px 0 24px}
 }
 .kit .x,.kit .y{grid-area:1/1;transition:opacity .4s}
 .kit .y,.kit.two .x{opacity:0}
@@ -347,11 +349,11 @@ dialog.full[open]{display:block;width:100vw;max-width:none;height:100dvh;max-hei
   .can{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
   .can button{gap:5px;min-height:40px;padding:0 4px;border-radius:20px;font-size:15px}
   .can svg{width:19px}
-  .kit{--h:clamp(250px,100svh - 344px,390px);display:block;padding:12px 12px 0}
-  .who{grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
-  .who button{gap:10px;padding:8px 10px;border-radius:16px;font-size:17px}
+  .set{--h:clamp(236px,100svh - 358px,390px);display:block;padding:12px 12px 0}
+  .kit{margin-top:14px}
+  .who{grid-template-columns:repeat(2,min(160px,50%))}
+  .who button{gap:10px;padding:2px 0 18px;font-size:17px}
   .who small{font-size:13px}
-  .who img{width:44px;height:44px}
   .talk{position:relative;border-radius:18px 18px 0 0;box-shadow:none}
   .talk::after{content:"";position:absolute;inset:auto 0 0;height:165px;background:linear-gradient(#f5f5f700,var(--bg) 46%)}
   .kit ul{grid-template-columns:1fr 1fr;gap:8px;margin:-140px 8px 0;padding-bottom:12px}
@@ -363,7 +365,6 @@ dialog.full[open]{display:block;width:100vw;max-width:none;height:100dvh;max-hei
   .line img,.line svg{width:26px;height:26px;border-radius:0}
   .tip{margin-top:12px;font-size:15px}
   .tip b{font-size:17px}
-  #switch .hd+.card{margin-top:14px}
   .split{--h:clamp(230px,100svh - 292px,520px);display:block;margin-top:16px}
   .tool{max-width:380px;margin:0 auto}
   .menu .on{clip-path:inset(0 15.5% 0 0);animation:drawer 8s infinite both}
@@ -394,7 +395,7 @@ dialog.full[open]{display:block;width:100vw;max-width:none;height:100dvh;max-hei
   .film.tall{display:block;width:min(100%,(100svh - 260px)*39/50);margin:28px auto 0;border-radius:26px}
   section{padding:88px 0}
   /* 间距：图和说明 12，同级 16，卡片标题 20，大标题 36，两节之间 88 */
-  .film.tall,.list,.news,.inst,#switch .hd+.card{margin-top:36px}
+  .film.tall,.list,.news,.inst{margin-top:36px}
   .pair{margin-top:16px}
   #bulk .list{margin-top:20px}
   .card h3{margin-bottom:20px!important}
@@ -484,19 +485,19 @@ dialog.full[open]{display:block;width:100vw;max-width:none;height:100dvh;max-hei
 <section class="g" id="chat"><div class="in"><div class="hd"><h2><span>快速切换</span><span>聊天配置</span><i>。</i></h2><p class="small">右上角「聊天工具箱」里都能换</p><div class="can" role="group" aria-label="聊天工具箱里能换的"><button data-to="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.500 5.500A2 2 0 0 1 7.500 3.500H19v17H7.500a2 2 0 0 1-2-2zM5.500 18.500a2 2 0 0 1 2-2H19"/></svg>世界书</button><button data-to="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h7m4 0h5M4 17h3m4 0h9"/><circle cx="13" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>预设</button><button data-to="1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="3"/><path d="M10 3v3m4-3v3m-4 12v3m4-3v3M3 10h3m-3 4h3m12-4h3m-3 4h3"/></svg>模型</button><button data-to="2"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.500" r="4"/><path d="M4.500 20c.8-4 3.700-6 7.500-6s6.700 2 7.500 6"/></svg>用户人设</button><button data-to="3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.500" r="5"/><circle cx="8" cy="15" r="5"/><circle cx="16" cy="15" r="5"/></svg>美化</button><button data-to="3"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="5" width="17" height="14" rx="2.500"/><circle cx="8.500" cy="10" r="1.500"/><path d="m4 17 5-4 3.500 2.500L16 12l4.500 4"/></svg>背景</button></div></div>
 <div class="split"><div><h3>顶栏，点一下就换</h3><div class="look"><div><img src="img/chat-page.webp" width="2400" height="1500" loading="lazy" alt="聊天页，最上面一排是存档、预设、模型、世界书和用户人设"><i style="--l:11.76%;--w:14.81%;--pl:-105%;--pw:34%"><b>存档</b></i><i style="--l:59.35%;--w:9.03%;--pl:5.15%;--pw:21.08%"><b>预设</b></i><i style="--l:68.80%;--w:11.66%;--pl:27.21%;--pw:27.21%"><b>模型</b></i><i style="--l:80.88%;--w:4.31%;--pl:55.39%;--pw:10.05%"><b>世界书</b></i><i style="--l:85.61%;--w:8.61%;--pl:66.42%;--pw:20.10%"><b>用户人设</b></i></div></div></div>
 <div><h3>聊天工具箱，全部都在</h3><div class="tool"><img src="img/toolbox-head.webp" width="780" height="204" loading="lazy" alt="聊天工具箱，角色档案"><div class="roll" tabindex="0" role="region" aria-label="聊天工具箱，可以上下滑动"><img src="img/toolbox-body.webp" width="780" height="1972" loading="lazy" alt="从上到下：世界书、预设和模型、用户人设、美化和背景"></div></div></div></div>
-<div class="card wide saves"><div><h3>所有聊天，都在左栏</h3><p>像聊天软件一样，过往聊天和存档都在。</p></div><div class="win"><img src="img/side-list.webp" width="620" height="1235" loading="lazy" alt="左栏的最近列表：置顶、今天、昨天聊过的都在"><img src="img/side-saves.webp" width="1400" height="961" loading="lazy" alt="存档窗口：岚烛的三个存档，写着时间和条数"></div><div class="menu"><div class="dev"><div class="sc"><img src="img/talk-phone.webp" width="780" height="1600" loading="lazy" alt="手机聊天页，左上角是菜单"><b></b><img class="on" src="img/side-phone.webp" width="780" height="1600" loading="lazy" alt="左侧栏打开：最近列表里有置顶的存档和聊过的几张卡"></div></div></div></div></div></section>
+<div class="card wide saves"><div><h3>所有聊天，都在左栏</h3><p>像聊天软件一样，点一条就接着聊。</p></div><div class="win"><img src="img/side-desk.webp" width="2000" height="1255" loading="lazy" alt="酒馆窗口，左栏列着置顶、今天和昨天的聊天，右边是正在聊的岚烛"><img src="img/side-list.webp" width="518" height="764" loading="lazy" alt="放大的左栏：每条聊天写着角色、存档名、时间和最后一句"></div><div class="menu"><div class="dev"><div class="sc"><img src="img/talk-phone.webp" width="780" height="1600" loading="lazy" alt="手机聊天页，左上角是菜单"><b></b><img class="on" src="img/side-phone.webp" width="780" height="1600" loading="lazy" alt="左侧栏打开：最近列表里有置顶的存档和聊过的几张卡"></div></div></div></div></div></section>
 
 <section class="w" id="switch"><div class="in"><div class="hd"><h2><span>换张卡，</span><span>配置自动换好</span><i>。</i></h2><p>每张卡记住自己的一套，打开就自动换上。</p></div>
-<div class="card kit"><div class="who" role="group" aria-label="换一张角色卡"><button aria-pressed="true"><img src="img/face-bright.webp" width="300" height="300" loading="lazy" alt=""><span><small>角色</small>橙月</span></button><button aria-pressed="false"><img src="img/face-dark.webp" width="300" height="300" loading="lazy" alt=""><span><small>角色</small>温若棠</span></button></div>
-<div class="talk"><img class="x" src="img/talk-bright.webp" width="780" height="1160" loading="lazy" alt="和橙月的聊天，浅色美化，用户人设是军人赤羽"><img class="y" src="img/talk-dark.webp" width="780" height="1160" loading="lazy" alt="和温若棠的聊天，深色美化，用户人设是文人赤羽"></div>
-<ul><li><span class="pic line"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h7m4 0h5M4 17h3m4 0h9"/><circle cx="13" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></span><div><small>预设</small><b><span class="x">轻松日常</span><span class="y">细腻长文</span></b></div></li><li><span class="pic line"><img class="x" src="img/logo-deepseek.svg" width="60" height="60" loading="lazy" alt=""><img class="y" src="img/logo-claude.svg" width="60" height="60" loading="lazy" alt=""></span><div><small>模型</small><b><span class="x">DeepSeek</span><span class="y">Claude</span></b></div></li><li><span class="pic"><img class="x" src="img/me-soldier.webp" width="420" height="420" loading="lazy" alt=""><img class="y" src="img/me-scholar.webp" width="420" height="420" loading="lazy" alt=""></span><div><small>用户人设</small><b><span class="x">赤羽 · 军人</span><span class="y">赤羽 · 文人</span></b></div></li><li><span class="pic"><img class="x" src="img/look-bright.webp" width="400" height="400" loading="lazy" alt=""><img class="y" src="img/look-dark.webp" width="400" height="400" loading="lazy" alt=""></span><div><small>美化</small><b><span class="x">浅色</span><span class="y">深色</span></b></div></li></ul></div>
+<div class="kit"><div class="who" role="group" aria-label="换一张角色卡"><button aria-pressed="true"><img src="img/face-bright.webp" width="300" height="300" loading="lazy" alt=""><span><small>角色</small>橙月</span></button><button aria-pressed="false"><img src="img/face-dark.webp" width="300" height="300" loading="lazy" alt=""><span><small>角色</small>温若棠</span></button></div>
+<div class="card set"><div class="talk"><img class="x" src="img/talk-bright.webp" width="780" height="1160" loading="lazy" alt="和橙月的聊天，浅色美化，用户人设是军人赤羽"><img class="y" src="img/talk-dark.webp" width="780" height="1160" loading="lazy" alt="和温若棠的聊天，深色美化，用户人设是文人赤羽"></div>
+<ul><li><span class="pic line"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h7m4 0h5M4 17h3m4 0h9"/><circle cx="13" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></span><div><small>预设</small><b><span class="x">轻松日常</span><span class="y">细腻长文</span></b></div></li><li><span class="pic line"><img class="x" src="img/logo-deepseek.svg" width="60" height="60" loading="lazy" alt=""><img class="y" src="img/logo-claude.svg" width="60" height="60" loading="lazy" alt=""></span><div><small>模型</small><b><span class="x">DeepSeek</span><span class="y">Claude</span></b></div></li><li><span class="pic"><img class="x" src="img/me-soldier.webp" width="420" height="420" loading="lazy" alt=""><img class="y" src="img/me-scholar.webp" width="420" height="420" loading="lazy" alt=""></span><div><small>用户人设</small><b><span class="x">赤羽 · 军人</span><span class="y">赤羽 · 文人</span></b></div></li><li><span class="pic"><img class="x" src="img/look-bright.webp" width="400" height="400" loading="lazy" alt=""><img class="y" src="img/look-dark.webp" width="400" height="400" loading="lazy" alt=""></span><div><small>美化</small><b><span class="x">浅色</span><span class="y">深色</span></b></div></li></ul></div></div>
 <p class="tip"><b>换预设，模型自动跟着换</b>给预设指定一次模型，以后选它就自动切过去。</p></div></section>
 
 <section class="k" id="import"><div class="in"><div class="hd"><h2><span>多文件导入，</span><span>一键分类</span><i>。</i></h2><p>角色卡、世界书、预设、美化、正则、脚本，一起放进来。</p></div>
 <video class="film wide" src="video/import.mp4" poster="img/import-poster.webp" width="1440" height="900" muted loop playsinline preload="none" aria-label="点导入文件，13 个不同的文件一起放进去，红鸟认出每个文件的类型，一次装好"></video><video class="film tall" src="video/import-phone.mp4" poster="img/import-phone-poster.webp" width="780" height="1000" muted loop playsinline preload="none" aria-label="点导入文件，13 个不同的文件一起放进去，红鸟认出每个文件的类型，一次装好"></video></div></section>
 
 <section class="g" id="bulk"><div class="in">
-<div class="pin"><div class="stick"><div class="hd"><h2><span>批量修改</span><i>。</i></h2><p>角色卡、预设、美化、世界书都可以。</p></div><div class="cam side own"><div class="seg" role="group" aria-label="选择要管理的内容"><button aria-pressed="true"><b>批量管理角色卡</b><small>勾选几张，一起打标签、置顶、导出或删除</small></button><button aria-pressed="false"><b>画廊、列表，随时切换</b><small>想看图用画廊，卡多了用列表</small></button><button aria-pressed="false"><b><span>预设、美化、世界书</span><span>分文件夹</span></b><small>整本整套地移动、删除</small></button><button aria-pressed="false"><b>改一本世界书里的条目</b><small>几条一起开关、换位置、移到别的书</small></button><button aria-pressed="false"><b>角色配置总表</b><small>每张卡用哪个预设、模型和用户人设，一张表看完、直接改</small></button></div><div class="say"><h3>批量管理角色卡</h3><h3>画廊、列表，随时切换</h3><h3><span>预设、美化、世界书</span><span>分文件夹</span></h3><h3>改一本世界书里的条目</h3><h3>角色配置总表</h3></div><div class="scr"><div class="v fade"><picture><source media="(max-width:600px)" srcset="img/cards-tag-phone.webp" width="780" height="1240"><img src="img/cards-tag-desk.webp" width="1500" height="1105" loading="lazy" alt="角色卡管理：勾选了三张卡，可以一起加减标签、置顶、导出或删除"></picture></div><div class="v fade flip" hidden><picture><source media="(max-width:600px)" srcset="img/cards-grid-phone.webp" width="780" height="1240"><img src="img/cards-grid-desk.webp" width="1500" height="1105" loading="lazy" alt="角色卡画廊：大图封面"></picture><picture hidden><source media="(max-width:600px)" srcset="img/cards-list-phone.webp" width="780" height="1240"><img src="img/cards-list-desk.webp" width="1500" height="1105" loading="lazy" alt="角色卡列表：一行一张，写着标签和上次聊的时间"></picture><div class="sw" role="group" aria-label="切换画廊和列表"><button aria-pressed="true">画廊</button><button aria-pressed="false">列表</button></div></div><div class="v fade lib" hidden><div class="trio"><img src="img/lib-presets.webp" width="900" height="1722" loading="lazy" alt="预设库：按文件夹放好，勾选了几个预设"><img src="img/lib-looks.webp" width="900" height="1722" loading="lazy" alt="美化库：按文件夹放好，勾选了几套美化"><img src="img/lib-lores.webp" width="900" height="1722" loading="lazy" alt="世界书库：按文件夹放好，勾选了几本世界书"></div><img class="one" src="img/lib-phone.webp" width="780" height="1240" loading="lazy" alt="预设库：按文件夹放好，勾选了两个预设"></div><div class="v fade" hidden><picture><source media="(max-width:600px)" srcset="img/bulk-lore-phone.webp" width="780" height="1240"><img src="img/bulk-lore-desk.webp" width="1600" height="972" loading="lazy" alt="世界书“萤火森林”：勾选了几个条目，可以一起开关、改触发方式、换位置或移动"></picture></div><div class="v fade" hidden><picture><source media="(max-width:600px)" srcset="img/bulk-table-phone.webp" width="780" height="1240"><img src="img/bulk-table-desk.webp" width="1600" height="972" loading="lazy" alt="角色配置总表：每张卡一行，列出预设、模型、用户人设和美化"></picture></div></div></div></div></div></div></section>
+<div class="pin"><div class="stick"><div class="hd"><h2><span>批量修改</span><i>。</i></h2><p>角色卡、预设、美化、世界书都可以。</p></div><div class="cam side own"><div class="seg" role="group" aria-label="选择要管理的内容"><button aria-pressed="true"><b>批量管理角色卡</b><small>勾选几张，一起打标签、置顶、导出或删除</small></button><button aria-pressed="false"><b>多视图角色卡库</b><small>画廊看大图，列表看简介和标签，随时切换</small></button><button aria-pressed="false"><b><span>管理/分组</span><span>预设、美化、世界书</span></b><small>放进文件夹，一起移动或删除</small></button><button aria-pressed="false"><b>批量管理世界书条目</b><small>勾选几条，一起开关、换位置、移到别的书</small></button><button aria-pressed="false"><b>统一管理角色配置</b><small>每张卡用哪个预设、模型和用户人设，一张表看完、直接改</small></button></div><div class="say"><h3>批量管理角色卡</h3><h3>多视图角色卡库</h3><h3><span>管理/分组</span><span>预设、美化、世界书</span></h3><h3>批量管理世界书条目</h3><h3>统一管理角色配置</h3></div><div class="scr"><div class="v fade"><picture><source media="(max-width:600px)" srcset="img/cards-tag-phone.webp" width="780" height="1240"><img src="img/cards-tag-desk.webp" width="1500" height="1105" loading="lazy" alt="角色卡管理：勾选了三张卡，可以一起加减标签、置顶、导出或删除"></picture></div><div class="v fade flip" hidden><picture><source media="(max-width:600px)" srcset="img/cards-grid-phone.webp" width="780" height="1240"><img src="img/cards-grid-desk.webp" width="1500" height="1105" loading="lazy" alt="角色卡画廊：大图封面"></picture><picture hidden><source media="(max-width:600px)" srcset="img/cards-list-phone.webp" width="780" height="1240"><img src="img/cards-list-desk.webp" width="1500" height="1105" loading="lazy" alt="角色卡列表：一行一张，写着标签和上次聊的时间"></picture><div class="sw" role="group" aria-label="切换画廊和列表"><button aria-pressed="true">画廊</button><button aria-pressed="false">列表</button></div></div><div class="v fade lib" hidden><div class="trio"><img src="img/lib-presets.webp" width="900" height="1722" loading="lazy" alt="预设库：按文件夹放好，勾选了几个预设"><img src="img/lib-looks.webp" width="900" height="1722" loading="lazy" alt="美化库：按文件夹放好，勾选了几套美化"><img src="img/lib-lores.webp" width="900" height="1722" loading="lazy" alt="世界书库：按文件夹放好，勾选了几本世界书"></div><img class="one" src="img/lib-phone.webp" width="780" height="1240" loading="lazy" alt="预设库：按文件夹放好，勾选了两个预设"></div><div class="v fade" hidden><picture><source media="(max-width:600px)" srcset="img/bulk-lore-phone.webp" width="780" height="1240"><img src="img/bulk-lore-desk.webp" width="1600" height="972" loading="lazy" alt="世界书“萤火森林”：勾选了几个条目，可以一起开关、改触发方式、换位置或移动"></picture></div><div class="v fade" hidden><picture><source media="(max-width:600px)" srcset="img/bulk-table-phone.webp" width="780" height="1240"><img src="img/bulk-table-desk.webp" width="1600" height="972" loading="lazy" alt="统一管理角色配置：每张卡一行，列出预设、模型、用户人设和美化"></picture></div></div></div></div></div></div></section>
 
 <section class="g"><div class="in"><div class="hd"><h2>更多功能<i>。</i></h2></div>
 <ul class="list">
@@ -521,12 +522,14 @@ dialog.full[open]{display:block;width:100vw;max-width:none;height:100dvh;max-hei
 <div class="faq"><h3>常见问题</h3>
 <details><summary>需要什么版本的酒馆？</summary>
 <div><p>在酒馆 1.19 上开发和测试，更早的版本没有测过。</p></div></details>
-<details><summary>更新不了怎么办？</summary>
-<div><ul><li><b>在国内：</b>多半是连不上 GitHub。在运行酒馆的设备上打开 VPN，再更新一次。</li>
-<li><b>在国外：</b>可能是浏览器缓存。清掉缓存，刷新页面再试。</li>
+<details><summary>安装或更新不了怎么办？</summary>
+<div><ul><li><b>检查 VPN：</b>安装和更新都要连上 GitHub，在运行酒馆的设备上打开 VPN 再试。</li>
+<li><b>清理缓存：</b>清掉浏览器缓存，刷新页面。</li>
 <li><b>还是不行：</b>在「管理扩展程序」里删除红鸟工具箱，再重新安装。设置会保留。</li></ul></div></details>
-<details><summary>我的美化和红鸟冲突，界面乱了怎么办？</summary>
-<div><p>让 AI 帮你改。趁界面还乱着，打开「排查信息」，勾上「附上自定义 CSS 全文」，点「复制」。发给你常用的 AI，说清哪里不对，再把它改好的 CSS 贴回酒馆的「自定义 CSS」。</p></div></details>
+<details><summary>用了别的美化，界面乱了怎么办？</summary>
+<div><ul><li><b>先换成红鸟自带的美化：</b>在「全局工具箱 › 美化」里选深色、浅色或护眼。它专为新界面做，电脑和手机都适配，推荐直接用。</li>
+<li><b>想继续用原来的：</b>换几套美化对比。只有某一套会乱，就是那套和新界面冲突，改它一个文件就行。</li>
+<li><b>不会改可以找 AI：</b>用着那套美化时打开「排查信息」，勾上「附上自定义 CSS 全文」，复制发给 AI，再把改好的贴回酒馆的「自定义 CSS」。</li></ul></div></details>
 <details><summary>花费明细或自动切换模型没反应？</summary>
 <div><p>这两项目前只支持 Chat Completion。接口返回金额时，才会显示花费。自动切换模型要在酒馆里开着「将预设与 API 配置绑定」；卡单独指定过模型时，用卡自己的。</p></div></details>
 <details><summary>想换回酒馆原来的界面？</summary>
