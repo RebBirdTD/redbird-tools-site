@@ -233,11 +233,8 @@ dialog.full[open]{display:block;width:100vw;max-width:none;height:100dvh;max-hei
 /* 顶栏特写：名字标在真实按钮上方 */
 .look{position:relative;container-type:inline-size;margin-top:40px;padding-top:92px;border-radius:28px;background:#0b0b0c;overflow:hidden}
 .look div{position:relative;aspect-ratio:1904/860}
-.look::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,#0b0b0c);transition:opacity .5s 1s}
-.look img{position:absolute;left:0;top:0;width:100%;height:auto;transform-origin:0 0;transform:translateX(-26.05%) scale(1.2605);transition:transform 1s cubic-bezier(.7,0,.15,1)}
-.look i{transition:opacity .35s calc(.85s + var(--n)*.12s)}
-.look.far img{transform:translate(11%,-3%) scale(.78)}
-.look.far i,.look.far::after{opacity:0}
+.look::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,#0b0b0c)}
+.look img{position:absolute;left:0;top:0;width:100%;height:auto;transform-origin:0 0;transform:translateX(-26.05%) scale(1.2605)}
 .look i{position:absolute;left:var(--l);width:var(--w);top:2.3%;height:6.5%;border-radius:10px;box-shadow:inset 0 0 0 2px #fff;font-style:normal}
 .look i::before{content:"";position:absolute;left:50%;bottom:100%;width:2px;height:34px;margin-left:-1px;background:#fff}
 .look b{position:absolute;left:50%;bottom:calc(100% + 40px);transform:translateX(-50%);color:#fff;font-size:1.75cqw;font-weight:600;line-height:1.3;white-space:nowrap}
@@ -245,7 +242,6 @@ dialog.full[open]{display:block;width:100vw;max-width:none;height:100dvh;max-hei
   .look{margin-top:24px;padding-top:70px;border-radius:22px}
   .look div{aspect-ratio:816/480}
   .look img{transform:translateX(-194.12%) scale(2.9412)}
-  .look.far img{transform:translate(4%,-9%) scale(.92)}
   .look i{left:var(--pl);width:var(--pw);top:4.2%;height:11.7%}
   .look i:first-of-type{display:none}
   .look i::before{height:24px}
@@ -254,29 +250,36 @@ dialog.full[open]{display:block;width:100vw;max-width:none;height:100dvh;max-hei
 .saves{margin-top:24px;padding-top:36px;padding-bottom:36px}
 .win{display:block;width:100%;height:auto;border-radius:12px}
 /* 点头像，四格当场换成那张卡的一套 */
-.kit{margin-top:44px;padding:36px 40px 32px;text-align:center}
-.who{display:flex;justify-content:center;gap:48px}
-.who button{padding:0;border:0;background:none;color:var(--sub);font:inherit;font-size:17px;cursor:pointer}
-.who img{display:block;width:88px;height:88px;margin:4px auto 12px;border-radius:50%;object-fit:cover;opacity:.45;transition:opacity .3s,box-shadow .3s}
-.who [aria-pressed=true]{color:var(--ink);font-weight:600}
-.who [aria-pressed=true] img{opacity:1;box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--red)}
-.kit ul{display:grid;grid-template-columns:repeat(4,minmax(0,170px));justify-content:center;gap:24px;margin-top:28px}
-.kit li b{display:grid;justify-content:center;white-space:nowrap;margin-top:10px;font-size:17px}
+/* 换张卡：左边选卡，右边接着这张卡的配置单；手机上改成上下排 */
+.kit{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,5fr);max-width:900px;margin:44px auto 0;padding:20px 20px 24px}
+.who{display:grid}
+.who button{display:flex;align-items:center;gap:20px;padding:0 28px;border:0;border-radius:20px 0 0 20px;background:none;color:var(--sub);font:inherit;font-size:20px;white-space:nowrap;cursor:pointer;transition:background .3s}
+.who img{display:block;flex:none;width:88px;height:88px;border-radius:50%;object-fit:cover;opacity:.45;transition:opacity .3s,box-shadow .3s}
+.who [aria-pressed=true]{background:#fff;color:var(--ink);font-weight:600}
+.who [aria-pressed=true] img{opacity:1;box-shadow:0 0 0 3px #fff,0 0 0 6px var(--red)}
+.kit ul{margin:0;padding:8px 32px;border-radius:0 20px 20px 20px;background:#fff;transition:border-radius .3s}
+.kit.two ul{border-radius:20px 20px 20px 0}
+.kit li{display:grid;grid-template-columns:5em min(68px,9svh) minmax(0,1fr);align-items:center;gap:24px;padding:min(12px,1.4svh) 0}
+.kit li+li{border-top:1px solid #ececf0}
+.kit li b{display:grid;justify-content:start;white-space:nowrap;font-size:20px}
+.kit li b span{justify-self:start}
+.kit small{color:var(--sub);font-size:17px;text-align:left}
+.kit>p{grid-column:1/-1;margin-top:20px;text-align:center}
+@media(max-width:820px){
+  .who button{gap:14px;padding:0 16px;font-size:17px}
+  .who img{width:60px;height:60px}
+}
 .kit .x,.kit .y{grid-area:1/1;transition:opacity .4s}
 .box .x,.box .y{display:grid;place-items:center;width:100%;height:100%;min-width:0;min-height:0}
 .kit .y,.kit.two .x{opacity:0}
 .kit.two .y{opacity:1}
-.kit>p{margin-top:24px}
-.kit em{font-style:normal}
-.kit q{quotes:none}
-.kit small,.kit q{display:none}
 .trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;padding:28px;border-radius:18px;background:#18181a}
 .trio img{width:100%;height:auto;border-radius:14px}
 /* 示意图 */
-.box{display:grid;place-items:center;width:100%;aspect-ratio:1;overflow:hidden;border-radius:20px;background:var(--bg)}
+.box{display:grid;place-items:center;width:100%;aspect-ratio:1;overflow:hidden;border-radius:12px;background:var(--bg)}
 .box img{width:100%;height:100%;object-fit:cover}
 .box .logo{width:52%;height:52%;object-fit:contain}
-.pre{background:var(--ink);color:#fff;font-size:44px;font-weight:700}
+.pre{background:var(--ink);color:#fff;font-size:24px;font-weight:700}
 @media(max-width:960px){
   .parts button{padding:0 10px;font-size:17px;white-space:nowrap}
   .ctx{grid-template-columns:180px 44px 50px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:20px 16px;height:600px;padding:24px}
@@ -310,8 +313,6 @@ dialog.full[open]{display:block;width:100vw;max-width:none;height:100dvh;max-hei
   .cap p{font-size:17px}
   .wide{padding:24px 22px;margin-top:16px}
   .wide,.flow{margin-top:32px}
-  .box{border-radius:14px}
-  .pre{font-size:32px}
 }
 @media(max-width:960px){
 }
@@ -468,24 +469,16 @@ dialog.full[open]{display:block;width:100vw;max-width:none;height:100dvh;max-hei
   #cost h2 span{display:inline}
   #cost .hd p{margin-top:8px;font-size:16px}
   #cost .gal{--h:clamp(240px,100svh - 268px,560px)}
-  /* 换张卡：上面选卡，下面接着这张卡的配置单 */
-  .kit{padding:10px 10px 18px}
-  .who{display:grid;grid-template-columns:1fr 1fr;gap:0}
-  .who button{display:flex;align-items:center;justify-content:center;gap:10px;min-height:min(76px,11svh);border-radius:18px 18px 0 0;font-size:16px;transition:background .3s}
-  .who img{width:44px;height:44px;margin:0}
-  .who [aria-pressed=true]{background:#fff}
+  .kit{display:block;padding:20px 20px 18px}
+  .who{grid-template-columns:1fr 1fr}
+  .who button{justify-content:center;gap:10px;padding:0;min-height:min(76px,11svh);border-radius:18px 18px 0 0;font-size:16px}
+  .who img{width:44px;height:44px}
   .who [aria-pressed=true] img{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--red)}
-  .kit ul{display:block;margin:0;padding:4px 16px;border-radius:0 18px 18px 18px;background:#fff;transition:border-radius .3s}
+  .kit ul{padding:4px 16px;border-radius:0 18px 18px 18px}
   .kit.two ul{border-radius:18px 0 18px 18px}
-  .kit li{display:grid;grid-template-columns:4.6em min(56px,8.6svh) minmax(0,1fr);align-items:center;gap:14px;padding:min(10px,1.4svh) 0}
-  .kit li+li{border-top:1px solid #ececf0}
-  .kit li b{justify-content:start;margin:0;font-size:17px}
-  .kit li b span{justify-self:start}
-  .kit small{display:block;color:var(--sub);font-size:15px;text-align:left}
-  .kit q{display:inline}
-  .kit em{display:none}
-  .kit .box{border-radius:12px}
-  .kit .pre{font-size:22px}
+  .kit li{grid-template-columns:4.6em min(56px,8.6svh) minmax(0,1fr);gap:14px;padding:min(10px,1.4svh) 0}
+  .kit li b{font-size:17px}
+  .kit small{font-size:15px}
   .kit>p{margin-top:14px;font-size:15px}
 }
 @media(max-width:600px) and (max-height:600px){
@@ -529,10 +522,10 @@ dialog.full[open]{display:block;width:100vw;max-width:none;height:100dvh;max-hei
 
 <section class="w" id="switch"><div class="in"><div class="hd"><h2><span>换张卡，</span><span>配置自动换好</span><i>。</i></h2><p>每张卡记住自己的一套，打开就自动换上。</p></div>
 <div class="card kit"><div class="who" role="group" aria-label="打开哪张卡"><button aria-pressed="true"><img src="img/face-bright.webp" width="300" height="300" loading="lazy" alt="">打开橙月</button><button aria-pressed="false"><img src="img/face-dark.webp" width="300" height="300" loading="lazy" alt="">打开温若棠</button></div>
-<ul><li><small>预设</small><div class="box pre"><div class="x">A</div><div class="y">B</div></div><b><span class="x"><em>预设 A</em><q>轻松日常</q></span><span class="y"><em>预设 B</em><q>细腻长文</q></span></b></li>
+<ul><li><small>预设</small><div class="box pre"><div class="x">A</div><div class="y">B</div></div><b><span class="x">轻松日常</span><span class="y">细腻长文</span></b></li>
 <li><small>模型</small><div class="box"><div class="x"><img class="logo" src="img/logo-deepseek.svg" width="60" height="60" loading="lazy" alt=""></div><div class="y"><img class="logo" src="img/logo-claude.svg" width="60" height="60" loading="lazy" alt=""></div></div><b><span class="x">DeepSeek</span><span class="y">Claude</span></b></li>
-<li><small>用户人设</small><div class="box"><div class="x"><img src="img/me-soldier.webp" width="420" height="420" loading="lazy" alt="用户人设：赤羽（军人）"></div><div class="y"><img src="img/me-scholar.webp" width="420" height="420" loading="lazy" alt="用户人设：赤羽（文人）"></div></div><b><span class="x"><em>用户人设：</em>军人</span><span class="y"><em>用户人设：</em>文人</span></b></li>
-<li><small>美化</small><div class="box"><div class="x"><img src="img/look-bright.webp" width="400" height="400" loading="lazy" alt="浅色美化"></div><div class="y"><img src="img/look-dark.webp" width="400" height="400" loading="lazy" alt="深色美化"></div></div><b><span class="x">浅色<em>美化</em></span><span class="y">深色<em>美化</em></span></b></li></ul>
+<li><small>用户人设</small><div class="box"><div class="x"><img src="img/me-soldier.webp" width="420" height="420" loading="lazy" alt="用户人设：赤羽（军人）"></div><div class="y"><img src="img/me-scholar.webp" width="420" height="420" loading="lazy" alt="用户人设：赤羽（文人）"></div></div><b><span class="x">军人</span><span class="y">文人</span></b></li>
+<li><small>美化</small><div class="box"><div class="x"><img src="img/look-bright.webp" width="400" height="400" loading="lazy" alt="浅色美化"></div><div class="y"><img src="img/look-dark.webp" width="400" height="400" loading="lazy" alt="深色美化"></div></div><b><span class="x">浅色</span><span class="y">深色</span></b></li></ul>
 <p>只换预设也行，模型会自动跟着换。</p></div></div></section>
 
 <section class="k" id="import"><div class="in"><div class="hd"><h2><span>各种文件，</span><span>一键导入</span><i>。</i></h2><p>不管什么类型，一起放进来，自动分好类。</p></div>
@@ -627,16 +620,11 @@ const slide = b => {
   eye.observe(b);
 };
 all('.ba').forEach(slide);
-// 顶栏：先看整页，再快速推近，最后标出名字
-all('.look,.menu').forEach(x => {
+// 左侧栏：看得见时才演
+all('.menu').forEach(x => {
   if (calm) return;
-  const loop = !x.matches('.look');
   x.classList.add('far');
-  const eye = new IntersectionObserver(([e]) => {
-    if (loop) return x.classList.toggle('far', !e.isIntersecting);
-    if (e.isIntersecting) { eye.disconnect(); setTimeout(() => x.classList.remove('far'), 700); }
-  }, {threshold: loop ? .3 : .6});
-  eye.observe(x);
+  new IntersectionObserver(([e]) => x.classList.toggle('far', !e.isIntersecting), {threshold: .3}).observe(x);
 });
 // 换张卡：看到时自动轮流换，点了头像就停在那张
 all('.kit').forEach(k => {
