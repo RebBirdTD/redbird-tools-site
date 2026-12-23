@@ -218,6 +218,20 @@ nav a:last-child{min-height:36px;margin-left:8px;padding:0 18px;border-radius:18
 .say{margin-top:26px;text-align:center}
 .say h3{font-size:28px;line-height:1.3}
 .say p{margin-top:6px;color:var(--sub);font-size:19px}
+/* 顶栏特写：名字标在真实按钮上方 */
+.look{container-type:inline-size;margin-top:40px;padding-top:92px;border-radius:28px;background:#0b0b0c;overflow:hidden}
+.look div{position:relative}
+.look img{display:block;width:100%;height:auto;-webkit-mask:linear-gradient(#000 45%,transparent);mask:linear-gradient(#000 45%,transparent)}
+.look i{position:absolute;left:var(--l);width:var(--w);top:2.3%;height:6.5%;border-radius:10px;box-shadow:inset 0 0 0 2px #fff;font-style:normal}
+.look i::before{content:"";position:absolute;left:50%;bottom:100%;width:2px;height:34px;margin-left:-1px;background:#fff}
+.look b{position:absolute;left:50%;bottom:calc(100% + 40px);transform:translateX(-50%);color:#fff;font-size:1.75cqw;font-weight:600;line-height:1.3;white-space:nowrap}
+@media(max-width:820px){
+  .look{margin-top:24px;padding-top:70px;border-radius:22px}
+  .look i{left:var(--pl);width:var(--pw);top:4.2%;height:11.7%}
+  .look i:first-of-type{display:none}
+  .look i::before{height:24px}
+  .look b{bottom:calc(100% + 28px);font-size:min(4cqw,18px)}
+}
 .trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;padding:28px;border-radius:18px;background:#18181a}
 .trio img{width:100%;height:auto;border-radius:14px}
 /* 示意图 */
@@ -344,7 +358,7 @@ nav a:last-child{min-height:36px;margin-left:8px;padding:0 18px;border-radius:18
 <p class="note">每轮明细只支持 Chat Completion。接口返回金额时，才会显示花费。</p></div></section>
 
 <section class="g" id="chat"><div class="in"><div class="hd"><h2><span>换预设、换模型，</span><span>不用离开聊天</span><i>。</i></h2><p>都在聊天页最上面。想换哪个，点哪个，换完接着聊。</p></div>
-<div class="cam "><div class="seg" role="group" aria-label="选择顶栏上的一项"><button aria-pressed="true">聊天页</button><button aria-pressed="false">存档</button><button aria-pressed="false">预设</button><button aria-pressed="false">模型</button><button aria-pressed="false">世界书</button><button aria-pressed="false">用户人设</button></div><div class="scr"><div class="v" style="--x:0.00%;--y:0.00%;--z:1;--px:-66.00%;--py:0.00%;--pz:2.95"><img src="img/chat-page.webp" width="2160" height="1350" loading="lazy" alt="电脑聊天页：左边是最近的聊天，中间是正文，最上面一排是存档、预设、模型、世界书和用户人设"><i class="ring below c-save" style="left:30.000%;top:1.333%;width:11.750%;height:3.733%"><b>存档</b></i><i class="ring below c-preset" style="left:67.750%;top:1.333%;width:7.167%;height:3.733%"><b>预设</b></i><i class="ring below c-model" style="left:75.250%;top:1.333%;width:9.250%;height:3.733%"><b>模型</b></i><i class="ring below c-world" style="left:84.833%;top:1.333%;width:3.417%;height:3.733%"><b>世界书</b></i><i class="ring below c-persona" style="left:88.583%;top:1.333%;width:6.833%;height:3.733%"><b>用户人设</b></i></div><div class="v near" style="--x:-10.83%;--y:0.00%;--z:1.15;--px:-18.50%;--py:-12.67%;--pz:2.72" hidden><img src="img/chat-save.webp" width="2160" height="1350" loading="lazy" alt="点开存档：岚烛的三个存档"><i class="ring below " style="left:30.000%;top:1.333%;width:11.750%;height:3.733%"></i></div><div class="v near" style="--x:-10.83%;--y:0.00%;--z:1.1;--px:-18.75%;--py:-4.67%;--pz:2.72" hidden><img src="img/chat-preset.webp" width="2160" height="1350" loading="lazy" alt="点开预设：换预设、调参数"><i class="ring below " style="left:67.750%;top:1.333%;width:7.167%;height:3.733%"></i></div><div class="v near" style="--x:-9.08%;--y:0.00%;--z:1.1;--px:-18.75%;--py:-4.67%;--pz:2.72" hidden><img src="img/chat-model.webp" width="2160" height="1350" loading="lazy" alt="点开模型：选择接口和模型"><i class="ring below " style="left:75.250%;top:1.333%;width:9.250%;height:3.733%"></i></div><div class="v" style="--x:0.00%;--y:0.00%;--z:1;--px:-5.17%;--py:-4.67%;--pz:2.72" hidden><img src="img/chat-world.webp" width="2160" height="1350" loading="lazy" alt="点开世界书：直接修改条目"><i class="ring below " style="left:84.833%;top:1.333%;width:3.417%;height:3.733%"></i></div><div class="v near" style="--x:-9.08%;--y:0.00%;--z:1.1;--px:-63.17%;--py:-17.33%;--pz:2.72" hidden><img src="img/chat-persona.webp" width="2160" height="1350" loading="lazy" alt="点开用户人设：换一个，或设成只对这张卡生效"></div></div><div class="say"><h3>用的什么，都写在最上面</h3><p>一边聊一边就能看到，不用去设置里翻。</p></div><div class="say" hidden><h3>以前的存档，点这里</h3><p>这张卡聊过的都在里面。能搜，点一下就接着聊。</p></div><div class="say" hidden><h3>换预设，不用离开聊天</h3><p>点开就能换，温度、回复长度也在这里调。</p></div><div class="say" hidden><h3>想换模型，也在这里</h3><p>点开选一个，关掉接着聊。</p></div><div class="say" hidden><h3>发现设定不对，当场就改</h3><p>点开就是这场聊天用的世界书，直接改条目。</p></div><div class="say" hidden><h3>换个身份，接着聊</h3><p>点开换一个，还能选只对这张卡生效。</p></div></div>
+<div class="look"><div><picture><source media="(max-width:820px)" srcset="img/topbar-phone.webp"><img src="img/topbar-desk.webp" width="1904" height="860" loading="lazy" alt="聊天页最上面一排：存档、预设、模型、世界书和用户人设"></picture><i style="--l:11.76%;--w:14.81%;--pl:-105.88%;--pw:34.56%"><b>存档</b></i><i style="--l:59.35%;--w:9.03%;--pl:5.15%;--pw:21.08%"><b>预设</b></i><i style="--l:68.80%;--w:11.66%;--pl:27.21%;--pw:27.21%"><b>模型</b></i><i style="--l:80.88%;--w:4.31%;--pl:55.39%;--pw:10.05%"><b>世界书</b></i><i style="--l:85.61%;--w:8.61%;--pl:66.42%;--pw:20.10%"><b>用户人设</b></i></div></div>
 <div class="pair"><div class="card"><h3>找别的卡的存档，看左边「最近」</h3><p>所有卡的聊天按时间排好。能搜，常聊的可以置顶。</p><img src="img/side-recent.webp" width="792" height="960" loading="lazy" alt="左栏的最近列表：搜索框、置顶的存档和今天聊过的存档" class="sv"></div><div class="card"><h3>手机上，点右上角的时钟</h3><p>打开的也是这张卡的所有存档，点一下就换。</p><img src="img/phone-save.webp" width="780" height="944" loading="lazy" alt="手机聊天页的顶栏，圈出右上角的时钟图标" class="sv"></div></div></div></section>
 
 <section class="w" id="switch"><div class="in"><div class="hd"><h2><span>换张卡，</span><span>配置自动换好</span><i>。</i></h2><p>不用每次聊天前手动改。每张卡记住自己的一套，打开就自动换上。</p></div>
