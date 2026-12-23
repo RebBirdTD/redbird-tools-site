@@ -436,7 +436,7 @@ dialog.full[open]{display:block;width:100vw;max-width:none;height:100dvh;max-hei
   .list .ico{flex:none;margin:0}
   /* 左右滑的一排卡片：当前那张居中，两边露出一点 */
   #ui .tabs,#bulk .cam,.gal .desk{display:none!important}
-  .gal{--h:clamp(270px,100svh - 236px,580px);--w:min(var(--h)*39/80,100vw - 110px);display:flex;gap:16px;margin:16px -20px 0;padding:0 calc(50% - var(--w)/2);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+  .gal{--h:clamp(270px,100svh - 236px,580px);--w:min(var(--h)*39/80,100vw - 110px);display:flex;gap:16px;margin:16px -20px 0;padding:0 calc(50vw - var(--w)/2);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
   .gal::-webkit-scrollbar{display:none}
   .gal.wider{display:flex;--w:min(100vw - 84px,360px)}
   .gal .pane{display:block!important;flex:none;width:var(--w);scroll-snap-align:center;scroll-snap-stop:always}
@@ -570,11 +570,13 @@ const all = (q, e = document) => [...e.querySelectorAll(q)];
 // 红鸟和原版的对比：拖动时移动分界线
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const slide = b => {
-  const i = b.querySelector('input'), home = +i.value, set = v => { b.style.setProperty('--x', v + '%'); b.classList.toggle('lo', v < 16); b.classList.toggle('hi', v > 82); };
+  const i = b.querySelector('input'), home = +i.value, edge = () => matchMedia('(max-width:600px)').matches && b.offsetWidth ? 3400 / b.offsetWidth : 0,
+    // 手机上线停在圆钮能到的地方，两个不会脱开
+    set = v => { v = Math.max(edge(), Math.min(100 - edge(), v)); i.value = v; b.style.setProperty('--x', v + '%'); b.classList.toggle('lo', v < 22); b.classList.toggle('hi', v > 78); };
   let run = 0;
   const stop = () => { cancelAnimationFrame(run); b.classList.add('used'); };
   set(home);
-  i.oninput = () => { stop(); set(i.value); };
+  i.oninput = () => { stop(); set(+i.value); };
   i.onpointerdown = () => cancelAnimationFrame(run);
   // 手机上按住圆钮左右拖，别处左右滑是换下一张；大图里按住哪儿都能拖
   let from = null;
@@ -586,8 +588,10 @@ const slide = b => {
       if (Math.abs(dx) < 6 || Math.abs(dx) < Math.abs(e.clientY - from[1])) return;
       stop(); b.dataset.drag = 1; b.setPointerCapture(e.pointerId);
     }
-    i.value = from[2] + dx / b.offsetWidth * 100; set(+i.value);
+    set(from[2] + dx / b.offsetWidth * 100);
   };
+  // iPhone：按住圆钮时不让整排卡片跟着滑
+  b.querySelector('.bar i').addEventListener('touchmove', e => e.preventDefault(), {passive: false});
   b.onpointerup = b.onpointercancel = () => { from = null; setTimeout(() => delete b.dataset.drag); };
   if (calm) return;
   // 第一次滚到眼前，自动左右滑一下，让人看出能拖
@@ -599,7 +603,7 @@ const slide = b => {
     const step = t => {
       const p = Math.min(1, Math.max(0, (t - t0) / 2600));
       const v = home - Math.sin(p * Math.PI * 2) * (p < .5 ? home - 25 : 88 - home);
-      set(v); i.value = v;
+      set(v);
       if (p < 1) run = requestAnimationFrame(step);
     };
     run = requestAnimationFrame(step);
