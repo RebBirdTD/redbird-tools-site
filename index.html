@@ -66,7 +66,9 @@ ol li{padding:7px 0}
 .inst video{display:block;width:100%;height:auto;border-radius:16px}
 .copy{display:flex;gap:8px;margin-top:8px}
 .copy code{flex:1;padding:10px 14px;border-radius:12px;background:var(--bg);font:15px/1.6 Consolas,monospace;overflow-wrap:anywhere}
-.copy button{border:0;padding:0 20px;min-height:44px;border-radius:12px;background:var(--ink);color:#fff;font:600 16px/1 inherit;font-family:inherit;white-space:nowrap}
+.copy button svg{flex:none;width:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.copy button.done{background:#1f8a4c}
+.copy button{display:flex;align-items:center;justify-content:center;gap:6px;min-width:112px;border:0;padding:0 20px;min-height:44px;border-radius:12px;background:var(--ink);color:#fff;font:600 16px/1 inherit;font-family:inherit;white-space:nowrap}
 details{border-top:1px solid #d2d2d7}
 details:last-of-type{border-bottom:1px solid #d2d2d7}
 summary{display:flex;justify-content:space-between;align-items:center;min-height:60px;font-weight:600;cursor:pointer;list-style:none}
@@ -127,7 +129,7 @@ nav a:last-child{min-height:36px;margin-left:8px;padding:0 18px;border-radius:18
 .tabs button:hover{background:#48484a}
 .tabs [aria-pressed=true]{background:#fff!important;color:#1d1d1f;font-weight:600}
 .ba{--x:72%;position:relative;overflow:hidden;border-radius:14px;background:#18181a}
-.cam+.gal,.nav,.mob,.film.tall,.tap,.menu,.small,.zoom{display:none}
+.cam+.gal,.nav,.mob,.film.tall,.menu,.small,.zoom{display:none}
 .shut{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);min-height:48px;padding:0 28px;border:0;border-radius:24px;background:#fff;color:#1d1d1f;font:inherit;font-weight:600;box-shadow:0 4px 24px #0006}
 dialog.full{display:none}
 dialog.full[open]{display:block;width:100vw;max-width:none;height:100dvh;max-height:none;margin:0;padding:0 0 88px;border:0;background:#000;overflow-y:auto;overscroll-behavior:contain}
@@ -164,11 +166,12 @@ dialog.full[open]{display:block;width:100vw;max-width:none;height:100dvh;max-hei
 .film{display:block;width:100%;height:auto;margin-top:44px;border-radius:18px;background:#18181a}
 .k .note{color:#a1a1a6}
 #switch .card{background:var(--bg)}
-#switch .box:not(.pre){background:#fff}
 /* 真实界面：点一项，画面推近到那一处 */
 .seg{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:28px 0 24px}
 .seg button{flex:none;min-height:44px;padding:0 20px;border:0;border-radius:22px;background:none;color:var(--sub);font:inherit;font-size:17px;white-space:nowrap;cursor:pointer}
 .seg [aria-pressed=true]{background:var(--ink);color:#fff;font-weight:600}
+.bit{overflow:hidden;border-radius:22px;background:#242426}
+.bit img{display:block;width:100%;height:auto}
 .scr{position:relative;aspect-ratio:16/10;overflow:hidden;border:10px solid #0b0b0c;border-radius:28px;background:#18181a}
 .v{position:absolute;inset:0 0 auto;aspect-ratio:16/10;container-type:inline-size;transform-origin:0 0;transform:scale(var(--z)) translate(var(--x),var(--y))}
 .v[hidden],.say[hidden]{display:none}
@@ -189,7 +192,7 @@ dialog.full[open]{display:block;width:100vw;max-width:none;height:100dvh;max-hei
 .side .scr,.side .say{grid-column:2}
 .side .seg{flex-direction:column;flex-wrap:nowrap;justify-content:flex-start;gap:4px;margin:0}
 .side .seg button{min-height:0;padding:14px 18px;border-radius:18px;text-align:left;white-space:normal}
-.side .seg em{font-style:normal}
+.side .seg small{display:block;margin-top:4px;color:var(--sub);font-size:14px;font-weight:400;line-height:1.45}
 .side .seg b{display:block;color:var(--ink);font-size:19px;font-weight:600}
 .side .seg [aria-pressed=true]{background:#fff;color:var(--sub);font-weight:400}
 .side .scr{aspect-ratio:10/7;align-self:start}
@@ -198,49 +201,70 @@ dialog.full[open]{display:block;width:100vw;max-width:none;height:100dvh;max-hei
 .lib .trio img{align-self:center}
 /* 顶栏特写：名字标在真实按钮上方 */
 /* 工具箱里能换的 */
-.can{display:flex;justify-content:center;flex-wrap:wrap;gap:12px 36px;margin-top:20px}
-.can li{display:flex;align-items:center;gap:8px;font-size:18px;font-weight:600;white-space:nowrap}
-.can svg{flex:none;width:24px;fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.look{position:relative;container-type:inline-size;margin-top:40px;padding-top:92px;border-radius:28px;background:#0b0b0c;overflow:hidden}
+.can{display:flex;justify-content:center;gap:10px;margin-top:22px}
+.can button{display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:0 18px;border:0;border-radius:22px;background:#fff;color:var(--ink);font:600 16px/1 inherit;font-family:inherit;white-space:nowrap;cursor:pointer;transition:background .3s,color .3s}
+.can button.on{background:#1d1d1f;color:#fff}
+.can svg{flex:none;width:21px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.split{--h:clamp(340px,100svh - 372px,500px);display:grid;grid-template-columns:2.15fr 1fr;gap:24px;margin-top:32px}
+.split h3{margin-bottom:16px;text-align:center;font-size:20px;white-space:nowrap}
+.tool{display:flex;flex-direction:column;height:var(--h);border-radius:24px;background:#1c1c1e;overflow:hidden}
+.tool img{display:block;width:100%;height:auto;flex:none}
+.roll{flex:1;min-height:0;overflow-y:auto;scrollbar-width:none}
+.roll::-webkit-scrollbar{display:none}
+.look{position:relative;container-type:inline-size;height:var(--h);padding-top:80px;border-radius:24px;background:#0b0b0c;overflow:hidden}
 .look div{position:relative;aspect-ratio:1904/860}
-.look::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,#0b0b0c)}
+.look::after{content:"";position:absolute;inset:50% 0 0;background:linear-gradient(transparent,#0b0b0c)}
 .look img{position:absolute;left:0;top:0;width:100%;height:auto;transform-origin:0 0;transform:translateX(-26.05%) scale(1.2605)}
-.look i{position:absolute;left:var(--l);width:var(--w);top:2.3%;height:6.5%;border-radius:10px;box-shadow:inset 0 0 0 2px #fff;font-style:normal}
-.look i::before{content:"";position:absolute;left:50%;bottom:100%;width:2px;height:34px;margin-left:-1px;background:#fff}
-.look b{position:absolute;left:50%;bottom:calc(100% + 40px);transform:translateX(-50%);color:#fff;font-size:1.75cqw;font-weight:600;line-height:1.3;white-space:nowrap}
-@media(max-width:820px){
-  .look{margin-top:24px;padding-top:70px;border-radius:22px}
+.look i{position:absolute;left:var(--l);width:var(--w);top:2.3%;height:6.5%;border-radius:8px;box-shadow:inset 0 0 0 2px #fff;font-style:normal}
+.look i::before{content:"";position:absolute;left:50%;bottom:100%;width:2px;height:26px;margin-left:-1px;background:#fff}
+.look b{position:absolute;left:50%;bottom:calc(100% + 30px);transform:translateX(-50%);color:#fff;font-size:1.8cqw;font-weight:600;line-height:1.3;white-space:nowrap}
+@media(max-width:960px){
+  .split{grid-template-columns:1fr;gap:32px}
+  .look{height:250px}
+  .tool{width:100%;max-width:460px;height:min(var(--h),440px);margin:0 auto}
   .look div{aspect-ratio:816/480}
   .look img{transform:translateX(-194.12%) scale(2.9412)}
   .look i{left:var(--pl);width:var(--pw);top:4.2%;height:11.7%}
-  .look i:first-of-type{display:none}
-  .look i::before{height:24px}
-  .look b{bottom:calc(100% + 28px);font-size:min(4cqw,18px)}
+  .look b{font-size:min(3.8cqw,18px)}
+  .look::after{inset:80px 0 0;background:linear-gradient(transparent 100px,#0b0b0c 135px)}
 }
 .saves{margin-top:24px;padding-top:36px;padding-bottom:36px}
 .win{display:block;width:100%;height:auto;border-radius:12px}
 /* 点头像，四格当场换成那张卡的一套 */
-/* 换张卡：左边选卡，右边接着这张卡的配置单；手机上改成上下排 */
-.kit{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,5fr);max-width:900px;margin:44px auto 0;padding:20px 20px 24px}
-.who{display:grid}
-.who button{display:flex;align-items:center;gap:20px;padding:0 28px;border:0;border-radius:20px 0 0 20px;background:none;color:var(--sub);font:inherit;font-size:20px;white-space:nowrap;cursor:pointer;transition:background .3s}
-.who img{display:block;flex:none;width:88px;height:88px;border-radius:50%;object-fit:cover;opacity:.45;transition:opacity .3s,box-shadow .3s}
-.who [aria-pressed=true]{background:#fff;color:var(--ink);font-weight:600}
-.who [aria-pressed=true] img{opacity:1;box-shadow:0 0 0 3px #fff,0 0 0 6px var(--red)}
-.kit ul{margin:0;padding:8px 32px;border-radius:0 20px 20px 20px;background:#fff;transition:border-radius .3s}
-.kit.two ul{border-radius:20px 20px 20px 0}
-.kit li{display:grid;grid-template-columns:5em min(68px,9svh) minmax(0,1fr);align-items:center;gap:24px;padding:min(12px,1.4svh) 0}
-.kit li+li{border-top:1px solid #ececf0}
-.kit li b{display:grid;justify-content:start;white-space:nowrap;font-size:20px}
-.kit li b span{justify-self:start}
-.kit small{color:var(--sub);font-size:17px;text-align:left}
-.kit>p{grid-column:1/-1;margin-top:20px;text-align:center}
+/* 换张卡：左边选角色，中间是这张卡的聊天，右边浮着它的一套配置 */
+.kit{--h:clamp(300px,100svh - 400px,440px);display:grid;grid-template-columns:200px minmax(0,1fr) 250px;align-items:center;gap:32px;max-width:1040px;margin:36px auto 0;padding:28px 44px 28px 28px}
+.who{display:grid;gap:12px}
+.who button{display:flex;align-items:center;gap:14px;padding:12px 14px;border:0;border-radius:20px;background:none;color:var(--sub);font:inherit;font-size:20px;font-weight:600;line-height:1.35;text-align:left;white-space:nowrap;cursor:pointer;transition:background .3s,color .3s}
+.who small{display:block;color:var(--sub);font-size:14px;font-weight:400}
+.who img{display:block;flex:none;width:64px;height:64px;border-radius:50%;object-fit:cover;opacity:.5;transition:opacity .3s}
+.who [aria-pressed=true]{background:#fff;color:var(--ink)}
+.who [aria-pressed=true] img{opacity:1}
+.talk{display:grid;height:var(--h);border-radius:22px;overflow:hidden;box-shadow:0 12px 40px #0002}
+.talk img{width:100%;height:var(--h);object-fit:cover;object-position:0 0}
+.kit ul{position:relative;display:grid;gap:12px;margin:0 0 0 -46px;padding:0;list-style:none}
+.kit li{display:flex;align-items:center;gap:14px;min-width:0;padding:12px 16px;border-radius:18px;background:#fff;box-shadow:0 8px 28px #0000001f;transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
+.kit li:nth-child(odd){transform:translateX(22px)}
+.kit.two li{transform:translateX(22px)}
+.kit.two li:nth-child(odd){transform:none}
+.kit li:nth-child(2),.kit li:nth-child(2) *{transition-delay:.07s}
+.kit li:nth-child(3),.kit li:nth-child(3) *{transition-delay:.14s}
+.kit li:nth-child(4),.kit li:nth-child(4) *{transition-delay:.21s}
+.kit li div{min-width:0}
+.kit li small{display:block;color:var(--sub);font-size:14px;line-height:1.3}
+.kit li b{display:grid;font-size:18px;line-height:1.35;white-space:nowrap}
+.pic{flex:none;display:grid;width:48px;height:48px;border-radius:12px;overflow:hidden}
+.pic img{width:100%;height:100%;object-fit:cover;border-radius:12px}
+.line{place-items:center;border-radius:0}
+.line img,.line svg{width:32px;height:32px;object-fit:contain;border-radius:0}
+.line svg{fill:none;stroke:var(--ink);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tip{margin:22px 0 0;text-align:center}
+.tip b{display:block;color:var(--ink);font-size:20px}
 @media(max-width:820px){
-  .who button{gap:14px;padding:0 16px;font-size:17px}
-  .who img{width:60px;height:60px}
+  .kit{grid-template-columns:150px minmax(0,1fr) 210px;gap:18px;padding:20px 34px 20px 16px}
+  .who button{gap:10px;padding:10px;font-size:17px}
+  .who img{width:48px;height:48px}
 }
 .kit .x,.kit .y{grid-area:1/1;transition:opacity .4s}
-.box .x,.box .y{display:grid;place-items:center;width:100%;height:100%;min-width:0;min-height:0}
 .kit .y,.kit.two .x{opacity:0}
 .kit.two .y{opacity:1}
 .trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;padding:28px;border-radius:18px;background:#18181a}
@@ -295,13 +319,8 @@ dialog.full[open]{display:block;width:100vw;max-width:none;height:100dvh;max-hei
   #ui .cap h3{display:none}
   #ui .cap p{font-size:17px;text-wrap:balance}
   /* Token：三张并排，窗口窄了就左右滑 */
-  #cost .gal{display:grid;grid-template-columns:repeat(3,minmax(290px,1fr));gap:28px;margin-top:40px;overflow-x:auto}
+  #cost .gal{display:grid;grid-template-columns:repeat(3,minmax(200px,1fr));gap:min(28px,2.4vw);margin-top:40px;overflow-x:auto}
   #cost .gal h3{margin-bottom:18px;text-align:center;font-size:22px}
-  #cost .scr{aspect-ratio:auto;height:min(620px,100svh - 300px);border-width:6px}
-  #cost .v{inset:0;aspect-ratio:auto;transform:none}
-  #cost .v picture{display:block;height:100%}
-  #cost .v img{object-position:0 var(--at)}
-  .look{max-width:max(560px,(100svh - 400px)*2.2);margin-left:auto;margin-right:auto}
   .card .sv,.card>picture img{max-height:calc(100svh - 280px);width:auto;max-width:100%;margin-left:auto;margin-right:auto}
   .film.wide{width:min(100%,max(480px,(100svh - 260px)*1.6));margin-left:auto;margin-right:auto}
 }
@@ -322,24 +341,38 @@ dialog.full[open]{display:block;width:100vw;max-width:none;height:100dvh;max-hei
   .lib .trio img{display:none;width:100%;height:100%;border-radius:0;object-fit:cover;object-position:0 0}
   .lib .trio img:first-child{display:block}
   /* 先看聊天页，快速推近到工具箱，再打开 */
-  .big,.look{display:none}
-  .small,.tap,.menu{display:block}
+  .big,.split>:first-child,.split h3{display:none}
+  .small,.menu{display:block}
   .win{display:none}
   /* 整台手机：工具箱是静态图，左侧栏从左边滑出来 */
   .dev{--h:min(100svh - 236px,520px);width:calc((var(--h) - 12px)*39/80 + 12px);margin:0 auto;padding:6px;border-radius:32px;background:#050505;box-shadow:0 0 0 2px #8d8d92,0 0 0 4px #d6d6da}
   .sc{position:relative;aspect-ratio:39/80;overflow:hidden;border-radius:26px;background:#161618}
   .sc img{position:absolute;inset:0;width:100%;height:100%}
   .sc b{position:absolute;inset:0;background:#0009;animation:fade 8s infinite both}
-  .tap{position:relative}
-  .can{display:grid;grid-template-columns:repeat(3,auto);justify-content:center;gap:8px 26px;margin-top:14px}
-  .can li{gap:6px;font-size:16px}
-  .can svg{width:21px}
   #chat .hd h2{font-size:min(30px,7.6vw);white-space:nowrap}
   #chat .hd h2 span{display:inline}
-  #chat .tap{margin-top:24px}
-  .tap .dev{--h:min(100svh - 278px,520px)}
+  .can{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+  .can button{gap:5px;min-height:40px;padding:0 4px;border-radius:20px;font-size:15px}
+  .can svg{width:19px}
+  .kit{--h:clamp(170px,100svh - 424px,300px);display:block;padding:12px 12px 14px}
+  .who{grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+  .who button{gap:10px;padding:8px 10px;border-radius:16px;font-size:17px}
+  .who small{font-size:13px}
+  .who img{width:44px;height:44px}
+  .talk{border-radius:18px}
+  .kit ul{grid-template-columns:1fr 1fr;gap:8px;margin:-44px 4px 0}
+  .kit li{gap:8px;padding:9px 8px;border-radius:16px;transform:none!important}
+  .kit li b{font-size:15px}
+  .kit li small{font-size:12px}
+  .pic{width:36px;height:36px;border-radius:10px}
+  .pic img{border-radius:10px}
+  .line img,.line svg{width:26px;height:26px;border-radius:0}
+  .tip{margin-top:12px;font-size:15px}
+  .tip b{font-size:17px}
+  #switch .hd+.card{margin-top:14px}
+  .split{--h:clamp(230px,100svh - 292px,520px);display:block;margin-top:16px}
+  .tool{max-width:380px;margin:0 auto}
   .menu .on{clip-path:inset(0 15.5% 0 0);animation:drawer 8s infinite both}
-  .pick{position:absolute;left:50%;bottom:9%;width:min(100%,350px);height:auto;margin-left:calc(min(100%,350px)/-2);border-radius:18px;box-shadow:0 0 0 2px #0a84ff,0 16px 40px #0007}
   .far :is(.on,b){animation:none!important;opacity:0}
   @keyframes fade{0%,14%{opacity:0}25%,90%{opacity:1}98%,100%{opacity:0}}
   @keyframes drawer{0%,14%{transform:translateX(-85%);animation-timing-function:cubic-bezier(.2,.8,.2,1)}27%,90%{transform:none;animation-timing-function:ease-in}98%,100%{transform:translateX(-85%)}}
@@ -348,7 +381,6 @@ dialog.full[open]{display:block;width:100vw;max-width:none;height:100dvh;max-hei
   .ba,.scr,.dev{cursor:zoom-in}
   .dev{position:relative}
   .dev .zoom{right:-14px;bottom:-14px}
-  .pick{pointer-events:none}
   .zoom{display:grid;place-items:center;position:absolute;z-index:2;right:6px;bottom:6px;width:32px;height:32px;border-radius:50%;background:#000a;pointer-events:none}
   .ba .zoom{right:auto;left:50%;bottom:12px;margin-left:-16px}
   .zoom svg{width:16px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
@@ -368,7 +400,7 @@ dialog.full[open]{display:block;width:100vw;max-width:none;height:100dvh;max-hei
   .film.tall{display:block;width:min(100%,(100svh - 260px)*39/50);margin:28px auto 0;border-radius:26px}
   section{padding:88px 0}
   /* 间距：图和说明 12，同级 16，卡片标题 20，大标题 36，两节之间 88 */
-  .tap,.film.tall,.list,.news,.inst,#switch .hd+.card{margin-top:36px}
+  .film.tall,.list,.news,.inst,#switch .hd+.card{margin-top:36px}
   .pair{margin-top:16px}
   #bulk .list{margin-top:20px}
   .card h3{margin-bottom:20px!important}
@@ -385,8 +417,7 @@ dialog.full[open]{display:block;width:100vw;max-width:none;height:100dvh;max-hei
   #install .inst video{width:auto;max-width:100%;height:clamp(110px,100svh - 458px,260px);margin:0 auto}
   .film.tall{margin-top:28px;width:min(100%,(100svh - 230px)*39/50)}
   .saves{margin-top:16px}
-  .saves .small{margin:-10px 0 16px;color:var(--sub);font-size:16px}
-  #switch .kit{margin-top:24px;padding:20px 20px 18px}
+  .saves p{margin:6px 0 18px;color:var(--sub);font-size:16px}
   /* 图标在左，一条一行 */
   .list{grid-template-columns:minmax(0,1fr);gap:24px;margin-top:32px}
   .list li{display:flex;align-items:center;gap:16px}
@@ -401,9 +432,9 @@ dialog.full[open]{display:block;width:100vw;max-width:none;height:100dvh;max-hei
   .gal h3{font-size:17px;font-weight:600;line-height:1.4;white-space:nowrap}
   .gal .cap p{display:none}
   /* 旁边露出的卡片淡下去，只突出当前这张 */
-  .gal .cap,.gal h3,.gal .ba,.gal .scr,.gal .bar,.gal .zoom{transition:opacity .3s}
+  .gal .cap,.gal h3,.gal .ba,.gal .scr,.gal .bit,.gal .bar,.gal .zoom{transition:opacity .3s}
   .gal .pane:not(.on)>:is(.cap,h3),.gal .pane:not(.on) :is(.bar,.zoom){opacity:0}
-  .gal .pane:not(.on)>:is(.ba,.scr){opacity:.35}
+  .gal .pane:not(.on)>:is(.ba,.scr,.bit){opacity:.35}
   .gal .scr{width:100%;height:var(--h);aspect-ratio:auto}
   .gal .ba{width:100%;height:calc(var(--w)*80/39);border-radius:26px;touch-action:pan-x pan-y}
   .gal .ba input{pointer-events:none}
@@ -423,24 +454,13 @@ dialog.full[open]{display:block;width:100vw;max-width:none;height:100dvh;max-hei
   #cost h2{font-size:min(27px,6.7vw);white-space:nowrap}
   #cost h2 span{display:inline}
   #cost .hd p{margin-top:8px;font-size:16px}
-  #cost .gal{--h:clamp(240px,100svh - 268px,560px)}
-  .kit{display:block;padding:20px 20px 18px}
-  .who{grid-template-columns:1fr 1fr}
-  .who button{justify-content:center;gap:10px;padding:0;min-height:min(76px,11svh);border-radius:18px 18px 0 0;font-size:16px}
+  #cost .gal{--w:min(100vw - 48px,100svh - 268px,380px)}
   .who img{width:44px;height:44px}
-  .who [aria-pressed=true] img{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--red)}
-  .kit ul{padding:4px 16px;border-radius:0 18px 18px 18px}
-  .kit.two ul{border-radius:18px 0 18px 18px}
-  .kit li{grid-template-columns:4.6em min(56px,8.6svh) minmax(0,1fr);gap:14px;padding:min(10px,1.4svh) 0}
-  .kit li b{font-size:17px}
-  .kit small{font-size:15px}
-  .kit>p{margin-top:14px;font-size:15px}
 }
 @media(max-width:600px) and (max-height:600px){
   .hd p{display:none}
   .card{padding-top:20px!important}
   .card h3{margin-bottom:12px!important;font-size:21px}
-  #switch .kit{padding-top:14px!important;padding-bottom:12px}
 }
 </style>
 </head>
@@ -464,46 +484,43 @@ dialog.full[open]{display:block;width:100vw;max-width:none;height:100dvh;max-hei
 <div class="pane mob"><div class="cap"><h3>带界面的卡也铺满</h3><p>状态栏和小卡片不再挤成一团。</p></div><div class="ba"><img src="img/read2-old-phone.webp" width="780" height="1600" loading="lazy" alt="原版：带界面的卡"><img class="top" src="img/read2-new-phone.webp" width="780" height="1600" loading="lazy" alt="红鸟：带界面的卡"><div class="bar"><span class="now"><img src="favicon.svg" width="26" height="26" alt="红鸟"></span><i><svg viewBox="0 0 40 24" aria-hidden="true"><path d="M13 5 6 12l7 7M27 5l7 7-7 7"/></svg></i><span class="was">原版</span></div><input type="range" min="0" max="100" value="60" aria-label="左右拖动，对比红鸟和原版：带界面的卡"></div></div></div></div></div></div></section>
 
 <section class="w" id="cost"><div class="in"><div class="hd"><h2><span>Token 烧在哪，</span><span>红鸟帮你查</span><i>。</i></h2><p>点开「聊天工具箱」，每一轮都列清楚。</p></div>
-<div class="gal wider" role="group" aria-label="花费明细，左右滑动查看"><div class="pane"><h3>哪一块最占 Token</h3><div class="scr"><div class="v" style="--at:0%"><picture><img src="img/spend-2-phone.webp" width="780" height="1500" loading="lazy" alt="输入明细：彩色条分成聊天记录、世界书、角色卡、预设和用户人设"></picture></div></div></div><div class="pane"><h3>发了什么，点开看原文</h3><div class="scr"><div class="v" style="--at:30%"><picture><img src="img/spend-3-phone.webp" width="780" height="1500" loading="lazy" alt="输入内容：展开世界书里的石桥，能看到触发词和原文"></picture></div></div></div><div class="pane"><h3>这一轮花了多少钱</h3><div class="scr"><div class="v" style="--at:38%"><picture><img src="img/spend-1-phone.webp" width="780" height="1500" loading="lazy" alt="花费明细：这一轮 0.014 美元，输入 6,878，回复 593"></picture></div></div></div></div>
+<div class="gal wider" role="group" aria-label="花费明细，左右滑动查看"><div class="pane"><h3>哪一块最占 Token</h3><div class="bit"><img src="img/spend-2-phone.webp" width="744" height="736" loading="lazy" alt="输入明细：彩色条分成聊天记录、世界书、角色卡、预设和用户人设"></div></div><div class="pane"><h3>发了什么，点开看原文</h3><div class="bit"><img src="img/spend-3-phone.webp" width="744" height="736" loading="lazy" alt="输入内容：展开世界书里的石桥，能看到触发词和原文"></div></div><div class="pane"><h3>这一轮花了多少钱</h3><div class="bit"><img src="img/spend-1-phone.webp" width="744" height="736" loading="lazy" alt="花费明细：这一轮 0.014 美元，输入 6,878，回复 593"></div></div></div>
 </div></section>
 
-<section class="g" id="chat"><div class="in"><div class="hd"><h2><span>快速切换</span><span>聊天配置</span><i>。</i></h2><p><span class="big">都在「聊天工具箱」里，常用的放在顶栏。</span><span class="small">右上角「聊天工具箱」里都能换</span></p><ul class="can" aria-label="聊天工具箱里能换的"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h7m4 0h5M4 17h3m4 0h9"/><circle cx="13" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>预设</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="3"/><path d="M10 3v3m4-3v3m-4 12v3m4-3v3M3 10h3m-3 4h3m12-4h3m-3 4h3"/></svg>模型</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.500 5.500A2 2 0 0 1 7.500 3.500H19v17H7.500a2 2 0 0 1-2-2zM5.500 18.500a2 2 0 0 1 2-2H19"/></svg>世界书</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.500" r="4"/><path d="M4.500 20c.8-4 3.700-6 7.500-6s6.700 2 7.500 6"/></svg>用户人设</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.500" r="5"/><circle cx="8" cy="15" r="5"/><circle cx="16" cy="15" r="5"/></svg>美化</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="5" width="17" height="14" rx="2.500"/><circle cx="8.500" cy="10" r="1.500"/><path d="m4 17 5-4 3.500 2.500L16 12l4.500 4"/></svg>背景</li></ul></div>
-<div class="tap"><div class="dev"><div class="sc"><img src="img/toolbox-phone.webp" width="780" height="1600" loading="lazy" alt="聊天工具箱：世界书、预设和模型都在这一页"></div></div><img class="pick" src="img/toolbox-pick.webp" width="900" height="452" loading="lazy" alt="预设：日常均衡；模型：claude-sonnet-5，都能直接换"></div>
-<div class="look"><div><img src="img/chat-page.webp" width="2400" height="1500" loading="lazy" alt="聊天页，最上面一排是存档、预设、模型、世界书和用户人设"><i style="--n:0;--l:11.76%;--w:14.81%;--pl:-105.88%;--pw:34.56%"><b>存档</b></i><i style="--n:1;--l:59.35%;--w:9.03%;--pl:5.15%;--pw:21.08%"><b>预设</b></i><i style="--n:2;--l:68.80%;--w:11.66%;--pl:27.21%;--pw:27.21%"><b>模型</b></i><i style="--n:3;--l:80.88%;--w:4.31%;--pl:55.39%;--pw:10.05%"><b>世界书</b></i><i style="--n:4;--l:85.61%;--w:8.61%;--pl:66.42%;--pw:20.10%"><b>用户人设</b></i></div></div>
-<div class="card wide saves"><div><h3>快速找回存档</h3><p class="big">所有卡的存档都在左栏「最近」里，能搜，也能置顶。只看这张卡的，点顶栏的存档名。</p><p class="small">点左上角 ☰，从左边滑出来。</p></div><img class="win" src="img/side-desk.webp" width="1400" height="1099" loading="lazy" alt="电脑聊天页，左栏的最近列表里有置顶的存档和聊过的几张卡"><div class="menu"><div class="dev"><div class="sc"><img src="img/talk-phone.webp" width="780" height="1600" loading="lazy" alt="手机聊天页，左上角是菜单"><b></b><img class="on" src="img/side-phone.webp" width="780" height="1600" loading="lazy" alt="左侧栏打开：最近列表里有置顶的存档和聊过的几张卡"></div></div></div></div></div></section>
+<section class="g" id="chat"><div class="in"><div class="hd"><h2><span>快速切换</span><span>聊天配置</span><i>。</i></h2><p class="small">右上角「聊天工具箱」里都能换</p><div class="can" role="group" aria-label="聊天工具箱里能换的"><button data-to="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.500 5.500A2 2 0 0 1 7.500 3.500H19v17H7.500a2 2 0 0 1-2-2zM5.500 18.500a2 2 0 0 1 2-2H19"/></svg>世界书</button><button data-to="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h7m4 0h5M4 17h3m4 0h9"/><circle cx="13" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>预设</button><button data-to="1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="3"/><path d="M10 3v3m4-3v3m-4 12v3m4-3v3M3 10h3m-3 4h3m12-4h3m-3 4h3"/></svg>模型</button><button data-to="2"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.500" r="4"/><path d="M4.500 20c.8-4 3.700-6 7.500-6s6.700 2 7.500 6"/></svg>用户人设</button><button data-to="3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.500" r="5"/><circle cx="8" cy="15" r="5"/><circle cx="16" cy="15" r="5"/></svg>美化</button><button data-to="3"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="5" width="17" height="14" rx="2.500"/><circle cx="8.500" cy="10" r="1.500"/><path d="m4 17 5-4 3.500 2.500L16 12l4.500 4"/></svg>背景</button></div></div>
+<div class="split"><div><h3>顶栏，点一下就换</h3><div class="look"><div><img src="img/chat-page.webp" width="2400" height="1500" loading="lazy" alt="聊天页，最上面一排是存档、预设、模型、世界书和用户人设"><i style="--l:11.76%;--w:14.81%;--pl:-105%;--pw:34%"><b>存档</b></i><i style="--l:59.35%;--w:9.03%;--pl:5.15%;--pw:21.08%"><b>预设</b></i><i style="--l:68.80%;--w:11.66%;--pl:27.21%;--pw:27.21%"><b>模型</b></i><i style="--l:80.88%;--w:4.31%;--pl:55.39%;--pw:10.05%"><b>世界书</b></i><i style="--l:85.61%;--w:8.61%;--pl:66.42%;--pw:20.10%"><b>用户人设</b></i></div></div></div>
+<div><h3>聊天工具箱，全部都在</h3><div class="tool"><img src="img/toolbox-head.webp" width="780" height="204" loading="lazy" alt="聊天工具箱，角色档案"><div class="roll" tabindex="0" role="region" aria-label="聊天工具箱，可以上下滑动"><img src="img/toolbox-body.webp" width="780" height="1972" loading="lazy" alt="从上到下：世界书、预设和模型、用户人设、美化和背景"></div></div></div></div>
+<div class="card wide saves"><div><h3>所有聊天，都在左栏</h3><p>像聊天软件一样，过往聊天和存档都在。</p></div><img class="win" src="img/side-desk.webp" width="1400" height="1099" loading="lazy" alt="电脑聊天页，左栏的最近列表里有置顶的存档和聊过的几张卡"><div class="menu"><div class="dev"><div class="sc"><img src="img/talk-phone.webp" width="780" height="1600" loading="lazy" alt="手机聊天页，左上角是菜单"><b></b><img class="on" src="img/side-phone.webp" width="780" height="1600" loading="lazy" alt="左侧栏打开：最近列表里有置顶的存档和聊过的几张卡"></div></div></div></div></div></section>
 
 <section class="w" id="switch"><div class="in"><div class="hd"><h2><span>换张卡，</span><span>配置自动换好</span><i>。</i></h2><p>每张卡记住自己的一套，打开就自动换上。</p></div>
-<div class="card kit"><div class="who" role="group" aria-label="打开哪张卡"><button aria-pressed="true"><img src="img/face-bright.webp" width="300" height="300" loading="lazy" alt="">打开橙月</button><button aria-pressed="false"><img src="img/face-dark.webp" width="300" height="300" loading="lazy" alt="">打开温若棠</button></div>
-<ul><li><small>预设</small><div class="box pre"><div class="x">A</div><div class="y">B</div></div><b><span class="x">轻松日常</span><span class="y">细腻长文</span></b></li>
-<li><small>模型</small><div class="box"><div class="x"><img class="logo" src="img/logo-deepseek.svg" width="60" height="60" loading="lazy" alt=""></div><div class="y"><img class="logo" src="img/logo-claude.svg" width="60" height="60" loading="lazy" alt=""></div></div><b><span class="x">DeepSeek</span><span class="y">Claude</span></b></li>
-<li><small>用户人设</small><div class="box"><div class="x"><img src="img/me-soldier.webp" width="420" height="420" loading="lazy" alt="用户人设：赤羽（军人）"></div><div class="y"><img src="img/me-scholar.webp" width="420" height="420" loading="lazy" alt="用户人设：赤羽（文人）"></div></div><b><span class="x">军人</span><span class="y">文人</span></b></li>
-<li><small>美化</small><div class="box"><div class="x"><img src="img/look-bright.webp" width="400" height="400" loading="lazy" alt="浅色美化"></div><div class="y"><img src="img/look-dark.webp" width="400" height="400" loading="lazy" alt="深色美化"></div></div><b><span class="x">浅色</span><span class="y">深色</span></b></li></ul>
-<p>只换预设也行，模型会自动跟着换。</p></div></div></section>
+<div class="card kit"><div class="who" role="group" aria-label="换一张角色卡"><button aria-pressed="true"><img src="img/face-bright.webp" width="300" height="300" loading="lazy" alt=""><span><small>角色</small>橙月</span></button><button aria-pressed="false"><img src="img/face-dark.webp" width="300" height="300" loading="lazy" alt=""><span><small>角色</small>温若棠</span></button></div>
+<div class="talk"><img class="x" src="img/talk-bright.webp" width="780" height="1160" loading="lazy" alt="和橙月的聊天，浅色美化，用户人设是军人赤羽"><img class="y" src="img/talk-dark.webp" width="780" height="1160" loading="lazy" alt="和温若棠的聊天，深色美化，用户人设是文人赤羽"></div>
+<ul><li><span class="pic line"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h7m4 0h5M4 17h3m4 0h9"/><circle cx="13" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></span><div><small>预设</small><b><span class="x">轻松日常</span><span class="y">细腻长文</span></b></div></li><li><span class="pic line"><img class="x" src="img/logo-deepseek.svg" width="60" height="60" loading="lazy" alt=""><img class="y" src="img/logo-claude.svg" width="60" height="60" loading="lazy" alt=""></span><div><small>模型</small><b><span class="x">DeepSeek</span><span class="y">Claude</span></b></div></li><li><span class="pic"><img class="x" src="img/me-soldier.webp" width="420" height="420" loading="lazy" alt=""><img class="y" src="img/me-scholar.webp" width="420" height="420" loading="lazy" alt=""></span><div><small>用户人设</small><b><span class="x">赤羽 · 军人</span><span class="y">赤羽 · 文人</span></b></div></li><li><span class="pic"><img class="x" src="img/look-bright.webp" width="400" height="400" loading="lazy" alt=""><img class="y" src="img/look-dark.webp" width="400" height="400" loading="lazy" alt=""></span><div><small>美化</small><b><span class="x">浅色</span><span class="y">深色</span></b></div></li></ul></div>
+<p class="tip"><b>换预设，模型自动跟着换</b>给预设指定一次模型，以后选它就自动切过去。</p></div></section>
 
-<section class="k" id="import"><div class="in"><div class="hd"><h2><span>各种文件，</span><span>一键导入</span><i>。</i></h2><p>不管什么类型，一起放进来，自动分好类。</p></div>
+<section class="k" id="import"><div class="in"><div class="hd"><h2><span>多文件导入，</span><span>一键分类</span><i>。</i></h2><p>角色卡、世界书、预设、美化、正则、脚本，一起放进来。</p></div>
 <video class="film wide" src="video/import.mp4" poster="img/import-poster.webp" width="1440" height="900" muted loop playsinline preload="none" aria-label="点导入文件，13 个不同的文件一起放进去，红鸟认出每个文件的类型，一次装好"></video><video class="film tall" src="video/import-phone.mp4" poster="img/import-phone-poster.webp" width="780" height="1000" muted loop playsinline preload="none" aria-label="点导入文件，13 个不同的文件一起放进去，红鸟认出每个文件的类型，一次装好"></video></div></section>
 
 <section class="g" id="bulk"><div class="in">
-<div class="pin"><div class="stick"><div class="hd"><h2><span>批量修改</span><i>。</i></h2><p>角色卡、预设、美化、世界书都可以。</p></div><div class="cam side own"><div class="seg" role="group" aria-label="选择要管理的内容"><button aria-pressed="true" style="order:0"><b>角色卡</b></button><button aria-pressed="false" style="order:2"><b>列表</b></button><button aria-pressed="false" style="order:4"><b>标签</b></button><button aria-pressed="false" style="order:6"><b>预设<em>、美化、世界书</em></b></button><button aria-pressed="false" style="order:8"><b>世界书条目</b></button><button aria-pressed="false" style="order:10"><b>角色配置</b></button></div><div class="say"><h3>批量整理角色卡</h3><p>勾上几张，一起置顶、打标签、导出或删除。</p></div><div class="say" hidden><h3>列表查看</h3><p>卡多了就换成列表，标签和上次聊的时间都看得到。</p></div><div class="say" hidden><h3>批量打标签</h3><p>给几张卡一起加减标签，以后按标签找。</p></div><div class="say" hidden><h3>用文件夹分类</h3><p>放进文件夹，要用时马上找到，也能一起移动、删除。</p></div><div class="say" hidden><h3>批量改世界书条目</h3><p>几条一起开关、换位置，或者移到别的书。</p></div><div class="say" hidden><h3>角色配置总表</h3><p>每张卡绑了什么，一张表看完，直接在表里换。</p></div><div class="scr"><div class="v" style="--x:-21.09%;--y:-9.00%;--z:1.28;--px:0%;--py:0%;--pz:1"><picture><source media="(max-width:600px)" srcset="img/cards-grid-phone.webp"><img src="img/cards-grid-desk.webp" width="1800" height="1125" loading="lazy" alt="大图：选中三张角色卡，下方是操作栏"></picture></div><div class="v" style="--x:-21.09%;--y:-9.00%;--z:1.28;--px:0%;--py:0%;--pz:1" hidden><picture><source media="(max-width:600px)" srcset="img/cards-list-phone.webp"><img src="img/cards-list-desk.webp" width="1800" height="1125" loading="lazy" alt="列表：同一批角色卡，一行一张"></picture></div><div class="v" style="--at:45%;--x:-37.50%;--y:-28.12%;--z:1.6;--px:0%;--py:0%;--pz:1" hidden><picture><source media="(max-width:600px)" srcset="img/cards-tag-phone.webp"><img src="img/cards-tag-desk.webp" width="2400" height="1500" loading="lazy" alt="给选中的三张卡一起加减标签"></picture></div><div class="v lib" hidden><div class="trio"><img src="img/lib-presets.webp" width="900" height="1722" loading="lazy" alt="预设库：分成日常、悬疑等文件夹，选中了三个"><img src="img/lib-looks.webp" width="900" height="1722" loading="lazy" alt="美化库：分成浅色、深色文件夹，选中了三个"><img src="img/lib-lores.webp" width="900" height="1722" loading="lazy" alt="世界书库：分成古风、奇幻文件夹，选中了三本"></div></div><div class="v" style="--x:-5.31%;--y:0.00%;--z:1.12;--px:0%;--py:0%;--pz:1" hidden><picture><source media="(max-width:600px)" srcset="img/bulk-lore-phone.webp"><img src="img/bulk-lore-desk.webp" width="1800" height="1125" loading="lazy" alt="选中 4 条世界书条目，下方是操作栏"></picture></div><div class="v" style="--at:0%;--x:-4.69%;--y:0.00%;--z:1.12;--px:0%;--py:0%;--pz:1" hidden><picture><source media="(max-width:600px)" srcset="img/bulk-table-phone.webp"><img src="img/bulk-table-desk.webp" width="1800" height="1125" loading="lazy" alt="角色总表：每张卡一行，列出预设、模型、用户人设和美化"></picture></div></div></div></div></div>
-<ul class="list"><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 19 6v5.5c0 4.3-2.9 7.5-7 9-4.1-1.5-7-4.700-7-9V6z"/><path d="m9 12 2.2 2.200L15.200 10"/></svg><h3>不会误删正在用的预设</h3></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 7A2 2 0 0 1 5.500 5h4l2 2.500h7a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/><path d="M9 13.300h6"/></svg><h3>相近的预设提醒归类</h3></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.500 5 4.500 9l4 4"/><path d="M4.500 9H14a5.500 5.500 0 0 1 0 11H8"/></svg><h3>误删预设、世界书可撤销</h3></li></ul></div></section>
+<div class="pin"><div class="stick"><div class="hd"><h2><span>批量修改</span><i>。</i></h2><p>角色卡、预设、美化、世界书都可以。</p></div><div class="cam side own"><div class="seg" role="group" aria-label="选择要管理的内容"><button aria-pressed="true" style="order:0"><b>多角色卡管理</b></button><button aria-pressed="false" style="order:2"><b>角色卡列表</b></button><button aria-pressed="false" style="order:4"><b>角色卡标签管理</b></button><button aria-pressed="false" style="order:6"><b>预设、美化、世界书<br>批量管理</b></button><button aria-pressed="false" style="order:8"><b>世界书条目批量管理</b></button><button aria-pressed="false" style="order:10"><b>角色配置总表</b><small>每张卡用哪个预设、模型和用户人设，一张表看完、直接改</small></button></div><div class="say"><h3>多角色卡管理</h3><p>勾上几张，一起置顶、打标签、导出或删除。</p></div><div class="say" hidden><h3>角色卡列表</h3><p>卡多了就换成列表，标签和上次聊的时间都看得到。</p></div><div class="say" hidden><h3>角色卡标签管理</h3><p>给几张卡一起加减标签，以后按标签找。</p></div><div class="say" hidden><h3>预设、美化、世界书批量管理</h3><p>放进文件夹，要用时马上找到，也能一起移动、删除。</p></div><div class="say" hidden><h3>世界书条目批量管理</h3><p>几条一起开关、换位置，或者移到别的书。</p></div><div class="say" hidden><h3>角色配置总表</h3><p>点一格，就能给那张卡换预设、模型或用户人设。</p></div><div class="scr"><div class="v" style="--x:-21.09%;--y:-9.00%;--z:1.28;--px:0%;--py:0%;--pz:1"><picture><source media="(max-width:600px)" srcset="img/cards-grid-phone.webp"><img src="img/cards-grid-desk.webp" width="1800" height="1125" loading="lazy" alt="大图：选中三张角色卡，下方是操作栏"></picture></div><div class="v" style="--x:-21.09%;--y:-9.00%;--z:1.28;--px:0%;--py:0%;--pz:1" hidden><picture><source media="(max-width:600px)" srcset="img/cards-list-phone.webp"><img src="img/cards-list-desk.webp" width="1800" height="1125" loading="lazy" alt="列表：同一批角色卡，一行一张"></picture></div><div class="v" style="--at:45%;--x:-37.50%;--y:-28.12%;--z:1.6;--px:0%;--py:0%;--pz:1" hidden><picture><source media="(max-width:600px)" srcset="img/cards-tag-phone.webp"><img src="img/cards-tag-desk.webp" width="2400" height="1500" loading="lazy" alt="给选中的三张卡一起加减标签"></picture></div><div class="v lib" hidden><div class="trio"><img src="img/lib-presets.webp" width="900" height="1722" loading="lazy" alt="预设库：分成日常、悬疑等文件夹，选中了三个"><img src="img/lib-looks.webp" width="900" height="1722" loading="lazy" alt="美化库：分成浅色、深色文件夹，选中了三个"><img src="img/lib-lores.webp" width="900" height="1722" loading="lazy" alt="世界书库：分成古风、奇幻文件夹，选中了三本"></div></div><div class="v" style="--x:-5.31%;--y:0.00%;--z:1.12;--px:0%;--py:0%;--pz:1" hidden><picture><source media="(max-width:600px)" srcset="img/bulk-lore-phone.webp"><img src="img/bulk-lore-desk.webp" width="1800" height="1125" loading="lazy" alt="选中 4 条世界书条目，下方是操作栏"></picture></div><div class="v" style="--at:0%;--x:-4.69%;--y:0.00%;--z:1.12;--px:0%;--py:0%;--pz:1" hidden><picture><source media="(max-width:600px)" srcset="img/bulk-table-phone.webp"><img src="img/bulk-table-desk.webp" width="1800" height="1125" loading="lazy" alt="角色总表：每张卡一行，列出预设、模型、用户人设和美化"></picture></div></div></div></div></div></div></section>
 
 <section class="g"><div class="in"><div class="hd"><h2>更多功能<i>。</i></h2></div>
 <ul class="list">
-<li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 21h4"/></svg><h3>缺文件会提醒</h3>
-<p>卡没配齐会告诉你，旁边就是处理按钮。</p></li>
-<li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-11 6.6L4 19.5l1.4-4.6A7.5 7.5 0 1 1 20 11.5z"/><path d="M12.5 15V8.5M9.8 11l2.7-2.7 2.7 2.7"/></svg><h3>旧消息自动加载</h3>
-<p>一直往上滑就行，不用点按钮。</p></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="5"/><circle cx="8" cy="15" r="5"/><circle cx="16" cy="15" r="5"/></svg><h3>三套配色</h3>
-<p>深色、浅色、护眼，电脑和手机都合适。</p></li>
-<li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 6 .4l3-3a4.2 4.2 0 0 0-6-6l-1.5 1.5"/><path d="M14 10a4 4 0 0 0-6-.4l-3 3a4.2 4.2 0 0 0 6 6l1.5-1.5"/></svg><h3>记住卡片来源</h3>
-<p>记下作者和原帖链接，想看更新，点一下就到。</p></li>
+<li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 21h4"/></svg><h3>检查卡片缺什么</h3>
+<p>世界书没导入、扩展没启用，都会列出来，点一下就处理。</p></li>
+<li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-11 6.6L4 19.5l1.4-4.6A7.5 7.5 0 1 1 20 11.5z"/><path d="M12.5 15V8.5M9.8 11l2.7-2.7 2.7 2.7"/></svg><h3>上滑看旧消息</h3>
+<p>滑到顶自动加载更早的，不用一次次点按钮。</p></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="5"/><circle cx="8" cy="15" r="5"/><circle cx="16" cy="15" r="5"/></svg><h3>深色、浅色、护眼</h3>
+<p>三套配色随时切换，电脑和手机都适配。</p></li>
+<li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 6 .4l3-3a4.2 4.2 0 0 0-6-6l-1.5 1.5"/><path d="M14 10a4 4 0 0 0-6-.4l-3 3a4.2 4.2 0 0 0 6 6l1.5-1.5"/></svg><h3>保存卡片来源</h3>
+<p>作者、发布帖和教程链接都记在卡上，点一下就打开。</p></li>
 <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M12 3v5.5M9.5 6.3 12 8.8l2.5-2.5M12 21v-5.5M9.5 17.7l2.5-2.5 2.5 2.5"/></svg><h3>自动折叠思考过程</h3>
-<p>回复开头的思考过程会自动折叠。</p></li>
+<p>AI 的长段思考自动收起，想看再点开。</p></li>
 <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11.5" height="12" rx="2.5"/><path d="M15.5 8.5V6A2.5 2.5 0 0 0 13 3.5H6.5A2.5 2.5 0 0 0 4 6v7a2.5 2.5 0 0 0 2.5 2.5h2"/><path d="M12 13h4.5M12 16.5h4.5"/></svg><h3>一键复制排查信息</h3>
-<p>发给 AI 或帮你的人，更快找到原因。不含聊天内容和密钥。</p></li></ul></div></section>
+<p>出问题时发给 AI 或朋友，更快找到原因。不含聊天内容和密钥。</p></li></ul></div></section>
 
 <section class="w" id="install"><div class="in"><div class="hd"><h2>一键安装<i>。</i></h2></div>
 <div class="inst"><ol><li>在酒馆顶栏点「扩展」，再点「安装扩展程序」。</li>
-<li>粘贴这个地址，点「只给我安装」，再点「Yes, install it」确认。<div class="copy"><code>https://github.com/RebBirdTD/SillyTavern-RedBird-Tools</code><button>复制</button></div></li>
+<li>粘贴这个地址，点「只给我安装」，再点「Yes, install it」确认。<div class="copy"><code>https://github.com/RebBirdTD/SillyTavern-RedBird-Tools</code><button aria-live="polite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2.500"/><path d="M15.500 5.500v-.5a1.500 1.500 0 0 0-1.500-1.500H6A2.500 2.500 0 0 0 3.500 6v8A1.500 1.500 0 0 0 5 15.500h.5"/></svg><span>复制</span></button></div></li>
 <li>刷新页面，打开一段聊天。</li>
 <li>点输入框旁边的魔法棒，再点「打开红鸟三栏界面」。</li></ol>
 <video src="video/install.mp4" poster="img/install.webp" width="1200" height="884" muted loop playsinline preload="none" aria-label="点扩展，安装扩展程序，粘贴地址安装，刷新后从魔法棒打开红鸟三栏界面"></video></div>
@@ -611,6 +628,23 @@ all('#bulk .cam').forEach(c => {
   });
   c.after(g);
 });
+// 聊天工具箱：自己往下滚，标签跟着亮；动手以后就不再自动滚
+all('.roll').forEach(x => {
+  const bs = all('.can button'), stops = [.1995, .4155, .6155, .7685];
+  let k = -1, timer, mine = false;
+  const top = n => Math.min(stops[n] * x.scrollHeight, x.scrollHeight - x.clientHeight);
+  const mark = n => bs.forEach(b => b.classList.toggle('on', +b.dataset.to === n));
+  const go = n => { k = n; mark(n); x.scrollTo({top: top(n), behavior: calm ? 'auto' : 'smooth'}); };
+  const stop = () => { mine = true; clearInterval(timer); };
+  bs.forEach(b => b.onclick = () => { stop(); go(+b.dataset.to); });
+  ['pointerdown', 'wheel', 'keydown'].forEach(e => x.addEventListener(e, () => { stop(); k = -1; }, {passive: true}));
+  x.addEventListener('scroll', () => { if (mine && k < 0) mark(stops.reduce((m, s, n) => x.scrollTop >= top(n) - 40 ? n : m, 0)); }, {passive: true});
+  mark(0);
+  new IntersectionObserver(([e]) => {
+    clearInterval(timer);
+    if (e.isIntersecting && !mine && !calm) { if (k < 0) go(0); timer = setInterval(() => go((k + 1) % stops.length), 2600); }
+  }, {threshold: .6}).observe(x);
+});
 // 手机：圆点和左右箭头
 all('.gal').forEach(g => {
   const ps = all('.pane:not(.desk)', g), w = document.createElement('div'), arrow = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
@@ -651,7 +685,9 @@ all('video').forEach(v => { if (still) v.controls = true; else seen.observe(v); 
 all('[data-copy]').forEach(a => a.onclick = () => document.querySelector('#install .copy button').click());
 all('.copy button').forEach(c => c.onclick = async () => {
   await navigator.clipboard.writeText(c.previousElementSibling.textContent);
-  c.textContent = '已复制'; setTimeout(() => c.textContent = '复制', 2000);
+  const s = c.querySelector('span'), i = c.querySelector('svg'), old = c.dataset.old ||= i.innerHTML;
+  clearTimeout(c.t); c.classList.add('done'); s.textContent = '已复制'; i.innerHTML = '<path d="m5 12.500 4.500 4.500L19 7.500"/>';
+  c.t = setTimeout(() => { c.classList.remove('done'); s.textContent = '复制'; i.innerHTML = old; }, 2500);
 });
 </script>
 </body>
