@@ -135,12 +135,15 @@ nav a:last-child{min-height:36px;margin-left:8px;padding:0 18px;border-radius:18
 .ba>picture img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:0 0}
 .top{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--x)) 0 0)}
 .bar{position:absolute;top:0;bottom:0;left:var(--x);width:3px;margin-left:-1.5px;background:#fff}
-.bar>*{position:absolute;bottom:40px;height:40px}
-.bar i{left:50%;width:40px;margin-left:-20px;border-radius:50%;background:#fff}
-.bar i::after{content:"‹ ›";display:block;color:#1d1d1f;font:700 18px/36px sans-serif;text-align:center}
-.now{right:32px;display:grid;place-items:center;width:52px;border-radius:10px;background:#fff}
+.bar>*{position:absolute;top:50%;height:44px;margin-top:-22px}
+.bar i{left:50%;display:grid;place-items:center;width:72px;height:72px;margin:-36px 0 0 -36px;border-radius:50%;background:#fff;box-shadow:0 0 0 8px #ffffff40;transition:transform .2s}
+.ba:hover .bar i{transform:scale(1.08)}
+.bar i svg{width:40px;fill:none;stroke:#1d1d1f;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.bar em{left:50%;margin-top:56px;padding:0 18px;border-radius:22px;background:#fff;color:#1d1d1f;font-size:17px;font-style:normal;font-weight:600;line-height:44px;white-space:nowrap;transform:translateX(-50%);transition:opacity .3s}
+.used .bar em{opacity:0}
+.now{right:56px;display:grid;place-items:center;width:52px;border-radius:10px;background:#fff}
 .now img{width:26px;height:26px}
-.was{left:32px;padding:0 14px;border-radius:10px;background:#58585e;color:#fff;font-size:16px;font-weight:600;line-height:40px;white-space:nowrap}
+.was{left:56px;padding:0 14px;border-radius:10px;background:#58585e;color:#fff;font-size:16px;font-weight:600;line-height:44px;white-space:nowrap}
 .ba input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
 .ba:has(input:focus-visible){outline:3px solid #0071e3;outline-offset:3px}
 .cap{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start;margin-top:32px}
@@ -306,6 +309,10 @@ nav a:last-child{min-height:36px;margin-left:8px;padding:0 18px;border-radius:18
   .auto .go{width:36px}
 }
 @media(max-width:600px){
+  .bar i{width:60px;height:60px;margin:-30px 0 0 -30px}
+  .now{right:46px}
+  .was{left:46px;font-size:15px;padding:0 10px}
+  .bar em{margin-top:46px}
   .real{margin:36px 0 16px;padding:26px 18px;border-radius:22px}
   .steps{display:block;margin-top:20px}
   .steps figure+figure{margin-top:28px}
@@ -338,10 +345,10 @@ nav a:last-child{min-height:36px;margin-left:8px;padding:0 18px;border-radius:18
 
 <section class="k" id="ui"><div class="in"><div class="hd"><h2><span>一键换上新界面</span><i>。</i></h2><p>更像现在的 App：找东西更快，手机上也好用。</p></div>
 <div class="tabs" role="group" aria-label="选择要对比的页面"><button aria-pressed="true" data-t="0">首页</button><button aria-pressed="false" data-t="1">世界书</button><button aria-pressed="false" data-t="2">人设</button><button aria-pressed="false" data-t="3">手机阅读</button></div>
-<div class="pane"><div class="ba"><picture><source media="(max-width:600px)" srcset="img/home-old-phone.webp"><img src="img/home-old-desk.webp" width="1800" height="1125" loading="lazy" alt="原版：首页"></picture><picture class="top"><source media="(max-width:600px)" srcset="img/home-new-phone.webp"><img src="img/home-new-desk.webp" width="1800" height="1125" loading="lazy" alt="红鸟：首页"></picture><div class="bar"><span class="now"><img src="favicon.svg" width="26" height="26" alt="红鸟"></span><i></i><span class="was">原版</span></div><input type="range" min="0" max="100" value="72" aria-label="左右拖动，对比红鸟和原版：首页"></div><div class="cap"><h3>找角色，看图就行</h3><p>角色卡按大图排好，最近的聊天就在旁边。</p></div></div>
-<div class="pane" hidden><div class="ba"><picture><source media="(max-width:600px)" srcset="img/lore-old-phone.webp"><img src="img/lore-old-desk.webp" width="1800" height="1260" loading="lazy" alt="原版：世界书"></picture><picture class="top"><source media="(max-width:600px)" srcset="img/lore-new-phone.webp"><img src="img/lore-new-desk.webp" width="1800" height="1260" loading="lazy" alt="红鸟：世界书"></picture><div class="bar"><span class="now"><img src="favicon.svg" width="26" height="26" alt="红鸟"></span><i></i><span class="was">原版</span></div><input type="range" min="0" max="100" value="72" aria-label="左右拖动，对比红鸟和原版：世界书"></div><div class="cap"><h3>一条一行，一眼看完</h3><p>标题、关键字、内容都能搜，还能按开关和触发方式筛选。</p></div></div>
-<div class="pane" hidden><div class="ba"><picture><source media="(max-width:600px)" srcset="img/persona-old-phone.webp"><img src="img/persona-old-desk.webp" width="1800" height="1200" loading="lazy" alt="原版：人设"></picture><picture class="top"><source media="(max-width:600px)" srcset="img/persona-new-phone.webp"><img src="img/persona-new-desk.webp" width="1800" height="1200" loading="lazy" alt="红鸟：人设"></picture><div class="bar"><span class="now"><img src="favicon.svg" width="26" height="26" alt="红鸟"></span><i></i><span class="was">原版</span></div><input type="range" min="0" max="100" value="56" aria-label="左右拖动，对比红鸟和原版：人设"></div><div class="cap"><h3>头像更大，打开就能改</h3><p>哪张卡在用这个人设，也写在上面。</p></div></div>
-<div class="pane" hidden><div class="ba"><picture><source media="(max-width:600px)" srcset="img/read-old-phone.webp"><img src="img/read-old-desk.webp" width="1760" height="1100" loading="lazy" alt="原版：手机阅读"></picture><picture class="top"><source media="(max-width:600px)" srcset="img/read-new-phone.webp"><img src="img/read-new-desk.webp" width="1760" height="1100" loading="lazy" alt="红鸟：手机阅读"></picture><div class="bar"><span class="now"><img src="favicon.svg" width="26" height="26" alt="红鸟"></span><i></i><span class="was">原版</span></div><input type="range" min="0" max="100" value="72" aria-label="左右拖动，对比红鸟和原版：手机阅读"></div><div class="cap"><h3>正文铺满手机屏幕</h3><p>专门为手机排过版。纯文字的长文、带界面的卡，都能占满屏幕宽度。</p></div></div></div></section>
+<div class="pane"><div class="ba"><picture><source media="(max-width:600px)" srcset="img/home-old-phone.webp"><img src="img/home-old-desk.webp" width="1800" height="1125" loading="lazy" alt="原版：首页"></picture><picture class="top"><source media="(max-width:600px)" srcset="img/home-new-phone.webp"><img src="img/home-new-desk.webp" width="1800" height="1125" loading="lazy" alt="红鸟：首页"></picture><div class="bar"><span class="now"><img src="favicon.svg" width="26" height="26" alt="红鸟"></span><i><svg viewBox="0 0 40 24" aria-hidden="true"><path d="M13 5 6 12l7 7M27 5l7 7-7 7"/></svg></i><em>拖动看对比</em><span class="was">原版</span></div><input type="range" min="0" max="100" value="72" aria-label="左右拖动，对比红鸟和原版：首页"></div><div class="cap"><h3>找角色，看图就行</h3><p>角色卡按大图排好，最近的聊天就在旁边。</p></div></div>
+<div class="pane" hidden><div class="ba"><picture><source media="(max-width:600px)" srcset="img/lore-old-phone.webp"><img src="img/lore-old-desk.webp" width="1800" height="1260" loading="lazy" alt="原版：世界书"></picture><picture class="top"><source media="(max-width:600px)" srcset="img/lore-new-phone.webp"><img src="img/lore-new-desk.webp" width="1800" height="1260" loading="lazy" alt="红鸟：世界书"></picture><div class="bar"><span class="now"><img src="favicon.svg" width="26" height="26" alt="红鸟"></span><i><svg viewBox="0 0 40 24" aria-hidden="true"><path d="M13 5 6 12l7 7M27 5l7 7-7 7"/></svg></i><em>拖动看对比</em><span class="was">原版</span></div><input type="range" min="0" max="100" value="72" aria-label="左右拖动，对比红鸟和原版：世界书"></div><div class="cap"><h3>一条一行，一眼看完</h3><p>标题、关键字、内容都能搜，还能按开关和触发方式筛选。</p></div></div>
+<div class="pane" hidden><div class="ba"><picture><source media="(max-width:600px)" srcset="img/persona-old-phone.webp"><img src="img/persona-old-desk.webp" width="1800" height="1200" loading="lazy" alt="原版：人设"></picture><picture class="top"><source media="(max-width:600px)" srcset="img/persona-new-phone.webp"><img src="img/persona-new-desk.webp" width="1800" height="1200" loading="lazy" alt="红鸟：人设"></picture><div class="bar"><span class="now"><img src="favicon.svg" width="26" height="26" alt="红鸟"></span><i><svg viewBox="0 0 40 24" aria-hidden="true"><path d="M13 5 6 12l7 7M27 5l7 7-7 7"/></svg></i><em>拖动看对比</em><span class="was">原版</span></div><input type="range" min="0" max="100" value="56" aria-label="左右拖动，对比红鸟和原版：人设"></div><div class="cap"><h3>头像更大，打开就能改</h3><p>哪张卡在用这个人设，也写在上面。</p></div></div>
+<div class="pane" hidden><div class="ba"><picture><source media="(max-width:600px)" srcset="img/read-old-phone.webp"><img src="img/read-old-desk.webp" width="1760" height="1100" loading="lazy" alt="原版：手机阅读"></picture><picture class="top"><source media="(max-width:600px)" srcset="img/read-new-phone.webp"><img src="img/read-new-desk.webp" width="1760" height="1100" loading="lazy" alt="红鸟：手机阅读"></picture><div class="bar"><span class="now"><img src="favicon.svg" width="26" height="26" alt="红鸟"></span><i><svg viewBox="0 0 40 24" aria-hidden="true"><path d="M13 5 6 12l7 7M27 5l7 7-7 7"/></svg></i><em>拖动看对比</em><span class="was">原版</span></div><input type="range" min="0" max="100" value="72" aria-label="左右拖动，对比红鸟和原版：手机阅读"></div><div class="cap"><h3>正文铺满手机屏幕</h3><p>专门为手机排过版。纯文字的长文、带界面的卡，都能占满屏幕宽度。</p></div></div></div></section>
 
 <section class="w" id="cost"><div class="in"><div class="hd"><h2><span>Token 一直在烧，</span><span>烧在哪儿了？</span></h2><p>红鸟把每一轮拆开给你看。知道花在哪，才好省。</p></div>
 <div class="ctx"><div class="sum"><small>这一轮发给 AI</small><strong>6,878</strong><small>Token</small></div><div class="parts" role="group" aria-label="选择要看的部分"><button aria-pressed="false" style="--c:#8b7bf0"><b>预设</b><span>241</span></button><button aria-pressed="false" style="--c:#3fb4ea"><b>用户人设</b><span>177</span></button><button aria-pressed="false" style="--c:#f2a33c"><b>角色卡</b><span>701</span></button><button aria-pressed="true" style="--c:#2fbf8f"><b>世界书</b><span>2,016</span></button><button aria-pressed="false" style="--c:#dfd86a"><b>聊天记录</b><span>3,745</span></button></div><div class="stack" aria-hidden="true"><i style="flex:241;background:#8b7bf0"></i><i style="flex:177;background:#3fb4ea"></i><i style="flex:701;background:#f2a33c"></i><i style="flex:2016;background:#2fbf8f"></i><i style="flex:3745;background:#dfd86a"></i></div><svg class="brace" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path/></svg><div class="out"><div class="sent" hidden><h4>预设</h4><small>「日常均衡」里写好的规则</small><div><p>你是一位经验丰富的小说作者，和旅人一起写一个长篇故事。你负责岚烛和所有配角，旅人只由玩家自己决定。</p><p>用第三人称、过去的语气写，每次回复推进一个小场景。先写看得见、听得见的东西，再写人物的反应。不替旅人说话，也不替旅人做决定。</p><p>对话要像真人在说：可以停顿，可以答非所问，不要每句都把意思说满。</p><p>描写用具体的名词和动作，少用形容词。一段只写一件事，长短段落交替。</p><p>配角也有自己的事要忙，不围着旅人转。天气、光线和声音会随着时间变，不要每次都从头描写。</p></div></div><div class="sent" hidden><h4>用户人设</h4><small>这场聊天里，你是「旅人」</small><div><p>旅人二十七岁，是个专给无名之地画地图的制图师。皮肤晒成了浅褐色，头发在颈后扎成短短一束，鼻梁上横着一道常年戴护目镜晒出来的白印。外套胸前缝了个细长口袋，正好插两支削尖的铅笔。</p><p>方向感好得出奇，钻进密林兜上几圈，旅人照样能指出早晨扎营的河滩在哪边。运气就平常多了，十回赶渡船，倒有五回能赶上船刚离岸，只好坐在码头上替船夫补画一张水道图。</p><p>遇到跟常理拧着来的地方，旅人很有耐心，先量距离，再找当地人打听。每晚睡前都要抖开地图，把亲自走过的路线描实，听来的岔道暂时用虚线留着。</p></div></div><div class="sent" hidden><h4>角色卡</h4><small>岚烛的角色描述</small><div><p>【基本信息】岚烛，男，三十岁，萤火森林现任守灯人。白天在灯笼铺里修灯，天一擦黑就提着纸灯笼出门，沿林间小路巡一圈，把迷路的旅人送到路口。林子里没有月亮，夜间照明全指着这些灯。</p><p>【外貌】个子高，肩膀略往前收，进门习惯低头，免得碰着梁下那排小灯。黑发留到颈后，拿一截褪了色的蓝布条随手一扎，耳边总有几绺扎不进去。眼睛是浓茶色，熬夜赶工以后，左眼皮会跳个没完。</p><p>常穿一件灰青长袍，袖口绣着几只白飞蛾。每逢他说谎，飞蛾就悄悄换个地方停。左手有道旧烫伤，从虎口一直拖到腕子，别人问起，他照旧用这只手递茶，绝口不提来历。</p><p>【性情】脾气好，有耐心，尤其见不得人走了冤枉路还得挨训。有人在同一棵树底下第三回碰见他，他会往旁边让让，说正好缺个人帮忙提油壶，给人留足面子。</p></div></div><div class="sent"><h4>世界书</h4><small>聊天里提到「桥」，所以发了「石桥」这条</small><div><p>石桥从这头到那头共铺了十二块青石板。河水浅的时候，站在河滩上能把石板之间的十一道缝看得清清楚楚，连哪一道缝里长了几丛草都数得出来。</p><p>可只要亲自过桥，挨块数过去，最后落脚那一下准是十三。曾有人拿粉笔在每块石板上写了号，过完桥回到岸边一看，粉笔正好写到十二，同行的人却都听见他喊了十三。</p><p>来画地图的人多半在这里收起尺子。岚烛倒爱把灯递给头一回过桥的客人，站在旁边听对方数。</p></div></div><div class="sent" hidden><h4>聊天记录</h4><small>之前聊过的 13 楼</small><div><p>灯笼的光先从树后面晃出来，然后才是人。</p><p>“别往左走。”</p><p>岚烛把灯举高了些，好让旅人看清脚下。横在路当中的那截树根刚才还只有拇指粗，转眼工夫，湿漉漉的树皮已经撑裂了地上的青苔，拱到了齐膝高。</p><p>“左边那条路，今晚不太想让人经过。”</p><p>他腾出手来，把挂在树根上的一片枯叶摘了。底下露出个小小的红漆箭头，尖朝左，漆还新鲜。岚烛盯着那东西看了一会儿，拿指甲刮了刮，果然蹭了一手红。</p></div></div></div></div>
@@ -424,7 +431,31 @@ nav a:last-child{min-height:36px;margin-left:8px;padding:0 18px;border-radius:18
 <script>
 const all = (q, e = document) => [...e.querySelectorAll(q)];
 // 红鸟和原版的对比：拖动时移动分界线
-all('input[type=range]').forEach(i => { i.oninput = () => i.parentElement.style.setProperty('--x', i.value + '%'); i.oninput(); });
+const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+all('.ba').forEach(b => {
+  const i = b.querySelector('input'), home = +i.value, set = v => b.style.setProperty('--x', v + '%');
+  let run = 0;
+  const stop = () => { cancelAnimationFrame(run); b.classList.add('used'); };
+  set(home);
+  i.oninput = () => { stop(); set(i.value); };
+  i.onpointerdown = () => cancelAnimationFrame(run);
+  if (calm) return;
+  // 第一次滚到眼前，自动左右滑一下，让人看出能拖
+  const eye = new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting) return;
+    eye.disconnect();
+    if (b.classList.contains('used')) return;
+    const t0 = performance.now() + 400;
+    const step = t => {
+      const p = Math.min(1, Math.max(0, (t - t0) / 2600));
+      const v = home - Math.sin(p * Math.PI * 2) * (p < .5 ? home - 25 : 88 - home);
+      set(v); i.value = v;
+      if (p < 1) run = requestAnimationFrame(step);
+    };
+    run = requestAnimationFrame(step);
+  }, {threshold: .5});
+  eye.observe(b);
+});
 // 标签：每一节只切换自己的内容
 all('.tabs').forEach(g => all('button', g).forEach((t, n, ts) => t.onclick = () => {
   ts.forEach(x => x.setAttribute('aria-pressed', x === t));
