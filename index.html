@@ -197,6 +197,10 @@ dialog.full[open]{display:block;width:100vw;max-width:none;height:100dvh;max-hei
 .lib .trio{height:100%;padding:18px;gap:14px;border-radius:0}
 .lib .trio img{align-self:center}
 /* 顶栏特写：名字标在真实按钮上方 */
+/* 工具箱里能换的 */
+.can{display:flex;justify-content:center;flex-wrap:wrap;gap:12px 36px;margin-top:20px}
+.can li{display:flex;align-items:center;gap:8px;font-size:18px;font-weight:600;white-space:nowrap}
+.can svg{flex:none;width:24px;fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .look{position:relative;container-type:inline-size;margin-top:40px;padding-top:92px;border-radius:28px;background:#0b0b0c;overflow:hidden}
 .look div{position:relative;aspect-ratio:1904/860}
 .look::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,#0b0b0c)}
@@ -297,7 +301,7 @@ dialog.full[open]{display:block;width:100vw;max-width:none;height:100dvh;max-hei
   #cost .v{inset:0;aspect-ratio:auto;transform:none}
   #cost .v picture{display:block;height:100%}
   #cost .v img{object-position:0 var(--at)}
-  .look{max-width:max(560px,(100svh - 350px)*2.2);margin-left:auto;margin-right:auto}
+  .look{max-width:max(560px,(100svh - 400px)*2.2);margin-left:auto;margin-right:auto}
   .card .sv,.card>picture img{max-height:calc(100svh - 280px);width:auto;max-width:100%;margin-left:auto;margin-right:auto}
   .film.wide{width:min(100%,max(480px,(100svh - 260px)*1.6));margin-left:auto;margin-right:auto}
 }
@@ -327,7 +331,13 @@ dialog.full[open]{display:block;width:100vw;max-width:none;height:100dvh;max-hei
   .sc img{position:absolute;inset:0;width:100%;height:100%}
   .sc b{position:absolute;inset:0;background:#0009;animation:fade 8s infinite both}
   .tap{position:relative}
-  .tap .dev{--h:min(100svh - 268px,520px)}
+  .can{display:grid;grid-template-columns:repeat(3,auto);justify-content:center;gap:8px 26px;margin-top:14px}
+  .can li{gap:6px;font-size:16px}
+  .can svg{width:21px}
+  #chat .hd h2{font-size:min(30px,7.6vw);white-space:nowrap}
+  #chat .hd h2 span{display:inline}
+  #chat .tap{margin-top:24px}
+  .tap .dev{--h:min(100svh - 278px,520px)}
   .menu .on{clip-path:inset(0 15.5% 0 0);animation:drawer 8s infinite both}
   .pick{position:absolute;left:50%;bottom:9%;width:min(100%,350px);height:auto;margin-left:calc(min(100%,350px)/-2);border-radius:18px;box-shadow:0 0 0 2px #0a84ff,0 16px 40px #0007}
   .far :is(.on,b){animation:none!important;opacity:0}
@@ -457,7 +467,7 @@ dialog.full[open]{display:block;width:100vw;max-width:none;height:100dvh;max-hei
 <div class="gal wider" role="group" aria-label="花费明细，左右滑动查看"><div class="pane"><h3>哪一块最占 Token</h3><div class="scr"><div class="v" style="--at:0%"><picture><img src="img/spend-2-phone.webp" width="780" height="1500" loading="lazy" alt="输入明细：彩色条分成聊天记录、世界书、角色卡、预设和用户人设"></picture></div></div></div><div class="pane"><h3>发了什么，点开看原文</h3><div class="scr"><div class="v" style="--at:30%"><picture><img src="img/spend-3-phone.webp" width="780" height="1500" loading="lazy" alt="输入内容：展开世界书里的石桥，能看到触发词和原文"></picture></div></div></div><div class="pane"><h3>这一轮花了多少钱</h3><div class="scr"><div class="v" style="--at:38%"><picture><img src="img/spend-1-phone.webp" width="780" height="1500" loading="lazy" alt="花费明细：这一轮 0.014 美元，输入 6,878，回复 593"></picture></div></div></div></div>
 </div></section>
 
-<section class="g" id="chat"><div class="in"><div class="hd"><h2><span>换预设、换模型，</span><span>不用到处找菜单</span><i>。</i></h2><p><span class="big">都在聊天页最上面，点一下就换。世界书、用户人设也在这里。</span><span class="small">点右上角的「聊天工具箱」就能换，<br>世界书、用户人设也在这一页。</span></p></div>
+<section class="g" id="chat"><div class="in"><div class="hd"><h2><span>快速切换</span><span>聊天配置</span><i>。</i></h2><p><span class="big">都在「聊天工具箱」里，常用的放在顶栏。</span><span class="small">右上角「聊天工具箱」里都能换</span></p><ul class="can" aria-label="聊天工具箱里能换的"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h7m4 0h5M4 17h3m4 0h9"/><circle cx="13" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>预设</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="3"/><path d="M10 3v3m4-3v3m-4 12v3m4-3v3M3 10h3m-3 4h3m12-4h3m-3 4h3"/></svg>模型</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.500 5.500A2 2 0 0 1 7.500 3.500H19v17H7.500a2 2 0 0 1-2-2zM5.500 18.500a2 2 0 0 1 2-2H19"/></svg>世界书</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.500" r="4"/><path d="M4.500 20c.8-4 3.700-6 7.500-6s6.700 2 7.500 6"/></svg>用户人设</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.500" r="5"/><circle cx="8" cy="15" r="5"/><circle cx="16" cy="15" r="5"/></svg>美化</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="5" width="17" height="14" rx="2.500"/><circle cx="8.500" cy="10" r="1.500"/><path d="m4 17 5-4 3.500 2.500L16 12l4.500 4"/></svg>背景</li></ul></div>
 <div class="tap"><div class="dev"><div class="sc"><img src="img/toolbox-phone.webp" width="780" height="1600" loading="lazy" alt="聊天工具箱：世界书、预设和模型都在这一页"></div></div><img class="pick" src="img/toolbox-pick.webp" width="900" height="452" loading="lazy" alt="预设：日常均衡；模型：claude-sonnet-5，都能直接换"></div>
 <div class="look"><div><img src="img/chat-page.webp" width="2400" height="1500" loading="lazy" alt="聊天页，最上面一排是存档、预设、模型、世界书和用户人设"><i style="--n:0;--l:11.76%;--w:14.81%;--pl:-105.88%;--pw:34.56%"><b>存档</b></i><i style="--n:1;--l:59.35%;--w:9.03%;--pl:5.15%;--pw:21.08%"><b>预设</b></i><i style="--n:2;--l:68.80%;--w:11.66%;--pl:27.21%;--pw:27.21%"><b>模型</b></i><i style="--n:3;--l:80.88%;--w:4.31%;--pl:55.39%;--pw:10.05%"><b>世界书</b></i><i style="--n:4;--l:85.61%;--w:8.61%;--pl:66.42%;--pw:20.10%"><b>用户人设</b></i></div></div>
 <div class="card wide saves"><div><h3>快速找回存档</h3><p class="big">所有卡的存档都在左栏「最近」里，能搜，也能置顶。只看这张卡的，点顶栏的存档名。</p><p class="small">点左上角 ☰，从左边滑出来。</p></div><img class="win" src="img/side-desk.webp" width="1400" height="1099" loading="lazy" alt="电脑聊天页，左栏的最近列表里有置顶的存档和聊过的几张卡"><div class="menu"><div class="dev"><div class="sc"><img src="img/talk-phone.webp" width="780" height="1600" loading="lazy" alt="手机聊天页，左上角是菜单"><b></b><img class="on" src="img/side-phone.webp" width="780" height="1600" loading="lazy" alt="左侧栏打开：最近列表里有置顶的存档和聊过的几张卡"></div></div></div></div></div></section>
