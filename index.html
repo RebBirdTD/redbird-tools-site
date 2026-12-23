@@ -131,7 +131,7 @@ nav a:last-child{min-height:36px;margin-left:8px;padding:0 18px;border-radius:18
 .tabs [aria-pressed=true]{color:#fff;font-weight:600}
 .tabs [aria-pressed=true]::after{content:"";position:absolute;left:8px;right:8px;bottom:2px;height:3px;border-radius:2px;background:#fff}
 .ba{--x:72%;position:relative;overflow:hidden;border-radius:14px;background:#18181a}
-.gal.wider,.nav,.mob,.film.tall,.tap,.small,.zoom{display:none}
+.gal.wider,.nav,.mob,.film.tall,.tap,.menu,.small,.zoom{display:none}
 .shut{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);min-height:48px;padding:0 28px;border:0;border-radius:24px;background:#fff;color:#1d1d1f;font:inherit;font-weight:600;box-shadow:0 4px 24px #0006}
 dialog.full{display:none}
 dialog.full[open]{display:block;width:100vw;max-width:none;height:100dvh;max-height:none;margin:0;padding:0 0 88px;border:0;background:#000;overflow-y:auto;overscroll-behavior:contain}
@@ -252,7 +252,7 @@ dialog.full[open]{display:block;width:100vw;max-width:none;height:100dvh;max-hei
   .look b{bottom:calc(100% + 28px);font-size:min(4cqw,18px)}
 }
 .saves{margin-top:24px;padding-top:36px;padding-bottom:36px}
-.saves>img{display:block;width:auto;max-width:100%;height:400px;margin:0 auto;border-radius:16px}
+.win{display:block;width:100%;height:auto;border-radius:12px}
 /* 点头像，四格当场换成那张卡的一套 */
 .kit{margin-top:44px;padding:36px 40px 32px;text-align:center}
 .who{display:flex;justify-content:center;gap:48px}
@@ -348,11 +348,10 @@ dialog.full[open]{display:block;width:100vw;max-width:none;height:100dvh;max-hei
 }
 @media(max-width:600px){
   /* 讲细节的推近裁切，讲整体的放完整一屏；点开都能看全图 */
-  .gal .scr,.tap .scr{flex:none;margin:0 auto;border-width:5px;border-radius:28px}
-  .tap .scr{width:auto;aspect-ratio:1/1.12;background:#3a3a3c;height:min((100vw - 40px)*1.12,100svh - 236px)}
-  .gal .v,.tap .v{inset:0;aspect-ratio:auto;transform:none}
+  .gal .scr{flex:none;margin:0 auto;border-width:5px;border-radius:28px}
+  .gal .v{inset:0;aspect-ratio:auto;transform:none}
   .v picture{display:block;height:100%}
-  .v picture img,.tap img{width:100%;height:100%;object-fit:cover;object-position:0 var(--at,0%)}
+  .v picture img{width:100%;height:100%;object-fit:cover;object-position:0 var(--at,0%)}
   .gal .v picture img{object-position:0 var(--at,92%)}
   .v .ring{left:89.2%!important;top:5px!important;width:9%!important;height:auto!important;aspect-ratio:1;margin:0;padding:0;border-radius:50%;box-shadow:0 0 0 2px #0a84ff}
   .v .ring b{display:none}
@@ -361,21 +360,30 @@ dialog.full[open]{display:block;width:100vw;max-width:none;height:100dvh;max-hei
   .lib .trio img:first-child{display:block}
   /* 先看聊天页，快速推近到工具箱，再打开 */
   .big,.look{display:none}
-  .small,.tap{display:block}
-  .tap .v{aspect-ratio:39/80;bottom:auto}
-  /* 只有一个动作：圆圈点一下，面板打开，停一会儿再来一遍 */
-  .tap i{position:absolute;left:93.8%;top:3.2%;width:36px;height:36px;margin:-18px 0 0 -18px;border-radius:50%;background:#0a84ff59;box-shadow:inset 0 0 0 1.5px #0a84ff;animation:press 14s infinite both}
-  /* 点一下，先拉远看整个手机，工具箱打开后停一下，再慢慢推近 */
-  .lens{position:absolute;inset:0 0 auto;aspect-ratio:39/80;overflow:hidden;border-radius:26px;transform-origin:0 0;transform:translateY(-39.6%);animation:lens 14s infinite both}
-  .tap .v+.v{animation:panel 14s infinite both}
-  .tap.far .lens{animation:none;transform:none}
-  .tap.far .v+.v,.tap.far i{animation:none;opacity:0}
-  @keyframes lens{0%{opacity:0;transform:none}4%,22%{opacity:1;transform:none;animation-timing-function:ease-in-out}34%,52%{transform:translate(23.5%,.9%) scale(.53);animation-timing-function:ease-in-out}68%,95%{opacity:1;transform:translateY(-39.6%)}99%,100%{opacity:0;transform:translateY(-39.6%)}}
-  @keyframes press{0%,9%{opacity:0;transform:scale(1.4)}13%{opacity:1;transform:none}17%{transform:scale(.82)}20%,33%{opacity:1;transform:none}38%,100%{opacity:0;transform:none}}
-  @keyframes panel{0%,36%{opacity:0}42%,100%{opacity:1}}
-  @media(prefers-reduced-motion:reduce){.lens,.tap .v+.v,.tap i{animation:none}}
+  .small,.tap,.menu{display:block}
+  .win{display:none}
+  /* 整台手机不动，只演一次点击：工具箱淡入，或左侧栏滑出 */
+  .dev{--h:min(100svh - 236px,520px);width:calc((var(--h) - 12px)*39/80 + 12px);margin:0 auto;padding:6px;border-radius:32px;background:#050505;box-shadow:0 0 0 2px #8d8d92,0 0 0 4px #d6d6da}
+  .sc{position:relative;aspect-ratio:39/80;overflow:hidden;border-radius:26px;background:#161618}
+  .sc img{position:absolute;inset:0;width:100%;height:100%}
+  .sc i{position:absolute;left:93.8%;top:3.2%;width:32px;height:32px;margin:-16px 0 0 -16px;border-radius:50%;background:#0a84ff59;box-shadow:inset 0 0 0 1.5px #0a84ff;animation:press 10s infinite both}
+  .menu .sc i{left:6.2%}
+  .sc b{position:absolute;inset:0;background:#0009;animation:fade 10s infinite both}
+  .tap{position:relative}
+  .tap .on{animation:fade 10s infinite both}
+  .menu .on{clip-path:inset(0 15.5% 0 0);animation:drawer 10s infinite both}
+  .pick{position:absolute;left:50%;bottom:9%;width:min(100%,350px);height:auto;margin-left:calc(min(100%,350px)/-2);border-radius:18px;box-shadow:0 0 0 2px #0a84ff,0 16px 40px #0007;animation:pick 10s infinite both}
+  .far :is(.on,.pick,i,b){animation:none!important;opacity:0}
+  @keyframes press{0%,8%{opacity:0;transform:scale(1.4)}13%{opacity:1;transform:none}18%{transform:scale(.82)}22%{opacity:1;transform:none}27%,100%{opacity:0;transform:none}}
+  @keyframes fade{0%,23%{opacity:0}30%,94%{opacity:1}100%{opacity:0}}
+  @keyframes drawer{0%,23%{transform:translateX(-85%);animation-timing-function:ease-out}32%,93%{transform:none;animation-timing-function:ease-in}99%,100%{transform:translateX(-85%)}}
+  @keyframes pick{0%,40%{opacity:0;transform:scale(.6)}48%,94%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+  @media(prefers-reduced-motion:reduce){.sc i,.sc b,.on,.pick{animation:none!important}.sc i{opacity:0}}
   /* 点一下看大图 */
-  .ba,.scr{cursor:zoom-in}
+  .ba,.scr,.dev{cursor:zoom-in}
+  .dev{position:relative}
+  .dev .zoom{right:-14px;bottom:-14px}
+  .pick{pointer-events:none}
   .zoom{display:grid;place-items:center;position:absolute;z-index:2;right:6px;bottom:6px;width:32px;height:32px;border-radius:50%;background:#000a;pointer-events:none}
   .ba .zoom{right:auto;left:50%;bottom:12px;margin-left:-16px}
   .zoom svg{width:16px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
@@ -396,7 +404,6 @@ dialog.full[open]{display:block;width:100vw;max-width:none;height:100dvh;max-hei
   section{padding:88px 0}
   /* 间距：图和说明 12，同级 16，卡片标题 20，大标题 36，两节之间 88 */
   .ctx,.tap,.film.tall,.list,.news,.inst,#switch .hd+.card{margin-top:36px}
-  .tap .scr{margin:0 auto}
   .real{margin:16px 0}
   .pair{margin-top:16px}
   #bulk .list{margin-top:20px}
@@ -423,7 +430,6 @@ dialog.full[open]{display:block;width:100vw;max-width:none;height:100dvh;max-hei
   .film.tall{margin-top:28px;width:min(100%,(100svh - 230px)*39/50)}
   .saves{margin-top:16px}
   .saves .small{margin:-10px 0 16px;color:var(--sub);font-size:16px}
-  .saves>img{height:min(376px,100svh - 230px)!important}
   #switch .kit{margin-top:24px;padding:20px 20px 18px}
   .who img{width:60px;height:60px;margin-bottom:8px}
   .who button{font-size:16px}
@@ -500,14 +506,14 @@ dialog.full[open]{display:block;width:100vw;max-width:none;height:100dvh;max-hei
 <div class="pane mob"><div class="cap"><h3>带界面的卡，也能铺满</h3><p>状态栏和小卡片不再挤成一团。</p></div><div class="ba"><img src="img/read2-old-phone.webp" width="780" height="1600" loading="lazy" alt="原版：带界面的卡"><img class="top" src="img/read2-new-phone.webp" width="780" height="1600" loading="lazy" alt="红鸟：带界面的卡"><div class="bar"><span class="now"><img src="favicon.svg" width="26" height="26" alt="红鸟"></span><i><svg viewBox="0 0 40 24" aria-hidden="true"><path d="M13 5 6 12l7 7M27 5l7 7-7 7"/></svg></i><span class="was">原版</span></div><input type="range" min="0" max="100" value="60" aria-label="左右拖动，对比红鸟和原版：带界面的卡"></div></div></div></div></div></div></section>
 
 <section class="w" id="cost"><div class="in"><div class="hd"><h2><span>Token 烧在哪，</span><span>红鸟帮你查</span><i>。</i></h2><p>点开「聊天工具箱」，每一轮都列清楚。</p></div>
-<div class="gal wider" role="group" aria-label="花费明细，左右滑动查看"><div class="pane"><h3>这一轮花了多少钱</h3><div class="scr"><div class="v" style="--at:38%"><picture><img src="img/spend-1-phone.webp" width="780" height="1600" loading="lazy" alt="花费明细：这一轮 0.014 美元，输入 6,878，回复 593"></picture></div></div></div><div class="pane"><h3>哪一块最占 Token</h3><div class="scr"><div class="v" style="--at:0%"><picture><img src="img/spend-2-phone.webp" width="780" height="1600" loading="lazy" alt="输入明细：彩色条分成聊天记录、世界书、角色卡、预设和用户人设"></picture></div></div></div><div class="pane"><h3>发了什么，点开看原文</h3><div class="scr"><div class="v" style="--at:30%"><picture><img src="img/spend-3-phone.webp" width="780" height="1600" loading="lazy" alt="输入内容：展开世界书里的石桥，能看到触发词和原文"></picture></div></div></div></div>
+<div class="gal wider" role="group" aria-label="花费明细，左右滑动查看"><div class="pane"><h3>哪一块最占 Token</h3><div class="scr"><div class="v" style="--at:0%"><picture><img src="img/spend-2-phone.webp" width="780" height="1600" loading="lazy" alt="输入明细：彩色条分成聊天记录、世界书、角色卡、预设和用户人设"></picture></div></div></div><div class="pane"><h3>发了什么，点开看原文</h3><div class="scr"><div class="v" style="--at:30%"><picture><img src="img/spend-3-phone.webp" width="780" height="1600" loading="lazy" alt="输入内容：展开世界书里的石桥，能看到触发词和原文"></picture></div></div></div><div class="pane"><h3>这一轮花了多少钱</h3><div class="scr"><div class="v" style="--at:38%"><picture><img src="img/spend-1-phone.webp" width="780" height="1600" loading="lazy" alt="花费明细：这一轮 0.014 美元，输入 6,878，回复 593"></picture></div></div></div></div>
 <div class="ctx"><div class="sum"><small>这一轮发给 AI</small><strong>6,878</strong><small>Token</small></div><div class="parts" role="group" aria-label="选择要看的部分"><button aria-pressed="false" style="--c:#8b7bf0"><b>预设</b><span>241</span></button><button aria-pressed="false" style="--c:#3fb4ea"><b>用户人设</b><span>177</span></button><button aria-pressed="false" style="--c:#f2a33c"><b>角色卡</b><span>701</span></button><button aria-pressed="true" style="--c:#2fbf8f"><b>世界书</b><span>2,016</span></button><button aria-pressed="false" style="--c:#dfd86a"><b>聊天记录</b><span>3,745</span></button></div><div class="stack" aria-hidden="true"><i style="flex:241;background:#8b7bf0"></i><i style="flex:177;background:#3fb4ea"></i><i style="flex:701;background:#f2a33c"></i><i style="flex:2016;background:#2fbf8f"></i><i style="flex:3745;background:#dfd86a"></i></div><svg class="brace" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path/></svg><div class="out"><div class="sent" hidden><h4>预设</h4><small>「日常均衡」里写好的规则</small><div><p>你是一位经验丰富的小说作者，和旅人一起写一个长篇故事。你负责岚烛和所有配角，旅人只由玩家自己决定。</p><p>用第三人称、过去的语气写，每次回复推进一个小场景。先写看得见、听得见的东西，再写人物的反应。不替旅人说话，也不替旅人做决定。</p><p>对话要像真人在说：可以停顿，可以答非所问，不要每句都把意思说满。</p><p>描写用具体的名词和动作，少用形容词。一段只写一件事，长短段落交替。</p><p>配角也有自己的事要忙，不围着旅人转。天气、光线和声音会随着时间变，不要每次都从头描写。</p></div></div><div class="sent" hidden><h4>用户人设</h4><small>这场聊天里，你是「旅人」</small><div><p>旅人二十七岁，是个专给无名之地画地图的制图师。皮肤晒成了浅褐色，头发在颈后扎成短短一束，鼻梁上横着一道常年戴护目镜晒出来的白印。外套胸前缝了个细长口袋，正好插两支削尖的铅笔。</p><p>方向感好得出奇，钻进密林兜上几圈，旅人照样能指出早晨扎营的河滩在哪边。运气就平常多了，十回赶渡船，倒有五回能赶上船刚离岸，只好坐在码头上替船夫补画一张水道图。</p><p>遇到跟常理拧着来的地方，旅人很有耐心，先量距离，再找当地人打听。每晚睡前都要抖开地图，把亲自走过的路线描实，听来的岔道暂时用虚线留着。</p></div></div><div class="sent" hidden><h4>角色卡</h4><small>岚烛的角色描述</small><div><p>【基本信息】岚烛，男，三十岁，萤火森林现任守灯人。白天在灯笼铺里修灯，天一擦黑就提着纸灯笼出门，沿林间小路巡一圈，把迷路的旅人送到路口。林子里没有月亮，夜间照明全指着这些灯。</p><p>【外貌】个子高，肩膀略往前收，进门习惯低头，免得碰着梁下那排小灯。黑发留到颈后，拿一截褪了色的蓝布条随手一扎，耳边总有几绺扎不进去。眼睛是浓茶色，熬夜赶工以后，左眼皮会跳个没完。</p><p>常穿一件灰青长袍，袖口绣着几只白飞蛾。每逢他说谎，飞蛾就悄悄换个地方停。左手有道旧烫伤，从虎口一直拖到腕子，别人问起，他照旧用这只手递茶，绝口不提来历。</p><p>【性情】脾气好，有耐心，尤其见不得人走了冤枉路还得挨训。有人在同一棵树底下第三回碰见他，他会往旁边让让，说正好缺个人帮忙提油壶，给人留足面子。</p></div></div><div class="sent"><h4>世界书</h4><small>聊天里提到「桥」，所以发了「石桥」这条</small><div><p>石桥从这头到那头共铺了十二块青石板。河水浅的时候，站在河滩上能把石板之间的十一道缝看得清清楚楚，连哪一道缝里长了几丛草都数得出来。</p><p>可只要亲自过桥，挨块数过去，最后落脚那一下准是十三。曾有人拿粉笔在每块石板上写了号，过完桥回到岸边一看，粉笔正好写到十二，同行的人却都听见他喊了十三。</p><p>来画地图的人多半在这里收起尺子。岚烛倒爱把灯递给头一回过桥的客人，站在旁边听对方数。</p></div></div><div class="sent" hidden><h4>聊天记录</h4><small>之前聊过的 13 楼</small><div><p>灯笼的光先从树后面晃出来，然后才是人。</p><p>“别往左走。”</p><p>岚烛把灯举高了些，好让旅人看清脚下。横在路当中的那截树根刚才还只有拇指粗，转眼工夫，湿漉漉的树皮已经撑裂了地上的青苔，拱到了齐膝高。</p><p>“左边那条路，今晚不太想让人经过。”</p><p>他腾出手来，把挂在树根上的一片枯叶摘了。底下露出个小小的红漆箭头，尖朝左，漆还新鲜。岚烛盯着那东西看了一会儿，拿指甲刮了刮，果然蹭了一手红。</p></div></div></div></div>
 <div class="real play"><h3>每一轮花了多少，随时能查</h3><p>在右上角的「聊天工具箱」里看。</p><div class="scr"><div class="v" style="--x:-35.50%;--y:-14.40%;--z:1.55;--px:-63.17%;--py:-14.40%;--pz:2.72"><picture><source media="(max-width:600px)" srcset="img/spend-1-phone.webp"><img src="img/spend-1.webp" width="2400" height="1500" loading="lazy" alt="花费明细：这一轮 0.014 美元，输入 6,878，回复 593"></picture></div></div></div></div></section>
 
 <section class="g" id="chat"><div class="in"><div class="hd"><h2><span>换预设、换模型，</span><span>不用离开聊天</span><i>。</i></h2><p><span class="big">都在聊天页最上面，点一下就换。</span><span class="small">点右上角的「聊天工具箱」就能换。</span></p></div>
-<div class="tap"><div class="scr"><div class="lens"><div class="v"><img src="img/spend-0-phone.webp" width="780" height="1600" loading="lazy" alt="手机聊天页，右上角是聊天工具箱"><i></i></div><div class="v"><img src="img/toolbox-phone.webp" width="780" height="1600" loading="lazy" alt="聊天工具箱：世界书、预设和模型都在这一页"></div></div></div></div>
+<div class="tap"><div class="dev"><div class="sc"><img src="img/talk-phone.webp" width="780" height="1600" loading="lazy" alt="手机聊天页，右上角是聊天工具箱"><i></i><img class="on" src="img/toolbox-phone.webp" width="780" height="1600" loading="lazy" alt="聊天工具箱：世界书、预设和模型都在这一页"></div></div><img class="pick" src="img/toolbox-pick.webp" width="900" height="452" loading="lazy" alt="预设：日常均衡；模型：claude-sonnet-5，都能直接换"></div>
 <div class="look"><div><img src="img/chat-page.webp" width="2400" height="1500" loading="lazy" alt="聊天页，最上面一排是存档、预设、模型、世界书和用户人设"><i style="--n:0;--l:11.76%;--w:14.81%;--pl:-105.88%;--pw:34.56%"><b>存档</b></i><i style="--n:1;--l:59.35%;--w:9.03%;--pl:5.15%;--pw:21.08%"><b>预设</b></i><i style="--n:2;--l:68.80%;--w:11.66%;--pl:27.21%;--pw:27.21%"><b>模型</b></i><i style="--n:3;--l:80.88%;--w:4.31%;--pl:55.39%;--pw:10.05%"><b>世界书</b></i><i style="--n:4;--l:85.61%;--w:8.61%;--pl:66.42%;--pw:20.10%"><b>用户人设</b></i></div></div>
-<div class="card wide saves"><div><h3>上次聊到哪，一眼找回来</h3><p class="big">所有卡的存档都在左栏「最近」里，能搜，也能置顶。只看这张卡的，点顶栏的存档名。</p><p class="small">点左上角菜单，看「最近」。</p></div><img src="img/recent.webp" width="660" height="812" loading="lazy" alt="左栏的最近列表：搜索框、置顶的存档，和今天聊过的几张卡"></div></div></section>
+<div class="card wide saves"><div><h3>上次聊到哪，一眼找回来</h3><p class="big">所有卡的存档都在左栏「最近」里，能搜，也能置顶。只看这张卡的，点顶栏的存档名。</p><p class="small">点左上角 ☰，从左边滑出来。</p></div><img class="win" src="img/side-desk.webp" width="1400" height="1099" loading="lazy" alt="电脑聊天页，左栏的最近列表里有置顶的存档和聊过的几张卡"><div class="menu"><div class="dev"><div class="sc"><img src="img/talk-phone.webp" width="780" height="1600" loading="lazy" alt="手机聊天页，左上角是菜单"><i></i><b></b><img class="on" src="img/side-phone.webp" width="780" height="1600" loading="lazy" alt="左侧栏打开：最近列表里有置顶的存档和聊过的几张卡"></div></div></div></div></div></section>
 
 <section class="w" id="switch"><div class="in"><div class="hd"><h2><span>换张卡，</span><span>配置自动换好</span><i>。</i></h2><p>每张卡记住自己的一套，打开就自动换上。</p></div>
 <div class="card kit"><div class="who" role="group" aria-label="打开哪张卡"><button aria-pressed="true"><img src="img/face-bright.webp" width="300" height="300" loading="lazy" alt="">打开橙月</button><button aria-pressed="false"><img src="img/face-dark.webp" width="300" height="300" loading="lazy" alt="">打开温若棠</button></div>
@@ -612,9 +618,9 @@ const slide = b => {
 };
 all('.ba').forEach(slide);
 // 顶栏：先看整页，再快速推近，最后标出名字
-all('.look,.tap').forEach(x => {
+all('.look,.tap,.menu').forEach(x => {
   if (calm) return;
-  const loop = x.matches('.tap');
+  const loop = !x.matches('.look');
   x.classList.add('far');
   const eye = new IntersectionObserver(([e]) => {
     if (loop) return x.classList.toggle('far', !e.isIntersecting);
@@ -687,13 +693,13 @@ all('.gal').forEach(g => {
 });
 // 手机：点画面看大图，对比图放大后也能拖
 const phone = matchMedia('(max-width:600px)'), big = document.querySelector('dialog.full');
-all('.ba,.scr').forEach(x => {
+all('.ba,.scr,.dev').forEach(x => {
   x.insertAdjacentHTML('beforeend', '<span class="zoom"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></span>');
   x.addEventListener('click', () => {
     if (!phone.matches || x.dataset.drag) return;
     let y;
     if (x.matches('.ba')) { y = x.cloneNode(true); y.classList.add('used'); }
-    else { const i = all('img', x).filter(i => i.offsetWidth).pop(); y = new Image(); y.src = i.currentSrc; y.alt = i.alt; }
+    else { const i = x.querySelector('.on') || all('img', x).filter(i => i.offsetWidth).pop(); y = new Image(); y.src = i.currentSrc; y.alt = i.alt; }
     big.replaceChildren(y, big.lastElementChild);
     if (y.matches('.ba')) slide(y);
     big.showModal(); big.scrollTop = 0;
