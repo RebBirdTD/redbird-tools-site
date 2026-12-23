@@ -350,7 +350,7 @@ dialog.full[open]{display:block;width:100vw;max-width:none;height:100dvh;max-hei
 @media(max-width:600px){
   /* 讲细节的推近裁切，讲整体的放完整一屏；点开都能看全图 */
   .gal .scr,.tap .scr{flex:none;margin:0 auto;border-width:5px;border-radius:28px}
-  .tap .scr{width:100%;aspect-ratio:auto;height:min((100vw - 40px)*1.12,100svh - 236px)}
+  .tap .scr{width:auto;aspect-ratio:1/1.12;background:#3a3a3c;height:min((100vw - 40px)*1.12,100svh - 236px)}
   .gal .v,.tap .v{inset:0;aspect-ratio:auto;transform:none}
   .v picture{display:block;height:100%}
   .v picture img,.tap img{width:100%;height:100%;object-fit:cover;object-position:0 var(--at,0%)}
@@ -365,12 +365,16 @@ dialog.full[open]{display:block;width:100vw;max-width:none;height:100dvh;max-hei
   .small,.tap{display:block}
   .tap .v{aspect-ratio:39/80;bottom:auto}
   /* 只有一个动作：圆圈点一下，面板打开，停一会儿再来一遍 */
-  .tap i{position:absolute;left:93.8%;top:3.2%;width:36px;height:36px;margin:-18px 0 0 -18px;border-radius:50%;background:#0a84ff59;box-shadow:inset 0 0 0 1.5px #0a84ff;animation:press 8s infinite both}
-  .tap .v+.v{transform:translateY(-39.6%);animation:panel 8s infinite both}
+  .tap i{position:absolute;left:93.8%;top:3.2%;width:36px;height:36px;margin:-18px 0 0 -18px;border-radius:50%;background:#0a84ff59;box-shadow:inset 0 0 0 1.5px #0a84ff;animation:press 14s infinite both}
+  /* 点一下，先拉远看整个手机，工具箱打开后停一下，再慢慢推近 */
+  .lens{position:absolute;inset:0 0 auto;aspect-ratio:39/80;overflow:hidden;border-radius:26px;transform-origin:0 0;transform:translateY(-39.6%);animation:lens 14s infinite both}
+  .tap .v+.v{animation:panel 14s infinite both}
+  .tap.far .lens{animation:none;transform:none}
   .tap.far .v+.v,.tap.far i{animation:none;opacity:0}
-  @keyframes press{0%,12%{opacity:0;transform:scale(1.4)}18%{opacity:1;transform:none}23%{transform:scale(.82)}27%{opacity:1;transform:none}34%,100%{opacity:0;transform:none}}
-  @keyframes panel{0%,27%{opacity:0}34%,94%{opacity:1}100%{opacity:0}}
-  @media(prefers-reduced-motion:reduce){.tap .v+.v,.tap i{animation:none}}
+  @keyframes lens{0%{opacity:0;transform:none}4%,22%{opacity:1;transform:none;animation-timing-function:ease-in-out}34%,52%{transform:translate(23.5%,.9%) scale(.53);animation-timing-function:ease-in-out}68%,95%{opacity:1;transform:translateY(-39.6%)}99%,100%{opacity:0;transform:translateY(-39.6%)}}
+  @keyframes press{0%,9%{opacity:0;transform:scale(1.4)}13%{opacity:1;transform:none}17%{transform:scale(.82)}20%,33%{opacity:1;transform:none}38%,100%{opacity:0;transform:none}}
+  @keyframes panel{0%,36%{opacity:0}42%,100%{opacity:1}}
+  @media(prefers-reduced-motion:reduce){.lens,.tap .v+.v,.tap i{animation:none}}
   /* 点一下看大图 */
   .ba,.scr{cursor:zoom-in}
   .zoom{display:grid;place-items:center;position:absolute;z-index:2;right:6px;bottom:6px;width:32px;height:32px;border-radius:50%;background:#000a;pointer-events:none}
@@ -393,7 +397,7 @@ dialog.full[open]{display:block;width:100vw;max-width:none;height:100dvh;max-hei
   section{padding:88px 0}
   /* 间距：图和说明 12，同级 16，卡片标题 20，大标题 36，两节之间 88 */
   .ctx,.tap,.film.tall,.list,.news,.inst,#switch .hd+.card{margin-top:36px}
-  .tap .scr{margin:0}
+  .tap .scr{margin:0 auto}
   .real{margin:16px 0}
   .pair{margin-top:16px}
   #bulk .list{margin-top:20px}
@@ -502,7 +506,7 @@ dialog.full[open]{display:block;width:100vw;max-width:none;height:100dvh;max-hei
 <div class="real play"><h3>每一轮花了多少，随时能查</h3><p>在右上角的「聊天工具箱」里看。</p><div class="scr"><div class="v" style="--x:-35.50%;--y:-14.40%;--z:1.55;--px:-63.17%;--py:-14.40%;--pz:2.72"><picture><source media="(max-width:600px)" srcset="img/spend-1-phone.webp"><img src="img/spend-1.webp" width="2400" height="1500" loading="lazy" alt="花费明细：这一轮 0.014 美元，输入 6,878，回复 593"></picture></div></div></div></div></section>
 
 <section class="g" id="chat"><div class="in"><div class="hd"><h2><span>换预设、换模型，</span><span>不用离开聊天</span><i>。</i></h2><p><span class="big">都在聊天页最上面，点一下就换。</span><span class="small">点右上角的「聊天工具箱」就能换。</span></p></div>
-<div class="tap"><div class="scr"><div class="v"><img src="img/spend-0-phone.webp" width="780" height="1600" loading="lazy" alt="手机聊天页，右上角是聊天工具箱"><i></i></div><div class="v"><img src="img/toolbox-phone.webp" width="780" height="1600" loading="lazy" alt="聊天工具箱：世界书、预设和模型都在这一页"></div></div></div>
+<div class="tap"><div class="scr"><div class="lens"><div class="v"><img src="img/spend-0-phone.webp" width="780" height="1600" loading="lazy" alt="手机聊天页，右上角是聊天工具箱"><i></i></div><div class="v"><img src="img/toolbox-phone.webp" width="780" height="1600" loading="lazy" alt="聊天工具箱：世界书、预设和模型都在这一页"></div></div></div></div>
 <div class="look"><div><img src="img/chat-page.webp" width="2400" height="1500" loading="lazy" alt="聊天页，最上面一排是存档、预设、模型、世界书和用户人设"><i style="--n:0;--l:11.76%;--w:14.81%;--pl:-105.88%;--pw:34.56%"><b>存档</b></i><i style="--n:1;--l:59.35%;--w:9.03%;--pl:5.15%;--pw:21.08%"><b>预设</b></i><i style="--n:2;--l:68.80%;--w:11.66%;--pl:27.21%;--pw:27.21%"><b>模型</b></i><i style="--n:3;--l:80.88%;--w:4.31%;--pl:55.39%;--pw:10.05%"><b>世界书</b></i><i style="--n:4;--l:85.61%;--w:8.61%;--pl:66.42%;--pw:20.10%"><b>用户人设</b></i></div></div>
 <div class="card wide saves"><div><h3>上次聊到哪，一眼找回来</h3><p class="big">所有卡的存档都在左栏「最近」里，能搜，也能置顶。只看这张卡的，点顶栏的存档名。</p><p class="small">点左上角菜单，看「最近」。</p></div><img src="img/recent.webp" width="660" height="812" loading="lazy" alt="左栏的最近列表：搜索框、置顶的存档，和今天聊过的几张卡"></div></div></section>
 
