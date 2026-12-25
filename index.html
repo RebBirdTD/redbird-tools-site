@@ -466,13 +466,15 @@ video.spot{display:block;height:auto}
 .reel li span{display:inline-block}
 .reel h3{font-size:clamp(28px,3vw,40px);line-height:1.25}
 .reel p{margin-top:14px;font-size:clamp(18px,1.6vw,21px)}
+.reel video{display:block;width:100%;height:auto}
+.reel .sm{display:none}
 .reelnav{display:flex;align-items:center;gap:12px;margin-top:28px}
 .reelnav div{margin-right:auto}
 .reelnav a{display:inline-flex;align-items:center;min-height:44px;margin-right:24px;color:#0066cc}
 .reelnav button{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:#e3e3e8;color:var(--ink);cursor:pointer}
 .reelnav button:disabled{opacity:.4}
 .reelnav svg{width:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-@media(max-width:700px){.reel{--p:20px;gap:12px;margin-top:28px}.reel li{display:flex;flex-direction:column;align-items:stretch;background:#e9e9ee;width:calc(100vw - 52px);border-radius:26px}.reel li>div{padding:24px 22px 20px;background:#fff}.reel picture{margin:auto 0}.reel h3{font-size:min(25px,6.4vw)}.reel p{margin-top:6px;font-size:17px}.reelnav{margin-top:18px}.reelnav a{margin-right:14px;font-size:16px}}
+@media(max-width:700px){.reel{--p:20px;gap:12px;margin-top:28px}.reel li{display:flex;flex-direction:column;align-items:stretch;background:#e9e9ee;width:calc(100vw - 52px);border-radius:26px}.reel li>div{padding:24px 22px 20px;background:#fff}.reel picture{margin:auto 0}.reel .big{display:none}.reel .sm{display:block;margin:auto 0}.reel h3{font-size:min(25px,6.4vw)}.reel p{margin-top:6px;font-size:17px}.reelnav{margin-top:18px}.reelnav a{margin-right:14px;font-size:16px}}
 .fine{font-size:15px}
 .where{margin-top:56px}.where h3{font-size:24px;margin-bottom:16px}
 dl{margin:0}dl div{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:14px 0;border-top:1px solid #d2d2d7}dl div:last-child{border-bottom:1px solid #d2d2d7}dt{font-weight:600}dd{margin:0;color:var(--sub)}.where .fine{margin-top:12px}
@@ -519,12 +521,10 @@ dl{margin:0}dl div{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:1
 <div class="saves"><div class="win"><div><img src="img/side-desk.webp" width="1700" height="1144" loading="lazy" alt="酒馆窗口：左栏选中岚烛的第一盏灯，右边是这段聊天"><img class="s2" src="img/side-desk-2.webp" width="1700" height="1144" loading="lazy" alt=""><img class="s3" src="img/side-desk-3.webp" width="1700" height="1144" loading="lazy" alt=""><i></i></div></div><div class="menu"><div class="dev"><div class="sc"><img src="img/talk-phone.webp" width="780" height="1600" loading="lazy" alt="手机聊天页，左上角是菜单"><b></b><img class="on" src="img/side-phone.webp" width="780" height="1600" loading="lazy" alt="左侧栏打开：最近列表里有置顶的存档和聊过的几张卡"></div></div></div></div></div></section>
 <section class="g" id="tips"><div class="in"><div class="hd"><h2><span>作者喜欢的</span><span>小细节</span><i>。</i></h2></div></div>
 <ul class="reel" tabindex="0" aria-label="小细节，左右滑动查看">
-<li><div><h3><span>魔法棒里</span><span>挤了二十多项？</span></h3><p><span>常用的拖到前面，</span><span>剩下的塞进「更多」。</span></p></div><picture><source media="(max-width:700px)" srcset="img/tip-menu1.webp" width="990" height="1020"><img src="img/tip-menu0.webp" width="1200" height="960" loading="lazy" alt="同一个魔法棒菜单：原来二十多项，整理后只剩七项"></picture></li>
+<li><div><h3>菜单收纳</h3><p><span>常用的拖到前面，</span><span>剩下的塞进「更多」。</span></p></div><picture><source media="(max-width:700px)" srcset="img/tip-menu1.webp" width="990" height="1020"><img src="img/tip-menu0.webp" width="1200" height="960" loading="lazy" alt="同一个魔法棒菜单：原来二十多项，整理后只剩七项"></picture></li>
 <li><div><h3>悬浮球收纳</h3><p><span>挡字的都能藏起来，</span><span>功能照常用。在魔法棒里打开。</span></p></div><picture><source media="(max-width:700px)" srcset="img/tip-orb1.webp" width="990" height="1020"><img src="img/tip-orb0.webp" width="1200" height="960" loading="lazy" alt="左边是六个悬浮球挡着字的聊天，右边是悬浮球收纳面板，六个里藏了四个"></picture></li>
-<li><div><h3><span>翻了半天，</span><span>怎么回去？</span></h3><p>点右下角的「到底」。</p></div><picture><source media="(max-width:700px)" srcset="img/tip-nav1.webp" width="990" height="1020"><img src="img/tip-nav0.webp" width="1200" height="960" loading="lazy" alt="翻楼按钮：上一楼、到底"></picture></li>
-<li><div><h3><span>换了新卡，</span><span>接着聊</span></h3><p><span>旧卡会自动备份，</span><span>最近三份都留着。</span></p></div><picture><source media="(max-width:700px)" srcset="img/tip-card1.webp" width="990" height="1020"><img src="img/tip-card0.webp" width="1200" height="960" loading="lazy" alt="更新角色卡：现在的卡是橙月，换成橙月 v2"></picture></li>
-<li><div><h3><span>不用左右滑着</span><span>挑回复了</span></h3><p><span>同一楼重roll的几条，</span><span>排在一起看全文。</span></p></div><picture><source media="(max-width:700px)" srcset="img/tip-swipe1.webp" width="990" height="1020"><img src="img/tip-swipe0.webp" width="1200" height="960" loading="lazy" alt="重roll列表，每条旁边有换成这条"></picture></li>
-<li><div><h3><span>思考写再长</span><span>也不占地儿</span></h3><p><span>默认收着，</span><span>想看再点开。</span></p></div><picture><source media="(max-width:700px)" srcset="img/tip-think1.webp" width="990" height="1020"><img src="img/tip-think0.webp" width="1200" height="960" loading="lazy" alt="岚烛的回复，思考过程收成一个小按钮"></picture></li>
+<li><div><h3>快速翻楼</h3><p><span>往回翻时，右下角能一楼一楼跳，</span><span>也能一键到底。</span></p></div><video class="big" src="video/tip-nav0.mp4" poster="img/tip-nav0.webp" width="1200" height="960" muted loop playsinline preload="none" aria-label="在聊天里往回翻，右下角出现两个按钮：点「上一楼」一楼一楼往回跳，点「到底」回到最新消息"></video><video class="sm" src="video/tip-nav1.mp4" poster="img/tip-nav1.webp" width="990" height="1020" muted loop playsinline preload="none" aria-label="在聊天里往回翻，右下角出现两个按钮：点「上一楼」一楼一楼往回跳，点「到底」回到最新消息"></video></li>
+<li><div><h3>更新角色卡</h3><p><span>换成新版，聊天都还在。</span><span>旧卡会自动备份。</span></p></div><picture><source media="(max-width:700px)" srcset="img/tip-card1.webp" width="990" height="1020"><img src="img/tip-card0.webp" width="1200" height="960" loading="lazy" alt="首页角色卡右上角「⋯」点开的菜单，标出「更新角色卡」"></picture></li>
 </ul>
 <div class="in reelnav"><div><a href="https://github.com/RebBirdTD/SillyTavern-RedBird-Tools#readme">全部功能 ↗</a><a href="https://github.com/RebBirdTD/SillyTavern-RedBird-Tools/blob/main/CHANGELOG.md">全部更新 ↗</a></div><button aria-label="上一张"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button aria-label="下一张"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></section>
 
