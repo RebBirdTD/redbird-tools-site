@@ -60,9 +60,6 @@ h2{font-size:clamp(30px,4.6vw,48px);line-height:1.2}
 .hl h2{font-size:36px}
 .note{margin-top:20px;font-size:14px;text-align:center}
 .pane[hidden]{display:none}
-.list{display:grid;grid-template-columns:repeat(4,1fr);gap:36px 32px;margin-top:48px}
-.list h3{font-size:20px}
-.list p{font-size:16px;margin-top:4px}
 .inst{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;margin-top:44px}
 ol{padding-left:1.3em}
 ol li{padding:7px 0}
@@ -80,9 +77,6 @@ details[open] summary::after{content:"－"}
 details p,details li{color:var(--sub);font-size:17px}
 details>div{padding-bottom:20px}
 .faq{margin-top:56px}
-.news li{display:flex;gap:24px;padding:10px 0}
-.news time{flex:none;width:3.4em;color:var(--sub)}
-.news{max-width:720px;margin:36px auto 0}
 .links{text-align:center;margin-top:24px}
 .links a{display:inline-flex;align-items:center;min-height:44px;margin:0 14px;color:#0066cc}
 footer{padding:32px 24px 56px;text-align:center;font-size:14px;color:var(--sub)}
@@ -91,7 +85,6 @@ h1 span,h2 span{display:inline-block}
   .card{padding:28px 28px 0}
   .card h3{font-size:24px}
   .card>img{height:300px}
-  .list{grid-template-columns:1fr 1fr;gap:28px 32px}
   .inst{gap:32px}
 }
 @media(max-width:820px){
@@ -111,9 +104,7 @@ h1 span,h2 span{display:inline-block}
   .card>img{height:300px;margin-top:20px}
   .hl h2{font-size:28px}
   .stage{margin-left:-8px;margin-right:-8px}
-  .list{grid-template-columns:minmax(0,1fr);gap:22px}
   .inst{grid-template-columns:minmax(0,1fr);gap:28px}
-  .news li{gap:14px}
 }
 nav>a{min-height:36px;padding:0 18px;border-radius:18px;background:var(--ink);color:#fff;font-weight:600}
 .pair:not(.sw) .card{display:flex;flex-direction:column}
@@ -224,10 +215,10 @@ dialog.full[open]{display:block;width:100vw;max-width:none;height:100dvh;max-hei
 .win .s2,.win .s3{position:absolute;inset:0;opacity:0;animation:s2 10.5s infinite both}
 .win .s3{animation-name:s3}
 .win.far :is(.s2,.s3,i){animation:none}
-.win i{position:absolute;left:15%;top:48.7%;width:36px;height:36px;margin:-18px 0 0 -18px;border-radius:50%;background:#ffffff59;box-shadow:0 0 0 1.5px #fff;opacity:0;animation:tap 10.5s infinite both}
+.win i{position:absolute;left:15%;top:45.4%;width:36px;height:36px;margin:-18px 0 0 -18px;border-radius:50%;background:#ffffff59;box-shadow:0 0 0 1.5px #fff;opacity:0;animation:tap 10.5s infinite both}
 @keyframes s2{0%,31%{opacity:0}33.5%,67%{opacity:1}69%,100%{opacity:0}}
 @keyframes s3{0%,64%{opacity:0}66.5%,97.5%{opacity:1}100%{opacity:0}}
-@keyframes tap{0%,20%{top:48.7%;opacity:0;transform:none}23%{top:48.7%;opacity:1}28%{top:60.3%;opacity:1;transform:none}30%{top:60.3%;transform:scale(.7)}32%{top:60.3%;opacity:1;transform:none}36%,53%{top:60.3%;opacity:0}56%{top:60.3%;opacity:1}61%{top:86.8%;opacity:1;transform:none}63%{top:86.8%;transform:scale(.7)}65%{top:86.8%;opacity:1;transform:none}69%,86%{top:86.8%;opacity:0}89%{top:86.8%;opacity:1}94%{top:48.7%;opacity:1;transform:none}96%{top:48.7%;transform:scale(.7)}98%{top:48.7%;opacity:1;transform:none}100%{top:48.7%;opacity:0}}
+@keyframes tap{0%,20%{top:45.4%;opacity:0;transform:none}23%{top:45.4%;opacity:1}28%{top:54.4%;opacity:1;transform:none}30%{top:54.4%;transform:scale(.7)}32%{top:54.4%;opacity:1;transform:none}36%,53%{top:54.4%;opacity:0}56%{top:54.4%;opacity:1}61%{top:77.6%;opacity:1;transform:none}63%{top:77.6%;transform:scale(.7)}65%{top:77.6%;opacity:1;transform:none}69%,86%{top:77.6%;opacity:0}89%{top:77.6%;opacity:1}94%{top:45.4%;opacity:1;transform:none}96%{top:45.4%;transform:scale(.7)}98%{top:45.4%;opacity:1;transform:none}100%{top:45.4%;opacity:0}}
 @media(prefers-reduced-motion:reduce){.win :is(.s2,.s3,i){animation:none}}
 /* 点头像，四格当场换成那张卡的一套 */
 /* 换张卡：上面选角色，下面卡片里是它的聊天和一套配置，尖角指着选中的角色 */
@@ -358,8 +349,6 @@ dialog.full[open]{display:block;width:100vw;max-width:none;height:100dvh;max-hei
   .full .zoom{display:none}
   /* 卡片只留标题和图 */
   .pair .card p,.list p{display:none}
-  .list{grid-template-columns:1fr 1fr;gap:36px 20px;margin-top:40px}
-  .list h3{font-size:17px;line-height:1.4}
   .pair .card h3{margin-bottom:18px}
   #bulk .list{grid-template-columns:minmax(0,1fr);gap:22px}
   #bulk .list li{display:flex;align-items:center;gap:14px}
@@ -388,8 +377,6 @@ dialog.full[open]{display:block;width:100vw;max-width:none;height:100dvh;max-hei
   #install .inst video{width:auto;max-width:100%;height:clamp(110px,100svh - 458px,260px);margin:0 auto}
   .film.tall{margin-top:28px;width:min(100%,(100svh - 230px)*39/50)}
   /* 图标在左，一条一行 */
-  .list{grid-template-columns:minmax(0,1fr);gap:24px;margin-top:32px}
-  .list li{display:flex;align-items:center;gap:16px}
   .list .ico{flex:none;margin:0}
   /* 左右滑的一排卡片：当前那张居中，两边露出一点 */
   #ui .tabs,#bulk .cam,.gal .desk{display:none!important}
@@ -464,8 +451,8 @@ video.spot{display:block;height:auto}
 /* 英文字更长：允许折行，配置卡片收紧 */
 #ui .tabs button{flex:1 1 auto;padding:0 12px;text-align:center}
 .who{gap:0 16px;grid-template-columns:repeat(3,190px)}
-.spot i{right:32.600%}
-div.spot::after{background:linear-gradient(90deg,#111113f5 0,#111113d9 44%,#111113f0 67.500%,#11111300 68.400%)}
+.spot i{right:35.5%}
+div.spot::after{background:linear-gradient(90deg,#111113f5 0,#111113d9 42%,#111113f0 64.500%,#11111300 65.400%)}
 @media(max-width:700px){
   .hero h1,.stick h2,#switch .hd h2{white-space:normal}
   .hero h1 span,.stick h2 span,#switch .hd h2 span{display:inline-block}
@@ -481,6 +468,24 @@ div.spot::after{background:linear-gradient(90deg,#111113f5 0,#111113d9 44%,#1111
 @media(max-width:389px){.kit li{gap:6px}.kit li .pic{width:26px;height:26px}.kit li b{font-size:12px}}
 @media(max-width:350px){.kit li .pic{display:none}.kit li{padding:9px 10px}.kit li b{font-size:12px}}
 @media(max-width:700px){#ui .hd p{display:block;margin-top:6px;font-size:16px}#ui .hd .drag{display:none}#ui .gal{--h:clamp(250px,100svh - 266px,580px)}}
+/* 小细节：一次看一张大卡，一张只讲一件事；电脑字左图右，手机字上图下 */
+.reel{--p:max(24px,(100vw - 1120px)/2 + 24px);display:flex;gap:20px;margin-top:44px;padding:0 var(--p);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 var(--p);scrollbar-width:none}
+.reel::-webkit-scrollbar{display:none}
+.reel li{flex:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.27fr);align-items:center;width:min(1072px,100vw - 48px);border-radius:32px;background:#fff;overflow:hidden;scroll-snap-align:start}
+.reel li>div{padding:0 clamp(24px,3.6vw,52px)}
+.reel :is(h3,p){text-wrap:balance}
+.reel h3{font-size:clamp(28px,3vw,40px);line-height:1.25}
+.reel p{margin-top:14px;font-size:clamp(18px,1.6vw,21px)}
+.reelnav{display:flex;align-items:center;gap:12px;margin-top:28px}
+.reelnav div{margin-right:auto}
+.reelnav a{display:inline-flex;align-items:center;min-height:44px;margin-right:24px;color:#0066cc}
+.reelnav button{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:#e3e3e8;color:var(--ink);cursor:pointer}
+.reelnav button:disabled{opacity:.4}
+.reelnav svg{width:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:700px){.reel{--p:20px;gap:12px;margin-top:28px}.reel li{display:flex;flex-direction:column;align-items:stretch;background:#e9e9ee;width:calc(100vw - 52px);border-radius:26px}.reel li>div{padding:24px 22px 20px;background:#fff}.reel picture{margin:auto 0}.reel h3{font-size:min(25px,6.4vw)}.reel p{margin-top:6px;font-size:17px}.reelnav{margin-top:18px}.reelnav a{margin-right:14px;font-size:16px}}
+.fine{font-size:15px}
+.where{margin-top:56px}.where h3{font-size:24px;margin-bottom:16px}
+dl{margin:0}dl div{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:14px 0;border-top:1px solid #d2d2d7}dl div:last-child{border-bottom:1px solid #d2d2d7}dt{font-weight:600}dd{margin:0;color:var(--sub)}.where .fine{margin-top:12px}
 </style>
 </head>
 <body>
@@ -508,7 +513,7 @@ div.spot::after{background:linear-gradient(90deg,#111113f5 0,#111113d9 44%,#1111
 <ul><li><span class="pic line"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h7m4 0h5M4 17h3m4 0h9"/><circle cx="13" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></span><div><small>Preset</small><b><span class="x">Easygoing Days</span><span class="y">Slow Burn Prose</span><span class="z">Fireside Tales</span></b></div></li><li><span class="pic line"><img class="x" src="../img/logo-deepseek.svg" width="60" height="60" loading="lazy" alt=""><img class="y" src="../img/logo-claude.svg" width="60" height="60" loading="lazy" alt=""><img class="z" src="../img/logo-gemini.svg" width="60" height="60" loading="lazy" alt=""></span><div><small>Model</small><b><span class="x">DeepSeek</span><span class="y">Claude</span><span class="z">Gemini</span></b></div></li><li><span class="pic"><img class="x" src="../img/me-soldier.webp" width="420" height="420" loading="lazy" alt=""><img class="y" src="../img/me-scholar.webp" width="420" height="420" loading="lazy" alt=""><img class="z" src="../img/me-traveler.webp" width="420" height="420" loading="lazy" alt=""></span><div><small>Persona</small><b><span class="x">Scarlet · Soldier</span><span class="y">Scarlet · Scholar</span><span class="z">Wayfarer</span></b></div></li><li><span class="pic"><img class="x" src="../img/en/look-bright.webp" width="400" height="400" loading="lazy" alt=""><img class="y" src="../img/en/look-dark.webp" width="400" height="400" loading="lazy" alt=""><img class="z" src="../img/en/look-blue.webp" width="400" height="400" loading="lazy" alt=""></span><div><small>Theme</small><b><span class="x">Light</span><span class="y">Dark</span><span class="z">Navy</span></b></div></li></ul></div></div><p class="tip">Switching presets also switches linked models.</p></div></div></section>
 <section class="k" id="box"><div class="in"><div class="hd"><h2><span>Chat Toolbox</span><i>.</i></h2><p>Manage character settings right in chat.</p></div>
 <div class="tabs" role="group" aria-label="Choose a view"><button aria-pressed="true">Character settings</button><button aria-pressed="false">Status bar</button></div>
-<div class="row gal" role="group" aria-label="Chat Toolbox, swipe to browse"><div class="pane desk"><div class="spot"><img src="../img/en/toolbox-desk.webp" width="2000" height="1417" loading="lazy" alt="Chat Toolbox open beside a chat, with lorebook, preset, model, persona, theme and background settings"><i style="top:21.500%">Lorebook</i><i style="top:48%">Preset and model</i><i style="top:70.400%">Persona</i><i style="top:91.500%">Theme and background</i></div><p class="under">Apply each setting globally or to this character only.</p></div>
+<div class="row gal" role="group" aria-label="Chat Toolbox, swipe to browse"><div class="pane desk"><div class="spot"><img src="../img/en/toolbox-desk.webp" width="2000" height="1417" loading="lazy" alt="Chat Toolbox open beside a chat, with lorebook, preset, model, persona, theme and background settings"><i style="top:14.1%">Lorebook</i><i style="top:37.8%">Preset and model</i><i style="top:65.8%">Persona</i><i style="top:85.9%">Theme and background</i></div><p class="under">Apply each setting globally or to this character only.</p></div>
 <div class="pane desk" hidden><video class="spot" src="../video/en/status.mp4" poster="../img/en/status-poster.webp" width="1600" height="1134" muted playsinline preload="none" aria-label="Zooming in on the top of a chat, labeling the preset, model, lorebook, persona and Chat Toolbox in turn"></video><p class="under">See your active setup at a glance. Click to change it.</p></div>
 <div class="pane mob"><h3>Global or per-character</h3><div class="scr"><img src="../img/en/toolbox-phone.webp" width="780" height="1660" loading="lazy" alt="Chat Toolbox on a phone, with lorebook, preset, model, persona and theme"></div></div>
 <div class="pane mob"><h3>Chats and personas, one tap away</h3><div class="bit"><video src="../video/en/status-phone.mp4" poster="../img/en/status-phone-poster.webp" width="780" height="1660" muted playsinline preload="none" aria-label="Zooming in on the top of a chat on a phone, labeling chats, persona and the Chat Toolbox in turn"></video></div></div></div></div></section>
@@ -520,23 +525,22 @@ div.spot::after{background:linear-gradient(90deg,#111113f5 0,#111113d9 44%,#1111
 
 <section class="w" id="list"><div class="in"><div class="hd"><h2><span>All your chats</span> <span>in the sidebar</span><i>.</i></h2><p>Pick up where you left off.</p></div>
 <div class="saves"><div class="win"><div><img src="../img/en/side-desk.webp" width="1700" height="1144" loading="lazy" alt="SillyTavern window: The First Lantern with Rowan selected on the left, the chat open on the right"><img class="s2" src="../img/en/side-desk-2.webp" width="1700" height="1144" loading="lazy" alt=""><img class="s3" src="../img/en/side-desk-3.webp" width="1700" height="1144" loading="lazy" alt=""><i></i></div></div><div class="menu"><div class="dev"><div class="sc"><img src="../img/en/talk-phone.webp" width="780" height="1600" loading="lazy" alt="Chat on a phone, with the menu button at the top left"><b></b><img class="on" src="../img/en/side-phone.webp" width="780" height="1600" loading="lazy" alt="Left column open, with a pinned chat and other recent chats"></div></div></div></div></div></section>
-<section class="g"><div class="in"><div class="hd"><h2>And more<i>.</i></h2></div>
-<ul class="list">
-<li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-11 6.6L4 19.5l1.4-4.6A7.5 7.5 0 1 1 20 11.5z"/><path d="M12.5 15V8.5M9.8 11l2.7-2.7 2.7 2.7"/></svg><h3>Easier navigation in long chats</h3>
-<p>Jump to the latest message or step through one at a time.</p></li>
-<li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="5"/><circle cx="8" cy="15" r="5"/><circle cx="16" cy="15" r="5"/></svg><h3>Three built-in themes</h3>
-<p>Dark, light and warm.</p></li>
-<li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.5 4.5H6.5A2.5 2.5 0 0 0 4 7v10.5A2.5 2.5 0 0 0 6.5 20H17a2.5 2.5 0 0 0 2.5-2.5v-6"/><path d="M10 14l.6-3 7.7-7.7a1.7 1.7 0 0 1 2.4 2.4L13 13.4z"/></svg><h3>Card notes</h3>
-<p>Save tips, credits and links.</p></li>
-<li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M12 3v5.5M9.5 6.3 12 8.8l2.5-2.5M12 21v-5.5M9.5 17.7l2.5-2.5 2.5 2.5"/></svg><h3>Auto-collapsed reasoning</h3>
-<p>Expand it when you need it.</p></li></ul></div></section>
+<section class="g" id="tips"><div class="in"><div class="hd"><h2><span>Small details</span> <span>the author loves</span><i>.</i></h2></div></div>
+<ul class="reel" tabindex="0" aria-label="Small details, swipe to browse">
+<li><div><h3>Twenty-plus items in your magic wand?</h3><p>Drag your favorites to the top. Tuck the rest into More.</p></div><picture><source media="(max-width:700px)" srcset="../img/en/tip-menu1.webp" width="990" height="1020"><img src="../img/en/tip-menu0.webp" width="1200" height="960" loading="lazy" alt="The same magic wand menu: over twenty items before, seven after"></picture></li>
+<li><div><h3>Scrolled way up?</h3><p>One tap takes you back to the latest message.</p></div><picture><source media="(max-width:700px)" srcset="../img/en/tip-nav1.webp" width="990" height="1020"><img src="../img/en/tip-nav0.webp" width="1200" height="960" loading="lazy" alt="Navigation buttons: previous message and latest message"></picture></li>
+<li><div><h3>New card version, same chats</h3><p>Your old card is backed up first. RedBird keeps the last three.</p></div><picture><source media="(max-width:700px)" srcset="../img/en/tip-card1.webp" width="990" height="1020"><img src="../img/en/tip-card0.webp" width="1200" height="960" loading="lazy" alt="Update card: Clementine is the current card, Clementine v2 is the new version"></picture></li>
+<li><div><h3>No more swiping back and forth</h3><p>Compare every reply in one list and pick the one you like.</p></div><picture><source media="(max-width:700px)" srcset="../img/en/tip-swipe1.webp" width="990" height="1020"><img src="../img/en/tip-swipe0.webp" width="1200" height="960" loading="lazy" alt="List of alternate replies, each with a Use this button"></picture></li>
+<li><div><h3>Long reasoning stays out of the way</h3><p>It’s collapsed by default. Open it when you’re curious.</p></div><picture><source media="(max-width:700px)" srcset="../img/en/tip-think1.webp" width="990" height="1020"><img src="../img/en/tip-think0.webp" width="1200" height="960" loading="lazy" alt="A reply from Rowan with the reasoning collapsed into a small button"></picture></li>
+</ul>
+<div class="in reelnav"><div><a href="https://github.com/RebBirdTD/SillyTavern-RedBird-Tools/blob/main/README.en.md">All features ↗</a><a href="https://github.com/RebBirdTD/SillyTavern-RedBird-Tools/blob/main/CHANGELOG.md">All updates ↗</a></div><button aria-label="Previous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button aria-label="Next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></section>
 
 <section class="w" id="install"><div class="in"><div class="hd"><h2>Install<i>.</i></h2></div>
 <div class="inst"><ol><li>In SillyTavern, open <b>Extensions</b> from the top bar, then click <b>Install extension</b>.</li>
 <li>Paste this address, click <b>Install just for me</b>, then confirm with <b>Yes, install it</b>.<div class="copy"><code>https://github.com/RebBirdTD/SillyTavern-RedBird-Tools</code><button aria-live="polite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2.500"/><path d="M15.500 5.500v-.5a1.500 1.500 0 0 0-1.500-1.500H6A2.500 2.500 0 0 0 3.500 6v8A1.500 1.500 0 0 0 5 15.500h.5"/></svg><span>Copy</span></button></div></li>
-<li>Reload the page and open a chat.</li>
-<li>Click the magic wand next to the message box, then <b>Open RedBird three-column layout</b>.</li></ol>
-<video src="../video/en/install.mp4" poster="../img/en/install.webp" width="1200" height="884" muted loop playsinline preload="none" aria-label="Open Extensions, install from the address, reload, then open the RedBird three-column layout from the magic wand"></video></div>
+<li>Reload the page, then click <b>Turn on</b> in the pop-up.<p class="fine">No pop-up? Click the magic wand next to the message box, then <b>Open RedBird three-column layout</b>.</p></li></ol>
+<video src="../video/en/install.mp4" poster="../img/en/install.webp" width="1200" height="884" muted loop playsinline preload="none" aria-label="Open Extensions, install from the address, then reload"></video></div>
+<div class="where"><h3>Where to find things</h3><dl><div><dt>Import cards, presets and lorebooks</dt><dd>Import in the sidebar</dd></div><div><dt>Edit presets, personas and lorebooks</dt><dd>The matching button in the sidebar</dd></div><div><dt>Set a preset or model for one character</dt><dd>Chat Toolbox, top right</dd></div><div><dt>See where your tokens go</dt><dd>Chat Toolbox › Costs</dd></div><div><dt>Restore a backup</dt><dd>Global Toolbox › Backup</dd></div></dl><p class="fine">On a phone, the sidebar is under ☰ at the top left.</p></div>
 <div class="faq"><h3>FAQ</h3>
 <details><summary>Is it safe to install?</summary>
 <div><ul><li><b>API keys:</b> RedBird never reads them. SillyTavern still sends every request to your API.</li>
@@ -558,12 +562,6 @@ div.spot::after{background:linear-gradient(90deg,#111113f5 0,#111113d9 44%,#1111
 <details><summary>Can I go back to the original layout?</summary>
 <div><p>Yes. Click Classic UI at the bottom of the sidebar. To return, click the magic wand, then Open RedBird three-column layout.</p></div></details></div></div></section>
 
-<section class="g"><div class="in"><div class="hd"><h2>What’s new<i>.</i></h2></div>
-<ul class="news"><li><time>Dec 23</time><span>Adjustable background overlay for RedBird themes, with text color that adapts</span></li>
-<li><time>Dec 23</time><span>New preset panel with prompt groups</span></li>
-<li><time>Dec 23</time><span>More reliable bulk imports on mobile</span></li>
-<li><time>Dec 22</time><span>New lorebook and persona editors</span></li></ul>
-<div class="links"><a href="https://github.com/RebBirdTD/SillyTavern-RedBird-Tools/blob/main/CHANGELOG.md">All updates ↗</a><a href="https://github.com/RebBirdTD/SillyTavern-RedBird-Tools/blob/main/README.en.md">All features ↗</a></div></div></section>
 <footer>Characters, chats and costs shown are examples.</footer>
 <dialog class="full" aria-label="Full-size image"><button class="shut">Close</button></dialog>
 <script>
@@ -673,6 +671,15 @@ all('.gal').forEach(g => {
   a.onclick = () => go(n - 1); z.onclick = () => go(n + 1);
   ps.forEach((p, k) => p.addEventListener('click', e => { if (k !== n && w.offsetHeight) { e.stopPropagation(); go(k); } }, true));
   g.addEventListener('scroll', at, {passive: true}); at();
+});
+// 小细节：左右箭头，一次滑一张
+all('.reel').forEach(r => {
+  const [a, z] = all('button', r.nextElementSibling), ls = [...r.children], pad = () => parseFloat(getComputedStyle(r).paddingLeft);
+  const now = () => ls.reduce((m, l, k) => Math.abs(l.offsetLeft - r.offsetLeft - pad() - r.scrollLeft) < Math.abs(ls[m].offsetLeft - r.offsetLeft - pad() - r.scrollLeft) ? k : m, 0);
+  const at = () => { a.disabled = r.scrollLeft < 4; z.disabled = r.scrollLeft > r.scrollWidth - r.clientWidth - 4; };
+  const go = d => { const l = ls[Math.max(0, Math.min(ls.length - 1, now() + d))]; r.scrollTo({left: l.offsetLeft - r.offsetLeft - pad(), behavior: calm ? 'auto' : 'smooth'}); };
+  a.onclick = () => go(-1); z.onclick = () => go(1);
+  r.addEventListener('scroll', at, {passive: true}); addEventListener('resize', at); at();
 });
 // 手机：点画面看大图，对比图放大后也能拖
 const phone = matchMedia('(max-width:700px)'), big = document.querySelector('dialog.full');
