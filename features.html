@@ -3,160 +3,64 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>全部功能 · 红鸟工具箱</title>
-<meta name="description" content="红鸟工具箱的全部功能，按你想做的事分好，写明在哪里打开。">
+<title>你遇到过这些吗 · 红鸟工具箱</title>
+<meta name="description" content="换卡要重调、聊天翻不回去、AI 忘事、突然变贵，红鸟工具箱怎么解决。">
 <meta name="theme-color" content="#f5f5f7">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <style>
 :root{--ink:#1d1d1f;--sub:#6e6e73;--bg:#f5f5f7;--red:#e5484d;--blue:#0066cc}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:104px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 -apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
-h1,h2,h3,p,ul{margin:0;padding:0} ul{list-style:none} a{color:inherit;text-decoration:none} [hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 -apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+h1,h2,h3,p{margin:0} a{color:inherit;text-decoration:none} img,video{display:block;width:100%;height:auto}
 .in{max-width:1120px;margin:0 auto;padding:0 24px}
-header{background:var(--bg)} header .in{display:flex;align-items:center;justify-content:space-between;height:60px}
-header b{display:flex;align-items:center;gap:8px;font-size:18px} header img{width:28px}
+header .in{display:flex;align-items:center;justify-content:space-between;height:60px} header b{display:flex;align-items:center;gap:8px} header img{width:28px}
 nav>a{display:inline-flex;align-items:center;min-height:36px;padding:0 18px;border-radius:18px;background:var(--ink);color:#fff;font-size:16px;font-weight:600}
-.hero{padding:32px 0 16px;text-align:center}
-h1{font-size:clamp(36px,4.6vw,52px);line-height:1.15;letter-spacing:-.01em} h1 i{font-style:normal;color:var(--red)}
-.hero p{margin-top:10px;font-size:19px;color:var(--sub);text-wrap:balance}
-.find{position:sticky;top:0;z-index:4;padding:12px 0;background:var(--bg)}
-.box{display:flex;align-items:center;gap:12px;max-width:640px;height:56px;margin:0 auto;padding:0 20px;border-radius:28px;background:#fff;box-shadow:0 1px 3px #0000001f}
-.box:focus-within{outline:3px solid var(--blue)} .box svg{flex:none;width:22px;fill:none;stroke:var(--sub);stroke-width:2;stroke-linecap:round}
-.box input{flex:1;height:100%;border:0;outline:0;background:none;color:inherit;font:inherit;font-size:18px} input::placeholder{color:var(--sub)}
-.picks{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:20px}
-.picks a{display:flex;align-items:center;gap:14px;overflow:hidden;border-radius:16px;background:#fff} .picks img{display:block;width:104px;height:84px;object-fit:cover;object-position:50% 30%} .picks a:hover{background:#fafafc}
-.cols{display:grid;grid-template-columns:200px 1fr;gap:48px;margin:36px auto 80px}
-.side{position:sticky;top:96px;align-self:start}
-.side a{display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:12px;color:var(--sub)} .side a:hover{background:#e8e8ed}
-.side a.on{color:var(--ink);font-weight:600;background:#e8e8ed}
-.tip{display:flex;flex-wrap:wrap;gap:6px 28px;margin-bottom:28px;color:var(--sub);font-size:15px} .tip b{margin-right:8px;color:var(--ink)}
-.nt{margin:-8px 0 12px;font-size:15px} .n:empty{display:none} .n{margin-bottom:12px;color:var(--sub)}
-.grp li a>svg{width:20px;fill:none;stroke:#86868b;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.grp li:target{background:#eef5ff} a:focus-visible{outline:3px solid var(--blue);outline-offset:-3px} .grp li:first-child a{border-radius:20px 20px 0 0} .grp li:last-child a{border-radius:0 0 20px 20px} .grp li:only-child a{border-radius:20px}
-.q .grp:not(.res){display:none}
-.grp+.grp{margin-top:48px} h2{margin-bottom:14px;font-size:30px;line-height:1.25}
-.grp ul{overflow:hidden;border-radius:20px;background:#fff} .grp li+li{border-top:1px solid #e8e8ed}
-.grp li a{display:grid;grid-template-columns:1fr 250px 20px;gap:4px 28px;align-items:center;padding:14px 20px 14px 24px} .grp li a:hover{background:#fafafc}
-h3{font-size:19px;line-height:1.45} .grp p{color:var(--sub)}
-.at{font-size:15px;line-height:1.5;color:var(--ink)} .at small{display:block;font-size:13px;color:var(--sub)}
-mark{background:#ffe7a3;color:inherit;border-radius:3px}
-.none{padding:48px 24px;border-radius:20px;background:#fff;text-align:center} .none a{color:var(--blue)}
-footer{padding:0 24px 56px;text-align:center;font-size:15px;color:var(--sub)} footer a{color:var(--blue)}
-.q .picks,.q .side{display:none} .q .cols{grid-template-columns:minmax(0,860px);justify-content:center;margin-top:24px}
-@media(max-width:860px){
- html{scroll-padding-top:150px}
- .picks{grid-template-columns:1fr 1fr;gap:12px}
- .cols{grid-template-columns:minmax(0,1fr);gap:20px;margin-top:28px}
- .side{top:76px;z-index:3;display:flex;gap:8px;margin:0 -20px;padding:4px 20px 12px;overflow-x:auto;background:var(--bg);scrollbar-width:none}
- .side a{flex:none;padding:0 16px;border-radius:22px;background:#fff;white-space:nowrap} .side a.on{background:var(--ink);color:#fff}
-}
-@media(max-width:700px){
- .in{padding:0 20px} .hero{padding:14px 0 8px} .hero p{font-size:16px} .box{height:52px} .side{top:76px}
- .picks{margin-top:12px} .picks a{gap:10px;border-radius:14px;font-size:16px} .picks img{width:64px;height:60px} .tip{flex-direction:column;gap:2px;margin-bottom:22px}
- h2{font-size:25px} .grp+.grp{margin-top:36px}
- .grp li a{grid-template-columns:minmax(0,1fr) 20px;gap:2px 10px;padding:12px 14px 12px 18px;line-height:1.5} .grp li .at{grid-row:2} .grp li a>svg{grid-row:1/3;grid-column:2} .at small{display:inline;margin-left:8px}
-}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+main{max-width:760px;margin:0 auto;padding:0 24px 80px}
+h1{padding:56px 0 20px;text-align:center;font-size:clamp(38px,5.6vw,56px);line-height:1.15;letter-spacing:-.01em} h1 i{font-style:normal;color:var(--red)}
+section{margin-top:44px} h2{margin-bottom:12px;font-size:17px;line-height:1.5;font-weight:600;color:var(--sub)}
+details{background:#fff} details+details{border-top:1px solid #e8e8ed} h2+details{border-radius:20px 20px 0 0} details:last-child{border-radius:0 0 20px 20px}
+summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px;padding:14px 28px;cursor:pointer;list-style:none} summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:10px;height:10px;margin:-5px 4px 0;border:solid #86868b;border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s} [open]>summary::after{transform:rotate(225deg);margin-top:5px}
+summary:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:-3px;border-radius:20px}
+h3{font-size:21px;line-height:1.4}
+details>div{padding:0 28px 24px} .at{margin-top:10px;font-size:16px;color:var(--sub)} .at b{margin-right:10px;color:var(--ink)}
+details img,details video{margin-top:20px;border-radius:14px}
+.more{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;color:var(--blue);font-size:16px}
+.end{margin-top:48px;text-align:center} .end a{color:var(--blue)}
+@media(max-width:700px){body{font-size:17px} .in,main{padding-left:20px;padding-right:20px} h1{padding:32px 0 4px} section{margin-top:32px} summary{min-height:60px;padding:12px 20px} h3{font-size:19px} details>div{padding:0 20px 18px}}
+@media(prefers-reduced-motion:reduce){summary::after{transition:none}}
 </style>
 </head>
 <body>
-<header><div class="in"><a class="home" href="./"><b><img width="28" height="28" src="favicon.svg" alt="">红鸟工具箱</b></a><nav><a href="./#install">一键安装</a></nav></div></header>
-<div class="hero"><div class="in"><h1>全部功能<i>。</i></h1><p>有什么用，在哪里打开。点一行看详细用法。</p></div></div>
-<div class="find"><div class="in"><label class="box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.500 16.500 21 21"/></svg><input type="search" placeholder="搜功能，比如换字体、悬浮球" aria-label="搜功能" autocomplete="off"></label></div></div>
-<main class="in"><div class="picks"><a href="#f6"><img src="img/tip-nav0.webp" width="1200" height="960" alt=""><b>快速翻楼</b></a><a href="#f50"><img src="img/tip-orb0.webp" width="1200" height="960" alt=""><b>悬浮球收纳</b></a><a href="#f24"><img src="img/tip-card0.webp" width="1200" height="960" alt=""><b>更新角色卡</b></a><a href="#f49"><img src="img/tip-menu0.webp" width="1200" height="960" alt=""><b>菜单收纳</b></a></div>
-<div class="cols"><div class="side" role="navigation" aria-label="分类"><a href="#find">找卡和找聊天</a><a href="#chat">聊天和翻楼</a><a href="#card">每张卡的设置</a><a href="#tidy">导入和整理</a><a href="#edit">世界书、预设和正则</a><a href="#cost">花费和上下文</a><a href="#look">界面和阅读</a><a href="#more">扩展、备份和排错</a></div><div><div class="tip"><p><b>聊天工具箱</b>打开聊天，点右上角</p><p><b>全局工具箱</b>在左栏，手机先点左上角 ☰</p><p><b>用原版界面时</b>都从魔法棒打开</p></div><p class="n" role="status"></p><div class="grp res" hidden><ul></ul></div>
-<section class="grp" id="find"><h2>找卡和找聊天</h2><ul>
-<li id="f0" data-k="查找 全局搜索 找卡 搜卡 搜聊天 搜索聊天"><a href="https://github.com/RebBirdTD/SillyTavern-RedBird-Tools#首页浏览和管理角色库"><div><h3>首页搜索</h3><p>角色卡、存档、世界书、预设、正则、扩展，都在一个框里搜。</p></div><div class="at">首页顶上的搜索框<small>要打开三栏界面</small></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 16 8M9 8h7v7"/></svg></a></li>
-<li id="f1" data-k="历史 聊天记录 置顶 重命名"><a href="https://github.com/RebBirdTD/SillyTavern-RedBird-Tools#左栏导入管理和找回最近的卡"><div><h3>最近聊过的存档</h3><p>点一条接着聊。常聊的可以置顶，也能改名。</p></div><div class="at">左栏「最近」<small>要打开三栏界面</small></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 16 8M9 8h7v7"/></svg></a></li>
-<li id="f2" data-k="分类 标签 整理"><a href="https://github.com/RebBirdTD/SillyTavern-RedBird-Tools#角色文件夹"><div><h3>角色文件夹</h3><p>把卡分进文件夹，一张卡可以放进好几个。</p></div><div class="at">首页「＋ 新建」<small>要打开三栏界面</small></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 16 8M9 8h7v7"/></svg></a></li>
-<li id="f3" data-k="下载 保存"><a href="https://github.com/RebBirdTD/SillyTavern-RedBird-Tools#存档页"><div><h3>导出聊天记录</h3><p>把一段聊天存成文件，TXT 或 JSONL 都行。</p></div><div class="at">顶栏「存档」› ⋯<small>要打开三栏界面</small></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 16 8M9 8h7v7"/></svg></a></li>
-<li id="f4" data-k=""><a href="https://github.com/RebBirdTD/SillyTavern-RedBird-Tools#左栏导入管理和找回最近的卡"><div><h3>临时聊天</h3><p>不用选角色卡，随便聊几句，不会存下来。</p></div><div class="at">左栏最下面<small>要打开三栏界面</small></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 16 8M9 8h7v7"/></svg></a></li>
-</ul></section>
-<section class="grp" id="chat"><h2>聊天和翻楼</h2><ul>
-<li id="f5" data-k="搜聊天 搜索聊天 楼层 跳转 跳楼"><a href="https://github.com/RebBirdTD/SillyTavern-RedBird-Tools#查找聊天记录"><div><h3>查找聊天记录</h3><p>搜一句话，或者填楼层号，在小窗口里直接看那一楼。</p></div><div class="at">输入框旁的 ☰ › 查找聊天记录<small>要打开三栏界面</small></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 16 8M9 8h7v7"/></svg></a></li>
-<li id="f6" data-k="到底 上一楼 下一楼 回底 滚动 跳楼"><a href="https://github.com/RebBirdTD/SillyTavern-RedBird-Tools#聊天导航条和状态栏"><div><h3>快速翻楼</h3><p>往回翻以后，一键回到最新消息，也能一楼一楼跳。</p></div><div class="at">往回翻时，输入框右上方或正文右边<small>要打开三栏界面</small></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 16 8M9 8h7v7"/></svg></a></li>
-<li id="f7" data-k="swipe 滑动 重新生成 换回复"><a href="https://github.com/RebBirdTD/SillyTavern-RedBird-Tools#重roll列表"><div><h3>重roll列表</h3><p>几条回复列在一起，看全文再挑，不用来回滑。</p></div><div class="at">点回复数字「1/3」<small>要打开三栏界面</small></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 16 8M9 8h7v7"/></svg></a></li>
-<li id="f8" data-k="分支 branch 检查点 剧情"><a href="https://github.com/RebBirdTD/SillyTavern-RedBird-Tools#消息菜单"><div><h3>从这一楼另开一段聊天</h3><p>想试另一条剧情就开个分支，原来的聊天不动。</p></div><div class="at">消息「⋯」› 创建分支<small>要打开三栏界面</small></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 16 8M9 8h7v7"/></svg></a></li>
-<li id="f9" data-k="隐藏 hide 幽灵"><a href="https://github.com/RebBirdTD/SillyTavern-RedBird-Tools#消息菜单"><div><h3>不让 AI 看到某条消息</h3><p>消息还留在聊天里，只是不再发给 AI。随时能改回来。</p></div><div class="at">消息「⋯」› 对 AI 隐藏<small>要打开三栏界面</small></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 16 8M9 8h7v7"/></svg></a></li>
-<li id="f10" data-k="thinking cot 思维链 隐藏思考"><a href="https://github.com/RebBirdTD/SillyTavern-RedBird-Tools#收起回复开头的思考过程"><div><h3>思考过程自动收起</h3><p>回复开头的思考过程折成一行，点开看。</p></div><div class="at">扩展 › 红鸟工具箱 › 更多设置</div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 16 8M9 8h7v7"/></svg></a></li>
-<li id="f11" data-k="手滑 防误触 续写"><a href="https://github.com/RebBirdTD/SillyTavern-RedBird-Tools#防止误触发送和停止"><div><h3>防止误触发送和停止</h3><p>输入框空着时点发送，或生成时点停止，都得点两次。</p></div><div class="at">扩展 › 红鸟工具箱 › 防误触</div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 16 8M9 8h7v7"/></svg></a></li>
-<li id="f12" data-k="swipe 手势 防误触 手滑"><a href="https://github.com/RebBirdTD/SillyTavern-RedBird-Tools#关闭滑动切换回复"><div><h3>关闭滑动切换回复</h3><p>手机上左右滑不会再误触重roll，点箭头照样能换。</p></div><div class="at">扩展 › 红鸟工具箱 › 防误触</div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 16 8M9 8h7v7"/></svg></a></li>
-</ul></section>
-<section class="grp" id="card"><h2>每张卡的设置</h2><ul>
-<li id="f13" data-k="绑定 自动切换 全局 本卡 换模型 换预设"><a href="https://github.com/RebBirdTD/SillyTavern-RedBird-Tools#怎么改"><div><h3>每张卡用自己的设置</h3><p>给卡绑定预设、模型、人设和美化。进卡自动换上，离开换回来。</p></div><div class="at">聊天工具箱 › 角色档案</div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 16 8M9 8h7v7"/></svg></a></li>
-<li id="f14" data-k="锁定 persona"><a href="https://github.com/RebBirdTD/SillyTavern-RedBird-Tools#用户人设"><div><h3>只给这段聊天换人设</h3><p>同一张卡，不同存档可以用不同的人设。</p></div><div class="at">角色档案 › 用户人设 › 锁定在本存档</div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 16 8M9 8h7v7"/></svg></a></li>
-<li id="f15" data-k="壁纸 背景图 锁定"><a href="https://github.com/RebBirdTD/SillyTavern-RedBird-Tools#美化和背景"><div><h3>只给这段聊天换背景</h3><p>每段聊天用自己的背景，也能直接拿卡图当背景。</p></div><div class="at">角色档案 › 美化 › 背景</div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 16 8M9 8h7v7"/></svg></a></li>
-<li id="f16" data-k="停用 开关 全局 正则"><a href="https://github.com/RebBirdTD/SillyTavern-RedBird-Tools#世界书"><div><h3>只在这张卡关掉某本世界书</h3><p>全局世界书和正则不适合这张卡时，单独关掉，别的卡不受影响。</p></div><div class="at">角色档案 › 世界书、正则</div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 16 8M9 8h7v7"/></svg></a></li>
-<li id="f17" data-k="缺扩展 提醒 报错 打不开 前端"><a href="https://github.com/RebBirdTD/SillyTavern-RedBird-Tools#页面从上到下"><div><h3>检查这张卡缺了什么</h3><p>世界书没导入、脚本没允许运行，都会列出来，当场就能处理。</p></div><div class="at">角色档案最上面</div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 16 8M9 8h7v7"/></svg></a></li>
-<li id="f18" data-k="状态栏 好感度 stat_data"><a href="https://github.com/RebBirdTD/SillyTavern-RedBird-Tools#变量查看当前值和逐楼变化"><div><h3>MVU 变量追踪</h3><p>看好感度等变量的当前值和本轮变化。要装酒馆助手。</p></div><div class="at">聊天工具箱 › 变量</div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 16 8M9 8h7v7"/></svg></a></li>
-<li id="f19" data-k="批量 绑定"><a href="https://github.com/RebBirdTD/SillyTavern-RedBird-Tools#角色"><div><h3>所有卡的设置一张表</h3><p>哪张卡绑了什么，一眼看完，能直接改。</p></div><div class="at">全局工具箱 › 角色</div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 16 8M9 8h7v7"/></svg></a></li>
-<li id="f20" data-k="重置 恢复默认 解绑"><a href="https://github.com/RebBirdTD/SillyTavern-RedBird-Tools#全部改回全局"><div><h3>全部改回全局</h3><p>不想单独设了，一次全改回全局设置。</p></div><div class="at">角色档案 › 全部改回全局</div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 16 8M9 8h7v7"/></svg></a></li>
-<li id="f21" data-k="换模型"><a href="https://github.com/RebBirdTD/SillyTavern-RedBird-Tools#预设面板红鸟版预设面板"><div><h3>预设绑定模型</h3><p>换到这个预设，模型跟着换。要开着「将预设与 API 配置绑定」。</p></div><div class="at">全局工具箱 › 预设 › 模型和角色卡</div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 16 8M9 8h7v7"/></svg></a></li>
-<li id="f22" data-k="discord 来源 版本 备注"><a href="https://github.com/RebBirdTD/SillyTavern-RedBird-Tools#作者说明和链接把发布帖和食用说明留在卡旁边"><div><h3>作者说明和链接</h3><p>发布帖、教程、自己的备注，都记在卡旁边。</p></div><div class="at">角色档案 › 作者说明和链接</div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 16 8M9 8h7v7"/></svg></a></li>
-</ul></section>
-<section class="grp" id="tidy"><h2>导入和整理</h2><ul>
-<li id="f23" data-k="批量 拖拽 配套"><a href="https://github.com/RebBirdTD/SillyTavern-RedBird-Tools#导入角色卡和配套文件"><div><h3>一次导入一堆文件</h3><p>角色卡、世界书、预设、正则、美化、脚本一起放进去，自动认出是什么，还能顺手绑到卡上。</p></div><div class="at">左栏「导入文件」，手机首页也有<small>要打开三栏界面</small></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 16 8M9 8h7v7"/></svg></a></li>
-<li id="f24" data-k="替换 replace 换新卡"><a href="https://github.com/RebBirdTD/SillyTavern-RedBird-Tools#导入新版本的卡"><div><h3>更新角色卡</h3><p>换成新版，聊天记录和绑定的世界书都留着。旧卡会自动备份。</p></div><div class="at">首页角色卡的「⋯」<small>要打开三栏界面</small></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 16 8M9 8h7v7"/></svg></a></li>
-<li id="f25" data-k="多选 批量删除"><a href="https://github.com/RebBirdTD/SillyTavern-RedBird-Tools#首页浏览和管理角色库"><div><h3>批量管理角色卡</h3><p>多选以后，一起打标签、置顶、导出或删除。</p></div><div class="at">首页「管理」<small>要打开三栏界面</small></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 16 8M9 8h7v7"/></svg></a></li>
-<li id="f26" data-k="分类 系列 整理"><a href="https://github.com/RebBirdTD/SillyTavern-RedBird-Tools#全局工具箱管理已经装进酒馆的资源"><div><h3>给资源分文件夹</h3><p>预设、世界书和美化都能分类，也能一次移动或删除很多个。</p></div><div class="at">全局工具箱 › 预设、世界书、美化</div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 16 8M9 8h7v7"/></svg></a></li>
-<li id="f27" data-k="覆盖 更新"><a href="https://github.com/RebBirdTD/SillyTavern-RedBird-Tools#世界书角色卡版本和当前版本不一样"><div><h3>比较世界书版本</h3><p>卡里自带的和你正在用的不一样时会提醒，用哪份由你选。</p></div><div class="at">角色档案 › 世界书</div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 16 8M9 8h7v7"/></svg></a></li>
-</ul></section>
-<section class="grp" id="edit"><h2>世界书、预设和正则</h2><ul>
-<li id="f28" data-k="lorebook 条目"><a href="https://github.com/RebBirdTD/SillyTavern-RedBird-Tools#世界书面板红鸟版世界书编辑器"><div><h3>世界书编辑器</h3><p>搜索、排序、筛选，还能多选一起改。几千条也不卡。</p></div><div class="at">左栏或全局工具箱 › 世界书</div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 16 8M9 8h7v7"/></svg></a></li>
-<li id="f29" data-k="提示词 参数 温度"><a href="https://github.com/RebBirdTD/SillyTavern-RedBird-Tools#预设面板红鸟版预设面板"><div><h3>预设编辑器</h3><p>提示词可以分组、拖动，一次开关一整组。要用聊天补全。</p></div><div class="at">左栏或全局工具箱 › 预设</div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 16 8M9 8h7v7"/></svg></a></li>
-<li id="f30" data-k="persona"><a href="https://github.com/RebBirdTD/SillyTavern-RedBird-Tools#人设面板红鸟版人设面板"><div><h3>人设编辑器</h3><p>描述直接改，还能看到哪些卡在用。</p></div><div class="at">左栏或全局工具箱 › 人设</div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 16 8M9 8h7v7"/></svg></a></li>
-<li id="f31" data-k="regex 测试"><a href="https://github.com/RebBirdTD/SillyTavern-RedBird-Tools#正则-2"><div><h3>正则分组和试一试</h3><p>一次开关一整组。粘一段文字进去，先看替换后的样子。</p></div><div class="at">左栏「扩展·正则」或全局工具箱</div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 16 8M9 8h7v7"/></svg></a></li>
-<li id="f32" data-k="regex 排查"><a href="https://github.com/RebBirdTD/SillyTavern-RedBird-Tools#查看正则改动"><div><h3>查看正则改动</h3><p>哪些正则改了这条消息，改前改后都能看。</p></div><div class="at">消息「⋯」› 更多<small>要打开三栏界面</small></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 16 8M9 8h7v7"/></svg></a></li>
-<li id="f33" data-k="全屏"><a href="https://github.com/RebBirdTD/SillyTavern-RedBird-Tools#放大编辑写长内容"><div><h3>放大编辑</h3><p>写长内容时，换成大窗口。</p></div><div class="at">多行输入框右上角的图标</div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 16 8M9 8h7v7"/></svg></a></li>
-</ul></section>
-<section class="grp" id="cost"><h2>花费和上下文</h2><p class="nt">要用聊天补全。接口没给金额时，只显示 Token。</p><ul>
-<li id="f34" data-k="费用 价格 钱 token 贵"><a href="https://github.com/RebBirdTD/SillyTavern-RedBird-Tools#本轮"><div><h3>每一轮花了多少</h3><p>输入、回复、扩展各用了多少，比平均贵还是便宜。</p></div><div class="at">聊天工具箱 › 花费明细</div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 16 8M9 8h7v7"/></svg></a></li>
-<li id="f35" data-k="上下文 提示词 可视化 context"><a href="https://github.com/RebBirdTD/SillyTavern-RedBird-Tools#本轮"><div><h3>看 AI 收到了什么</h3><p>这一轮发给 AI 的原文，来自预设、世界书还是聊天记录，分开列好。</p></div><div class="at">花费明细 › 查看输入明细</div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 16 8M9 8h7v7"/></svg></a></li>
-<li id="f36" data-k="忘了 失忆 上下文满了 记忆"><a href="https://github.com/RebBirdTD/SillyTavern-RedBird-Tools#本轮"><div><h3>AI 还看得到哪几楼</h3><p>聊天太长，最早的几楼放不进去时，会写明是哪几楼。</p></div><div class="at">花费明细 › 本轮 › 输入</div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 16 8M9 8h7v7"/></svg></a></li>
-<li id="f37" data-k="截断 断了 最大回复长度"><a href="https://github.com/RebBirdTD/SillyTavern-RedBird-Tools#本轮"><div><h3>回复没写完会提醒</h3><p>碰到长度上限时告诉你，点一下就能去改。</p></div><div class="at">花费明细最上面</div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 16 8M9 8h7v7"/></svg></a></li>
-<li id="f38" data-k="cache 变贵 贵"><a href="https://github.com/RebBirdTD/SillyTavern-RedBird-Tools#本轮"><div><h3>缓存没用上会提醒</h3><p>哪些输入按全价算，为什么。</p></div><div class="at">花费明细最上面</div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 16 8M9 8h7v7"/></svg></a></li>
-<li id="f39" data-k="小红鸟 状态栏 卡住 慢 多久"><a href="https://github.com/RebBirdTD/SillyTavern-RedBird-Tools#聊天显示设置"><div><h3>回复进度和用时</h3><p>AI 是在等、在想，还是已经开始写，都看得到。</p></div><div class="at">最新一楼底下的小红鸟</div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 16 8M9 8h7v7"/></svg></a></li>
-<li id="f40" data-k="提示词"><a href="https://github.com/RebBirdTD/SillyTavern-RedBird-Tools#本轮"><div><h3>预览下一轮</h3><p>发送前先看会发什么，不发给 AI，不花钱。</p></div><div class="at">花费明细 › 预览下一轮</div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 16 8M9 8h7v7"/></svg></a></li>
-<li id="f41" data-k="统计 余额 钱"><a href="https://github.com/RebBirdTD/SillyTavern-RedBird-Tools#存档总览"><div><h3>整个存档的总花费</h3><p>从装上工具箱算起，一共花了多少，平均每次多少。</p></div><div class="at">花费明细 › 存档总览</div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 16 8M9 8h7v7"/></svg></a></li>
-<li id="f42" data-k=""><a href="https://github.com/RebBirdTD/SillyTavern-RedBird-Tools#导出花费明细"><div><h3>导出花费明细</h3><p>可以发给 AI 帮你排查。里面有聊天原文，发给别人前先看看。</p></div><div class="at">花费明细最下面</div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 16 8M9 8h7v7"/></svg></a></li>
-</ul></section>
-<section class="grp" id="look"><h2>界面和阅读</h2><p class="nt">外观、字体、对白发光，要先选「红鸟适配美化」。</p><ul>
-<li id="f43" data-k="布局 左栏 原版界面 切回原版 关闭"><a href="https://github.com/RebBirdTD/SillyTavern-RedBird-Tools#三栏界面把常用入口放到固定位置"><div><h3>三栏界面</h3><p>左边找卡找聊天，中间聊天，右边工具箱。随时能切回原版。</p></div><div class="at">魔法棒 › 打开红鸟三栏界面</div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 16 8M9 8h7v7"/></svg></a></li>
-<li id="f44" data-k="主题 theme 强调色 对白 换皮肤 皮肤 字号"><a href="https://github.com/RebBirdTD/SillyTavern-RedBird-Tools#美化选择外观保留角色卡自己的界面"><div><h3>深色、浅色、护眼</h3><p>颜色、字号、背景图都能自己调。</p></div><div class="at">全局工具箱 › 美化</div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 16 8M9 8h7v7"/></svg></a></li>
-<li id="f45" data-k="font 换字体"><a href="https://github.com/RebBirdTD/SillyTavern-RedBird-Tools#开启和选择"><div><h3>聊天字体</h3><p>上传自己的字体，或者用谷歌字体。</p></div><div class="at">全局工具箱 › 美化 › 自定义</div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 16 8M9 8h7v7"/></svg></a></li>
-<li id="f46" data-k="glow"><a href="https://github.com/RebBirdTD/SillyTavern-RedBird-Tools#开启和选择"><div><h3>对白发光</h3><p>聊天背景深时，引号里的话会发光。</p></div><div class="at">全局工具箱 › 美化 › 自定义</div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 16 8M9 8h7v7"/></svg></a></li>
-<li id="f47" data-k="阅读宽度 遮罩 看不清"><a href="https://github.com/RebBirdTD/SillyTavern-RedBird-Tools#开启和选择"><div><h3>正文宽度和背景明暗</h3><p>电脑上一行太长就调窄，背景图太亮就压暗。</p></div><div class="at">全局工具箱 › 美化 › 自定义</div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 16 8M9 8h7v7"/></svg></a></li>
-<li id="f48" data-k="全屏"><a href="https://github.com/RebBirdTD/SillyTavern-RedBird-Tools#手机上怎么用"><div><h3>手机沉浸阅读</h3><p>正文占满屏宽，头像挪到名字旁。默认开着。</p></div><div class="at">全局工具箱 › 美化 › 自定义<small>要打开三栏界面</small></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 16 8M9 8h7v7"/></svg></a></li>
-<li id="f49" data-k="排序 魔法棒 隐藏"><a href="https://github.com/RebBirdTD/SillyTavern-RedBird-Tools#自定义菜单"><div><h3>菜单收纳</h3><p>☰、魔法棒和消息「⋯」都能自己排，用不到的藏起来。</p></div><div class="at">菜单最下面的「自定义…菜单」<small>要打开三栏界面</small></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 16 8M9 8h7v7"/></svg></a></li>
-<li id="f50" data-k="按钮 隐藏 遮挡"><a href="https://github.com/RebBirdTD/SillyTavern-RedBird-Tools#悬浮球收纳"><div><h3>悬浮球收纳</h3><p>挡字的都能藏起来，功能照常用。</p></div><div class="at">魔法棒 › 悬浮球收纳</div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 16 8M9 8h7v7"/></svg></a></li>
-</ul></section>
-<section class="grp" id="more"><h2>扩展、备份和排错</h2><ul>
-<li id="f51" data-k="插件 更新"><a href="https://github.com/RebBirdTD/SillyTavern-RedBird-Tools#扩展-1"><div><h3>管理扩展</h3><p>安装、更新、置顶，看作者和版本。</p></div><div class="at">左栏「扩展·正则」或全局工具箱</div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 16 8M9 8h7v7"/></svg></a></li>
-<li id="f52" data-k="酒馆助手"><a href="https://github.com/RebBirdTD/SillyTavern-RedBird-Tools#脚本"><div><h3>管理脚本</h3><p>看哪些酒馆助手脚本在运行，不要的关掉。</p></div><div class="at">全局工具箱 › 脚本</div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 16 8M9 8h7v7"/></svg></a></li>
-<li id="f53" data-k="丢失 覆盖 吞档 丢档 备份"><a href="https://github.com/RebBirdTD/SillyTavern-RedBird-Tools#聊天存档不会被覆盖成只剩开场白"><div><h3>聊天不会只剩开场白</h3><p>断网没读出存档时，先不保存，免得把整段聊天盖掉。</p></div><div class="at">自动生效</div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 16 8M9 8h7v7"/></svg></a></li>
-<li id="f54" data-k="恢复 删错"><a href="https://github.com/RebBirdTD/SillyTavern-RedBird-Tools#数据与备份"><div><h3>误删能撤销</h3><p>删了预设、世界书、美化或全局正则，15 秒内点通知就能找回。</p></div><div class="at">删除后弹出的通知</div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 16 8M9 8h7v7"/></svg></a></li>
-<li id="f55" data-k="还原 搬家 换设备"><a href="https://github.com/RebBirdTD/SillyTavern-RedBird-Tools#备份"><div><h3>备份和恢复</h3><p>找回更新前的角色卡和世界书，也能导出工具箱里的资料。不含聊天记录。</p></div><div class="at">全局工具箱 › 备份</div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 16 8M9 8h7v7"/></svg></a></li>
-<li id="f56" data-k="bug 诊断 报错"><a href="https://github.com/RebBirdTD/SillyTavern-RedBird-Tools#遇到问题时"><div><h3>排查信息</h3><p>版本、设置、报错一次列好，发给帮你的人。</p></div><div class="at">全局工具箱右上角</div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 16 8M9 8h7v7"/></svg></a></li>
-<li id="f57" data-k="新版本 升级"><a href="https://github.com/RebBirdTD/SillyTavern-RedBird-Tools#更新"><div><h3>更新工具箱</h3><p>有新版本时，左栏「首页」旁边会出现「更新」按钮。</p></div><div class="at">扩展 › 红鸟工具箱 › 检查更新</div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 16 8M9 8h7v7"/></svg></a></li>
-<li id="f58" data-k="语言 language english"><a href="https://github.com/RebBirdTD/SillyTavern-RedBird-Tools#界面语言"><div><h3>中文和英文界面</h3><p>默认跟着酒馆的语言，也可以自己选。</p></div><div class="at">扩展 › 红鸟工具箱 › 更多设置</div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 16 8M9 8h7v7"/></svg></a></li>
-</ul></section>
-</div></div></main>
-<footer><a href="https://github.com/RebBirdTD/SillyTavern-RedBird-Tools#readme">完整说明 ↗</a>　<a href="https://github.com/RebBirdTD/SillyTavern-RedBird-Tools/blob/main/CHANGELOG.md">全部更新 ↗</a></footer>
+<header><div class="in"><a href="./"><b><img width="28" height="28" src="favicon.svg" alt="">红鸟工具箱</b></a><nav><a href="./#install">一键安装</a></nav></div></header>
+<main><h1>你遇到过这些吗<i>？</i></h1>
+<section><h2>换卡</h2>
+<details name="q"><summary><h3>每次换卡，都要重新调一遍？</h3></summary><div><p>给每张卡选好预设、模型、人设和美化。打开这张卡自动换上，离开再换回来。</p><p class="at"><b>角色档案</b>聊天工具箱（聊天右上角）</p><img src="img/readme/zh/per-character.webp" width="1440" height="1080" loading="lazy" alt="两张角色卡，各用各的预设、模型、人设和美化"><a class="more" href="https://github.com/RebBirdTD/SillyTavern-RedBird-Tools#怎么改">详细用法 ↗</a></div></details>
+<details name="q"><summary><h3>卡出新版了，换了聊天会丢吗？</h3></summary><div><p>不会。聊天记录都留着，旧卡也会自动备份。</p><p class="at"><b>更新角色卡</b>首页角色卡右上角的「⋯」</p><img src="img/tip-card0.webp" width="1200" height="960" loading="lazy" alt="角色卡的「⋯」菜单，标出「更新角色卡」"><a class="more" href="https://github.com/RebBirdTD/SillyTavern-RedBird-Tools#导入新版本的卡">详细用法 ↗</a></div></details>
+<details name="q"><summary><h3>一堆文件不知道放哪？</h3></summary><div><p>全部一起放进去，角色卡、世界书、预设、美化会自动分好。</p><p class="at"><b>导入文件</b>左栏 › 导入文件</p><a class="more" href="https://github.com/RebBirdTD/SillyTavern-RedBird-Tools#导入角色卡和配套文件">详细用法 ↗</a></div></details>
+<details name="q"><summary><h3>这张卡怎么不正常？</h3></summary><div><p>世界书没导入、脚本没允许运行，都会列出来，点一下就能处理。</p><p class="at"><b>需要注意</b>聊天工具箱 › 角色档案，最上面</p><a class="more" href="https://github.com/RebBirdTD/SillyTavern-RedBird-Tools#页面从上到下">详细用法 ↗</a></div></details>
+</section>
+<section><h2>聊天</h2>
+<details name="q"><summary><h3>聊天太长，翻不回去？</h3></summary><div><p>往回翻时会出现按钮，一键回到最新，也能一楼一楼跳。</p><p class="at"><b>快速翻楼</b>往回翻时自动出现</p><video src="video/tip-nav0.mp4" poster="img/tip-nav0.webp" width="1200" height="960" muted loop playsinline preload="none" aria-label="往回翻时出现「上一楼」和「到底」"></video><a class="more" href="https://github.com/RebBirdTD/SillyTavern-RedBird-Tools#聊天导航条和状态栏">详细用法 ↗</a></div></details>
+<details name="q"><summary><h3>想找之前说过的一句话？</h3></summary><div><p>搜那句话，或者直接填楼层号。</p><p class="at"><b>查找聊天记录</b>输入框旁的 ☰</p><a class="more" href="https://github.com/RebBirdTD/SillyTavern-RedBird-Tools#查找聊天记录">详细用法 ↗</a></div></details>
+<details name="q"><summary><h3>想试试另一条剧情？</h3></summary><div><p>从这一楼另开一段聊天，原来的不动。</p><p class="at"><b>创建分支</b>消息右上角的「⋯」</p><a class="more" href="https://github.com/RebBirdTD/SillyTavern-RedBird-Tools#消息菜单">详细用法 ↗</a></div></details>
+<details name="q"><summary><h3>手一滑就重roll了？</h3></summary><div><p>可以关掉左右滑动，发送和停止也能改成点两次才算。</p><p class="at"><b>防误触</b>扩展 › 红鸟工具箱 › 防误触</p><a class="more" href="https://github.com/RebBirdTD/SillyTavern-RedBird-Tools#防误触">详细用法 ↗</a></div></details>
+<details name="q"><summary><h3>聊天突然只剩开场白？</h3></summary><div><p>通常是断网时没读出存档，又被存了回去。装上以后会先拦住，不让它覆盖。</p><p class="at"><b>存档保护</b>自动生效</p><a class="more" href="https://github.com/RebBirdTD/SillyTavern-RedBird-Tools#聊天存档不会被覆盖成只剩开场白">详细用法 ↗</a></div></details>
+</section>
+<section><h2>AI 和花费</h2>
+<details name="q"><summary><h3>AI 怎么忘了前面的事？</h3></summary><div><p>聊天太长，最早的几楼放不进去了。这里会写明是哪几楼。</p><p class="at"><b>花费明细</b>聊天工具箱 › 花费明细 › 输入</p><a class="more" href="https://github.com/RebBirdTD/SillyTavern-RedBird-Tools#本轮">详细用法 ↗</a></div></details>
+<details name="q"><summary><h3>怎么突然变贵了？</h3></summary><div><p>多半是缓存没用上。会告诉你哪些按全价算，为什么。</p><p class="at"><b>缓存提醒</b>聊天工具箱 › 花费明细</p><img src="img/readme/zh/costs.webp" width="1440" height="1080" loading="lazy" alt="花费明细：各部分的 Token 和这一轮的花费"><a class="more" href="https://github.com/RebBirdTD/SillyTavern-RedBird-Tools#本轮">详细用法 ↗</a></div></details>
+<details name="q"><summary><h3>回复怎么写到一半断了？</h3></summary><div><p>碰到回复长度上限了。会提醒你，点一下就能去改。</p><p class="at"><b>长度提醒</b>聊天工具箱 › 花费明细</p><a class="more" href="https://github.com/RebBirdTD/SillyTavern-RedBird-Tools#本轮">详细用法 ↗</a></div></details>
+<details name="q"><summary><h3>好感度怎么变了？</h3></summary><div><p>看 MVU 变量现在是多少，哪一楼变的。</p><p class="at"><b>变量</b>聊天工具箱 › 变量</p><a class="more" href="https://github.com/RebBirdTD/SillyTavern-RedBird-Tools#变量查看当前值和逐楼变化">详细用法 ↗</a></div></details>
+</section>
+<section><h2>界面</h2>
+<details name="q"><summary><h3>悬浮球挡住字了？</h3></summary><div><p>挡字的都能藏起来，功能照常用。</p><p class="at"><b>悬浮球收纳</b>输入框旁的魔法棒 › 悬浮球收纳</p><img src="img/tip-orb0.webp" width="1200" height="960" loading="lazy" alt="左边六个悬浮球挡着聊天，右边在收纳面板里藏掉四个"><a class="more" href="https://github.com/RebBirdTD/SillyTavern-RedBird-Tools#悬浮球收纳">详细用法 ↗</a></div></details>
+<details name="q"><summary><h3>魔法棒菜单太长了？</h3></summary><div><p>常用的拖到前面，用不到的藏起来。</p><p class="at"><b>菜单收纳</b>魔法棒菜单最下面</p><img src="img/tip-menu0.webp" width="1200" height="960" loading="lazy" alt="同一个魔法棒菜单，整理前二十多项，整理后七项"><a class="more" href="https://github.com/RebBirdTD/SillyTavern-RedBird-Tools#自定义菜单">详细用法 ↗</a></div></details>
+<details name="q"><summary><h3>想换字体、换颜色？</h3></summary><div><p>换外观、对白颜色、背景图，也能上传自己的字体。</p><p class="at"><b>美化</b>左栏 › 全局工具箱 › 美化</p><video src="video/tip-look0.mp4" poster="img/tip-look0.webp" width="1200" height="960" muted loop playsinline preload="none" aria-label="同一段聊天依次换外观、对白颜色、背景图、字号和字体"></video><a class="more" href="https://github.com/RebBirdTD/SillyTavern-RedBird-Tools#开启和选择">详细用法 ↗</a></div></details>
+<details name="q"><summary><h3>不习惯，想换回原版？</h3></summary><div><p>随时能换回去，想回来也是点一下。</p><p class="at"><b>原版界面</b>左栏最下面 › 原版界面</p><a class="more" href="https://github.com/RebBirdTD/SillyTavern-RedBird-Tools#切回原版界面">详细用法 ↗</a></div></details>
+</section>
+<p class="end"><a href="https://github.com/RebBirdTD/SillyTavern-RedBird-Tools#readme">查看完整说明 ↗</a></p></main>
 <script>
-const all=(q,e=document)=>[...e.querySelectorAll(q)],$=q=>document.querySelector(q),box=$('input'),res=$('.res'),low=e=>(e?.textContent??'').toLowerCase();
-const T=all('.grp li').map(e=>({e,h:low(e.querySelector('h3')),k:e.dataset.k.toLowerCase(),d:low(e.querySelector('h3+p')),w:e.querySelector('.at').firstChild.textContent.toLowerCase()}));
-// 名字最优先，其次俗称、说明、入口；每个词都要命中
-const score=(t,x)=>t.h===x?100:t.h.includes(x)?50:t.k.split(' ').includes(x)?40:t.k.includes(x)?20:t.d.includes(x)?10:t.w.includes(x)?4:0;
-let back=0,was=false;
-const find=()=>{const w=box.value.trim().toLowerCase().split(/\s+/).filter(Boolean),on=!!w.length;if(on&&!was)back=scrollY;document.body.classList.toggle('q',on);
-const r=on?T.map(t=>({t,s:w.map(x=>score(t,x))})).filter(x=>x.s.every(Boolean)).map(x=>({t:x.t,s:x.s.reduce((a,b)=>a+b)})).sort((a,b)=>b.s-a.s):[];
-res.hidden=!r.length;res.firstElementChild.replaceChildren(...r.map(x=>{const c=x.t.e.cloneNode(true);c.removeAttribute('id');return c}));
-$('.n').textContent=on?(r.length?`找到 ${r.length} 项`:'没找到相关功能，换个短一点的词试试。'):'';
-if(on!==was){was=on;scrollTo({top:on?$('.find').offsetTop:back,behavior:'instant'});spy()}};
-box.addEventListener('input',e=>{if(!e.isComposing)find()});box.addEventListener('compositionend',find);
-const S=all('.side a'),G=all('section.grp'),bar=$('.side');let cur;
-const spy=()=>{if(was)return;const line=parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)+40;let n=0;G.forEach((g,i)=>{if(g.getBoundingClientRect().top<line)n=i});if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)n=G.length-1;if(n===cur)return;cur=n;S.forEach((a,i)=>{a.classList.toggle('on',i===n);i===n?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current');if(i===n&&(a.offsetLeft<bar.scrollLeft||a.offsetLeft+a.offsetWidth>bar.scrollLeft+bar.clientWidth))bar.scrollTo({left:a.offsetLeft-20})})};
-addEventListener('scroll',spy,{passive:true});spy();if(box.value)find();
+document.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',()=>{const v=d.querySelector('video');if(v)d.open?v.play().catch(()=>{}):v.pause()}));
 </script>
 </body></html>
