@@ -435,15 +435,11 @@ dialog.full[open]{display:block;width:100vw;max-width:none;height:100dvh;max-hei
 /* 语言切换 */
 header b,nav{white-space:nowrap}
 nav{display:flex;align-items:center;gap:14px}
-.lang{display:flex;align-items:center}
-.lang svg{width:20px;margin-right:8px;fill:none;stroke:var(--sub);stroke-width:1.6}
-.lang span,.lang a{display:flex;align-items:center;justify-content:center;min-width:46px;min-height:36px;padding:0 10px;color:var(--sub);font-size:14px;font-weight:600;line-height:1}
-.lang div{display:flex;border-radius:18px;background:#e3e3e8}
-.lang span{border-radius:18px;background:#fff;box-shadow:inset 0 0 0 3px #e3e3e8;color:var(--ink)}
-.lang a:hover{color:var(--ink)}
-@media(max-width:480px){nav{gap:8px}nav>a{padding:0 14px}.lang svg{width:18px;margin-right:5px}.lang span,.lang a{min-width:40px;padding:0 6px}}
+.lang a{display:flex;align-items:center;justify-content:center;width:40px;height:36px;border-radius:18px;background:#e8e8ed;color:var(--ink);font-size:14px;font-weight:600;line-height:1}
+.lang a:hover{background:#dcdce1}
+@media(max-width:480px){nav{gap:8px}nav>a{padding:0 14px}}
 @media(max-width:389px){header b{gap:5px;font-size:16px}header img{width:24px;height:24px}nav>a{padding:0 11px}}
-@media(max-width:350px){.lang svg{display:none}header b{font-size:14px}.lang span,.lang a{min-width:36px;padding:0 4px;font-size:13px}nav{gap:6px}nav>a{padding:0 11px;font-size:14px}}
+@media(max-width:350px){.lang a{width:36px;font-size:13px}header b{font-size:14px}nav{gap:6px}nav>a{padding:0 11px;font-size:14px}}
 .kit .z{grid-area:1/1;opacity:0;transition:opacity .4s}.kit.tri .z{opacity:1}.kit.tri .x,.kit.tri .y{opacity:0}
 .who{grid-template-columns:repeat(3,180px)}
 .spot{position:relative;width:min(100%,(100svh - 356px)*1.4118);min-width:min(100%,560px);margin:0 auto;border-radius:24px;background:#111113;overflow:hidden}
@@ -483,7 +479,7 @@ dl{margin:0}dl div{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:1
 </style>
 </head>
 <body>
-<header><div class="in"><b><img width="28" height="28" src="favicon.svg" alt="">红鸟工具箱</b><nav><div class="lang" role="group" aria-label="切换语言"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5.5 5 12.5 0 18M12 3c-5 5.5-5 12.5 0 18"/></svg><div><span aria-current="true">中文</span><a href="en/" lang="en" hreflang="en" aria-label="English">EN</a></div></div><a href="#install" data-copy>一键安装</a></nav></div></header>
+<header><div class="in"><b><img width="28" height="28" src="favicon.svg" alt="">红鸟工具箱</b><nav><div class="lang"><a href="en/" lang="en" hreflang="en" aria-label="Switch to English">EN</a></div><a href="#install" data-copy>一键安装</a></nav></div></header>
 <div class="hero"><div class="in"><h1><span>一键</span><span>让酒馆变简单</span><i>。</i></h1>
 <p>界面更清楚，配置自动换，Token 花在哪也看得见。电脑、手机都能用。</p>
 <a class="btn" href="#install" data-copy>一键安装</a><p class="free">SillyTavern（酒馆）的免费扩展</p>
@@ -527,7 +523,7 @@ dl{margin:0}dl div{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:1
 <li><div><h3>更新角色卡</h3><p><span>换成新版，聊天都还在。</span><span>旧卡会自动备份。</span></p></div><picture><source media="(max-width:700px)" srcset="img/tip-card1.webp" width="990" height="1020"><img src="img/tip-card0.webp" width="1200" height="960" loading="lazy" alt="首页角色卡右上角「⋯」点开的菜单，标出「更新角色卡」"></picture></li>
 <li><div><h3>美化自定义</h3><p><span>颜色、背景图、字号随你调，</span><span>还能上传自己的字体。</span></p></div><video class="big" src="video/tip-look0.mp4" poster="img/tip-look0.webp" width="1200" height="960" muted loop playsinline preload="none" aria-label="同一段聊天依次换外观、对白颜色、背景图、字号和字体"></video><video class="sm" src="video/tip-look1.mp4" poster="img/tip-look1.webp" width="990" height="1020" muted loop playsinline preload="none" aria-label="同一段聊天依次换外观、对白颜色、背景图、字号和字体"></video></li>
 </ul>
-<div class="in reelnav"><div><a href="features.html">大家常问</a><a href="https://github.com/RebBirdTD/SillyTavern-RedBird-Tools/blob/main/CHANGELOG.md">全部更新 ↗</a></div><button aria-label="上一张"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button aria-label="下一张"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></section>
+<div class="in reelnav"><div><a href="docs/">功能说明</a><a href="features.html">大家常问</a><a href="https://github.com/RebBirdTD/SillyTavern-RedBird-Tools/blob/main/CHANGELOG.md">全部更新 ↗</a></div><button aria-label="上一张"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button aria-label="下一张"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></section>
 
 <section class="w" id="install"><div class="in"><div class="hd"><h2>一键安装<i>。</i></h2></div>
 <div class="inst"><ol><li>在酒馆顶栏点「扩展」，再点「安装扩展程序」。</li>

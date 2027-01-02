@@ -35,21 +35,17 @@ h3{text-wrap:balance} h3 span{display:inline-block} @media(max-width:700px){h3{f
 .thin{max-width:460px;margin-inline:auto}
 header b,nav{white-space:nowrap}
 nav{display:flex;align-items:center;gap:14px}
-.lang{display:flex;align-items:center}
-.lang svg{width:20px;margin-right:8px;fill:none;stroke:var(--sub);stroke-width:1.6}
-.lang span,.lang a{display:flex;align-items:center;justify-content:center;min-width:46px;min-height:36px;padding:0 10px;color:var(--sub);font-size:14px;font-weight:600;line-height:1}
-.lang div{display:flex;border-radius:18px;background:#e3e3e8}
-.lang span{border-radius:18px;background:#fff;box-shadow:inset 0 0 0 3px #e3e3e8;color:var(--ink)}
-.lang a:hover{color:var(--ink)}
-@media(max-width:480px){nav{gap:8px}nav>a{padding:0 14px}.lang svg{width:18px;margin-right:5px}.lang span,.lang a{min-width:40px;padding:0 6px}}
+.lang a{display:flex;align-items:center;justify-content:center;width:40px;height:36px;border-radius:18px;background:#e8e8ed;color:var(--ink);font-size:14px;font-weight:600;line-height:1}
+.lang a:hover{background:#dcdce1}
+@media(max-width:480px){nav{gap:8px}nav>a{padding:0 14px}}
 @media(max-width:389px){header b{gap:5px;font-size:16px}header img{width:24px;height:24px}nav>a{padding:0 11px}}
-@media(max-width:350px){.lang svg{display:none}header b{font-size:14px}.lang span,.lang a{min-width:36px;padding:0 4px;font-size:13px}nav{gap:6px}nav>a{padding:0 11px;font-size:14px}}
+@media(max-width:350px){.lang a{width:36px;font-size:13px}header b{font-size:14px}nav{gap:6px}nav>a{padding:0 11px;font-size:14px}}
 .tb{margin-left:-3px}
 @media(max-width:430px){.tb{display:none}}
 </style>
 </head>
 <body>
-<header><div class="in"><a href="./"><b><img width="28" height="28" src="favicon.svg" alt="">红鸟工具箱</b></a><nav><div class="lang" role="group" aria-label="切换语言"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5.5 5 12.5 0 18M12 3c-5 5.5-5 12.5 0 18"/></svg><div><span aria-current="true">中文</span><a href="en/features.html" lang="en" hreflang="en" aria-label="English">EN</a></div></div><a href="./#install">一键安装</a></nav></div></header>
+<header><div class="in"><a href="./"><b><img width="28" height="28" src="favicon.svg" alt="">红鸟工具箱</b></a><nav><div class="lang"><a href="en/features.html" lang="en" hreflang="en" aria-label="Switch to English">EN</a></div><a href="./#install">一键安装</a></nav></div></header>
 <main><h1>大家常问</h1>
 <section><h2>安装和更新</h2>
 <details name="q"><summary><h3><span>电脑、手机和 TT 上都能用吗？</span></h3></summary><div><p>都能用。酒馆和 TauriTavern（TT）都支持，电脑和手机上也都做了适配。要是拿不准自己用的版本能不能用，可以来小红书或 Discord 问我。</p><a class="more" href="https://github.com/RebBirdTD/SillyTavern-RedBird-Tools#使用要求">详细用法 ↗</a></div></details>
