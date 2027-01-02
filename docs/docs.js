@@ -4,7 +4,7 @@ g.addEventListener('click',e=>{const b=e.target.closest('button');if(b)set(b.dat
 $('video').forEach(v=>new IntersectionObserver(e=>e[0].isIntersecting?play(v):v.pause()).observe(v));
 function play(v){if(matchMedia('(prefers-reduced-motion:reduce)').matches)v.controls=true;else v.play().catch(()=>{v.controls=true})}
 const mb=document.querySelector('.mb'),root=document.documentElement;
-function toc(on){root.classList.toggle('toc',on);mb.setAttribute('aria-expanded',on);mb.textContent=on?'关闭':'目录'}
+function toc(on){root.classList.toggle('toc',on);mb.setAttribute('aria-expanded',on)}
 mb.onclick=()=>toc(!root.classList.contains('toc'));
 addEventListener('keydown',e=>{if(e.key==='Escape'&&root.classList.contains('toc')){toc(false);mb.focus()}});
 matchMedia('(min-width:901px)').addEventListener('change',e=>{if(e.matches)toc(false)});

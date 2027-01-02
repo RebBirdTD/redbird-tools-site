@@ -6,7 +6,7 @@
 <title>Common questions · RedBird Toolbox</title>
 <meta name="description" content="Common questions about RedBird Toolbox: TauriTavern, updating cards, chat history, costs, fonts and floating buttons.">
 <meta name="theme-color" content="#f5f5f7">
-<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
 <link rel="alternate" hreflang="zh-CN" href="https://rebbirdtd.github.io/redbird-tools-site/features.html">
 <link rel="alternate" hreflang="en" href="https://rebbirdtd.github.io/redbird-tools-site/en/features.html">
 <style>
@@ -37,19 +37,17 @@ header b,nav{white-space:nowrap}
 nav{display:flex;align-items:center;gap:14px}
 .lang a{display:flex;align-items:center;justify-content:center;width:40px;height:36px;border-radius:18px;background:#e8e8ed;color:var(--ink);font-size:14px;font-weight:600;line-height:1}
 .lang a:hover{background:#dcdce1}
-@media(max-width:480px){nav{gap:8px}nav>a{padding:0 14px}}
-@media(max-width:389px){header b{gap:5px;font-size:16px}header img{width:24px;height:24px}nav>a{padding:0 11px}}
-@media(max-width:350px){.lang a{width:36px;font-size:13px}header b{font-size:14px}nav{gap:6px}nav>a{padding:0 11px;font-size:14px}}
-.pg{display:flex}.pg a{display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:10px;color:var(--ink);font-size:16px}.pg a:hover{color:#0066cc}.pg [aria-current]{color:var(--red);font-weight:600}.pg .s{display:none}
-@media(max-width:700px){.pg a{padding:0 6px;font-size:15px}.pg .l{display:none}.pg .s{display:flex}}
-@media(max-width:389px){nav{gap:5px}.pg a{padding:0 4px;font-size:14px}.lang a{width:36px}}
-@media(max-width:350px){header .in>b,header .in>a b{font-size:0}}
+.pg{display:flex}.pg a{display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:10px;color:var(--ink);font-size:16px}.pg a:hover{color:#0066cc}.pg [aria-current]{color:var(--red);font-weight:600}.mn{display:flex;align-items:center;gap:14px}.mb,.lang .s{display:none}
+@media(max-width:700px){header b{font-size:17px}header img{width:28px;height:28px}nav{gap:6px}nav>a{padding:0 16px;font-size:15px}
+.mb{display:grid;place-items:center;order:1;width:44px;height:44px;margin-right:-10px;padding:0;border:0;border-radius:12px;background:none;color:var(--ink);cursor:pointer}.mb svg{width:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}.mb .x,[aria-expanded=true] .o{display:none}[aria-expanded=true] .x{display:block}
+.mn{display:none;position:absolute;top:60px;left:0;right:0;padding:4px 20px 16px;background:var(--bg);box-shadow:0 16px 24px -12px #0003}.mn.on{display:block}.pg{display:block}.pg a,.lang a{justify-content:flex-start;width:auto;height:auto;min-height:54px;padding:0;border-radius:0;border-top:1px solid #dcdce1;background:none;font-size:18px;font-weight:600}.pg a:first-child{border-top:0}.lang .l{display:none}.lang .s{display:inline}
+header .late{visibility:hidden;opacity:0;transition:opacity .2s}header .late.on{visibility:visible;opacity:1}}
 .tb{margin-left:-3px}
 @media(max-width:430px){.tb{display:none}}
 </style>
 </head>
 <body>
-<header><div class="in"><a href="./"><b><img width="28" height="28" src="../favicon.svg" alt="">RedBird<span class="tb">Toolbox</span></b></a><nav><div class="pg"><a class="l" href="features.html" aria-current="page">Common questions</a><a class="s" href="features.html" aria-current="page">FAQ</a></div><div class="lang"><a href="../features.html" lang="zh-CN" hreflang="zh-CN" aria-label="切换到中文">中</a></div><a href="./#install">Install</a></nav></div></header>
+<header><div class="in"><a href="./"><b><img width="28" height="28" src="../favicon.svg?v=2" alt="">RedBird<span class="tb">Toolbox</span></b></a><nav><button class="mb" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mn"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="o" d="M4 7h16M4 12h16M4 17h16"/><path class="x" d="M6 6l12 12M18 6L6 18"/></svg></button><div class="mn" id="mn"><div class="pg"><a href="features.html" aria-current="page">Common questions</a></div><div class="lang"><a href="../features.html" lang="zh-CN" hreflang="zh-CN" aria-label="切换到中文"><span class="l">中</span><span class="s">中文</span></a></div></div><a href="./#install">Install</a></nav></div></header>
 <main><h1>Common questions</h1>
 <section><h2>Getting started</h2>
 <details name="q"><summary><h3>Does RedBird work on desktop, on mobile and in TauriTavern?</h3></summary><div><p>Yes, it works in both SillyTavern and TauriTavern, with layouts for desktop and mobile. If you’re unsure about your setup, feel free to ask me on Discord or Reddit.</p><a class="more" href="https://github.com/RebBirdTD/SillyTavern-RedBird-Tools/blob/main/README.en.md#requirements">Learn more ↗</a></div></details>
@@ -86,5 +84,11 @@ nav{display:flex;align-items:center;gap:14px}
 <p class="end"><a href="https://github.com/RebBirdTD/SillyTavern-RedBird-Tools/blob/main/README.en.md">Read the full guide ↗</a></p></main>
 <script>
 document.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',()=>{const v=d.querySelector('video');if(v)d.open?v.play().catch(()=>{}):v.pause()}));
+</script>
+<script>
+(()=>{const h=document.querySelector('header'),b=h.querySelector('.mb'),m=h.querySelector('.mn'),set=o=>{m.classList.toggle('on',o);b.setAttribute('aria-expanded',o)};
+b.onclick=()=>set(!m.classList.contains('on'));addEventListener('click',e=>{if(!h.contains(e.target)||e.target.closest('.mn a'))set(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&m.classList.contains('on')){set(false);b.focus()}});
+const i=h.querySelector('.late'),t=document.querySelector('.btn[data-copy]');if(i)t?new IntersectionObserver(e=>i.classList.toggle('on',!e[0].isIntersecting),{rootMargin:'-60px 0px 0px'}).observe(t):i.classList.add('on')})();
 </script>
 </body></html>

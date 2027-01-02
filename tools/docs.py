@@ -102,12 +102,12 @@ for n,(g,s,t,d,k,b) in enumerate(flat):
 <title>{t} · 红鸟工具箱功能说明</title>
 <meta name="description" content="{d}">
 <link rel="canonical" href="{url}">
-<link rel="icon" href="../favicon.svg">
+<link rel="icon" href="../favicon.svg?v=2">
 <link rel="stylesheet" href="docs.css">
 </head>
 <body>
-<header><a class="logo" href="../"><img src="../favicon.svg" width="28" height="28" alt="">红鸟工具箱</a><div class="r"><a class="pl" href="./" aria-current="true">功能说明</a><a class="pl" href="../features.html">大家常问</a><button class="mb" type="button" aria-expanded="false" aria-controls="toc">目录</button><a class="en" href="../en/" lang="en" hreflang="en" aria-label="Switch to English">EN</a><a class="cta" href="../#install">一键安装</a></div></header>
-<div class="w"><aside id="toc"><nav aria-label="功能目录">{nav(s)}</nav></aside>
+<header><a class="logo" href="../"><img src="../favicon.svg?v=2" width="28" height="28" alt="">红鸟工具箱</a><div class="r"><a class="pl" href="./" aria-current="true">功能说明</a><a class="pl" href="../features.html">大家常问</a><button class="mb" type="button" aria-expanded="false" aria-controls="toc" aria-label="菜单和目录"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="o" d="M4 7h16M4 12h16M4 17h16"/><path class="x" d="M6 6l12 12M18 6L6 18"/></svg></button><a class="en" href="../en/" lang="en" hreflang="en" aria-label="Switch to English">EN</a><a class="cta" href="../#install">一键安装</a></div></header>
+<div class="w"><aside id="toc"><nav aria-label="功能目录">{nav(s)}</nav><div class="ot"><a href="../features.html">大家常问</a><a href="../en/" lang="en" hreflang="en">English</a></div></aside>
 <main><p class="k">{g}</p><h1>{t}</h1><p class="d">{d}</p>
 {b}
 {foot}</main></div>
