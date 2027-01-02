@@ -106,7 +106,7 @@ for n,(g,s,t,d,k,b) in enumerate(flat):
 <link rel="stylesheet" href="docs.css">
 </head>
 <body>
-<header><a class="logo" href="../"><img src="../favicon.svg" width="28" height="28" alt="">红鸟工具箱</a><div class="r"><button class="mb" type="button" aria-expanded="false" aria-controls="toc">目录</button><a class="en" href="../en/" lang="en" hreflang="en" aria-label="Switch to English">EN</a><a class="cta" href="../#install">一键安装</a></div></header>
+<header><a class="logo" href="../"><img src="../favicon.svg" width="28" height="28" alt="">红鸟工具箱</a><div class="r"><a class="pl" href="./" aria-current="true">功能说明</a><a class="pl" href="../features.html">大家常问</a><button class="mb" type="button" aria-expanded="false" aria-controls="toc">目录</button><a class="en" href="../en/" lang="en" hreflang="en" aria-label="Switch to English">EN</a><a class="cta" href="../#install">一键安装</a></div></header>
 <div class="w"><aside id="toc"><nav aria-label="功能目录">{nav(s)}</nav></aside>
 <main><p class="k">{g}</p><h1>{t}</h1><p class="d">{d}</p>
 {b}

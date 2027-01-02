@@ -440,6 +440,10 @@ nav{display:flex;align-items:center;gap:14px}
 @media(max-width:480px){nav{gap:8px}nav>a{padding:0 14px}}
 @media(max-width:389px){header b{gap:5px;font-size:16px}header img{width:24px;height:24px}nav>a{padding:0 11px}}
 @media(max-width:350px){.lang a{width:36px;font-size:13px}header b{font-size:14px}nav{gap:6px}nav>a{padding:0 11px;font-size:14px}}
+.pg{display:flex}.pg a{display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:10px;color:var(--ink);font-size:16px}.pg a:hover{color:#0066cc}.pg [aria-current]{color:var(--red);font-weight:600}.pg .s{display:none}
+@media(max-width:700px){.pg a{padding:0 6px;font-size:15px}.pg .l{display:none}.pg .s{display:flex}}
+@media(max-width:389px){nav{gap:5px}.pg a{padding:0 4px;font-size:14px}.lang a{width:36px}}
+@media(max-width:350px){header .in>b,header .in>a b{font-size:0}}
 .kit .z{grid-area:1/1;opacity:0;transition:opacity .4s}.kit.tri .z{opacity:1}.kit.tri .x,.kit.tri .y{opacity:0}
 .who{grid-template-columns:repeat(3,180px)}
 .spot{position:relative;width:min(100%,(100svh - 356px)*1.4118);min-width:min(100%,560px);margin:0 auto;border-radius:24px;background:#111113;overflow:hidden}
@@ -479,7 +483,7 @@ dl{margin:0}dl div{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:1
 </style>
 </head>
 <body>
-<header><div class="in"><b><img width="28" height="28" src="favicon.svg" alt="">红鸟工具箱</b><nav><div class="lang"><a href="en/" lang="en" hreflang="en" aria-label="Switch to English">EN</a></div><a href="#install" data-copy>一键安装</a></nav></div></header>
+<header><div class="in"><b><img width="28" height="28" src="favicon.svg" alt="">红鸟工具箱</b><nav><div class="pg"><a href="docs/">功能说明</a><a class="l" href="features.html">大家常问</a></div><div class="lang"><a href="en/" lang="en" hreflang="en" aria-label="Switch to English">EN</a></div><a href="#install" data-copy>一键安装</a></nav></div></header>
 <div class="hero"><div class="in"><h1><span>一键</span><span>让酒馆变简单</span><i>。</i></h1>
 <p>界面更清楚，配置自动换，Token 花在哪也看得见。电脑、手机都能用。</p>
 <a class="btn" href="#install" data-copy>一键安装</a><p class="free">SillyTavern（酒馆）的免费扩展</p>
